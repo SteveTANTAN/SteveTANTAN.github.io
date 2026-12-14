@@ -240,8 +240,38 @@ svg {
 .button.primary:hover {
   background: #52405d;
 }
-.button.secondary:hover {
-  background: #ece6ee;
+.resource-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.resource-icon:disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #66576f;
+  opacity: 1;
+  cursor: default;
+  font: 600 .81rem/1.2 var(--body);
+  text-align: left;
+}
+.resource-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.resource-icon small {
+  display: block;
+  margin-top: 2px;
+  font-size: .67rem;
+  font-weight: 450;
 }
 .text-link {
   text-decoration: underline;
