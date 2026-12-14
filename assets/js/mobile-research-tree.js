@@ -26,14 +26,16 @@
         const padY = parseFloat(padding.paddingTop) + parseFloat(padding.paddingBottom);
         const width = viewport.clientWidth - padX;
         const height = viewport.clientHeight - padY;
+        const canvasWidth = canvas.offsetWidth;
+        const canvasHeight = canvas.offsetHeight;
         // The minimum fits both axes, including landscape and safe-area padding.
-        const minimum = Math.min(1, (viewport.offsetWidth - padX) / 1000, (viewport.offsetHeight - padY) / 1000);
-        const centerX = (viewport.scrollLeft + Math.min(width, 1000 * scale) / 2) / scale;
-        const centerY = (viewport.scrollTop + Math.min(height, 1000 * scale) / 2) / scale;
+        const minimum = Math.min(1, (viewport.offsetWidth - padX) / canvasWidth, (viewport.offsetHeight - padY) / canvasHeight);
+        const centerX = (viewport.scrollLeft + Math.min(width, canvasWidth * scale) / 2) / scale;
+        const centerY = (viewport.scrollTop + Math.min(height, canvasHeight * scale) / 2) / scale;
         scale = fit ? minimum : Math.max(minimum, Math.min(1.5, next));
         fitted = Math.abs(scale - minimum) < 0.001;
-        stage.style.width = 1000 * scale + 'px';
-        stage.style.height = 1000 * scale + 'px';
+        stage.style.width = canvasWidth * scale + 'px';
+        stage.style.height = canvasHeight * scale + 'px';
         canvas.style.transform = 'scale(' + scale + ')';
         zoomIn.disabled = scale >= 1.5;
         zoomOut.disabled = fitted;

@@ -23,7 +23,7 @@ function setup() {
     dialog.showModal = () => { dialog.open = true; };
     dialog.close = () => { dialog.open = false; dialog.listeners.close(); };
     const shell = element();
-    const canvas = element();
+    const canvas = Object.assign(element(), { offsetWidth: 1000, offsetHeight: 960 });
     const detail = element();
     const viewport = Object.assign(element(), { clientWidth: 390, clientHeight: 700, offsetWidth: 390, offsetHeight: 700 });
     const stage = element();
@@ -68,6 +68,7 @@ test('mobile opens fitted and restores shared nodes, page scroll and focus on cl
     assert.equal(app.canvas.parent, app.stage);
     assert.equal(app.detail.parent, app.dock);
     assert.equal(app.stage.style.width, '358px');
+    assert.ok(Math.abs(parseFloat(app.stage.style.height) - 343.68) < 0.01);
     assert.equal(app.viewport.scrollLeft, 0);
     assert.equal(app.viewport.scrollTop, 0);
     assert.equal(app.buttons.out.disabled, true);
@@ -134,10 +135,20 @@ test('fit adapts to landscape height and reset returns to the full tree', () => 
     app.api.open(); app.flush();
     Object.assign(app.viewport, { clientWidth: 844, offsetWidth: 844, clientHeight: 333, offsetHeight: 333 });
     app.window.resize(); app.flush();
-    assert.equal(app.stage.style.width, '301px');
+    assert.ok(Math.abs(parseFloat(app.stage.style.height) - 301) < 0.01);
+    assert.ok(Math.abs(parseFloat(app.stage.style.width) - 301 / 0.96) < 0.01);
     app.buttons.in.listeners.click();
     app.buttons.root.listeners.click();
-    assert.equal(app.stage.style.width, '301px');
+    assert.ok(Math.abs(parseFloat(app.stage.style.height) - 301) < 0.01);
     assert.equal(app.viewport.scrollLeft, 0);
     assert.equal(app.viewport.scrollTop, 0);
+});
+
+test('fit reads the canvas dimensions when the tree grows', () => {
+    const app = setup();
+    app.canvas.offsetHeight = 2400;
+    app.api.open(); app.flush();
+    assert.ok(Math.abs(parseFloat(app.stage.style.height) - 668) < 0.01);
+    assert.ok(Math.abs(parseFloat(app.stage.style.width) - 668 / 2.4) < 0.01);
+    assert.equal(app.buttons.out.disabled, true);
 });

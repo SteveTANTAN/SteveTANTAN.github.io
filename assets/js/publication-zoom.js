@@ -5,6 +5,7 @@
 
     const images = document.querySelectorAll('#publication-list-view .publication-visual > img');
     const highResolutionSources = {
+        'TIDE.webp': 'TIDE.webp?v=20261215',
         'KaleidoKV.webp': 'KaleidoKV.webp',
         'SkillZip.webp': 'SkillZip.webp',
         'BlindStep.webp': 'BlindStep.webp',

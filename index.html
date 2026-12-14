@@ -392,11 +392,10 @@
             filter: saturate(1.05) contrast(1.04);
             transform-origin: right center;
             transform: translateY(-50%) scale(var(--logo-visual-scale));
-            transition: transform 0.25s ease, opacity 0.25s ease;
-        }
-        #publications .group.relative:hover .publication-corner-icon {
-            opacity: 0.42;
-            transform: translateY(-50%) scale(var(--logo-hover-scale));
+            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.36s ease, height 0.36s ease,
+                opacity 0.28s ease;
         }
         .publication-logo-doctrace {
             --logo-visual-scale: 1.21;
@@ -454,9 +453,24 @@
                 transform-origin: right bottom;
                 transform: scale(var(--logo-visual-scale));
             }
-            #publications .group.relative:hover .publication-corner-icon {
-                opacity: 0.42;
-                transform: scale(var(--logo-hover-scale));
+        }
+        @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+            /* Keep the full-color logo in its own right-hand text gutter. */
+            #publication-list-view > .group:has(.publication-corner-icon) .publication-card-body {
+                padding-right: 4.5rem;
+            }
+            #publication-list-view > .group:is(:hover, :focus-within) .publication-corner-icon {
+                right: 0.5rem;
+                z-index: 3;
+                width: 4.5rem;
+                height: 4.5rem;
+                opacity: 1;
+                transform: translateY(-50%);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .publication-corner-icon {
+                transition: none;
             }
         }
         .paper-tag {
@@ -658,7 +672,7 @@
         .research-tree-canvas {
             position: relative;
             width: 100%;
-            aspect-ratio: 1000 / 820;
+            aspect-ratio: 1000 / 960;
             min-height: 760px;
             overflow: hidden;
             isolation: isolate;
@@ -765,20 +779,20 @@
             font-weight: 800;
             text-transform: uppercase;
         }
-        .tree-label-structure { --branch-color: #2563eb; left: 13%; top: 18%; width: 24%; }
+        .tree-label-structure { --branch-color: #2563eb; left: 13%; top: 12%; width: 24%; }
         .tree-label-memory { --branch-color: #047857; left: 36%; top: 2%; width: 25%; }
         .tree-label-efficiency { --branch-color: #b45309; left: 66%; top: 5%; width: 24%; }
-        .tree-label-systems { --branch-color: #be405d; left: 87%; top: 20%; width: 24%; }
+        .tree-label-systems { --branch-color: #be405d; left: 87%; top: 16%; width: 24%; }
         .tree-label-foundation {
             --branch-color: #9a6a18;
             left: 50%;
-            top: 93%;
+            top: 94%;
             width: 34%;
         }
         .tree-trunk-label {
             position: absolute;
             left: 55%;
-            top: 76%;
+            top: 79%;
             z-index: 4;
             width: 15.5rem;
             padding-left: 0.85rem;
@@ -943,6 +957,7 @@
             background: #2563eb;
             transform: translateY(-1px);
         }
+        .research-tree-detail a[hidden] { display: none; }
         @media (max-width: 900px) {
             .research-tree-shell:not(.is-explorer) .research-tree-canvas {
                 min-height: 680px;
@@ -1094,7 +1109,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="./assets/css/mobile-research-tree.css">
+    <link rel="stylesheet" href="./assets/css/mobile-research-tree.css?v=20261214">
 </head>
 <body class="site-bg text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-800">
 
@@ -1294,6 +1309,10 @@
                             </div>
                         </li>
                         <li class="flex gap-3 items-start">
+                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-600 mt-0.5 shrink-0 w-24 text-center border border-orange-200">News</span>
+                            <div class="leading-relaxed"><span class="font-bold text-slate-500 mr-2">[Oct. 2026]</span> Delighted to have been selected for and to participate in the <a href="https://www.unsw.edu.au/science/about-us/equity-diversity-inclusion/unsw-stemm-champions-program" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">UNSW STEMM Champions 2026 cohort</a>, representing <strong>UNSW Engineering</strong>. It has been a pleasure to exchange ideas and learn from fellow researchers across Science, Engineering, Medicine &amp; Health, and Business. My sincere thanks to UNSW Science and the program team for supporting early-career researchers in communicating our work and engaging with the wider community.</div>
+                        </li>
+                        <li class="flex gap-3 items-start">
                             <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-green-50 text-green-600 mt-0.5 shrink-0 w-24 text-center border border-green-200">Accepted</span>
                             <div class="leading-relaxed"><span class="font-bold text-slate-500 mr-2">[Sep. 2026]</span> Our paper <em>BlindStep: A Secure One-Step Kernel for Privacy-Preserving Collaborative Reasoning</em> is accepted to <a href="https://www.acsac.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">ACSAC 2026</a> 🎉</div>
                         </li>
@@ -1316,7 +1335,7 @@
                             <div class="leading-relaxed"><span class="font-bold text-slate-500 mr-2">[May. 2026]</span> Our paper <em>Graph is a Natural Regularization: Revisiting Vector Quantization for Graph Representation Learning</em> is accepted to <a href="https://icml.cc/Conferences/2026" target="_blank" class="text-blue-600 font-semibold hover:underline">ICML 2026</a> 🎉</div>
                         </li>
                         <li class="flex gap-3 items-start">
-                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-600 mt-0.5 shrink-0 w-24 text-center border border-orange-200">New</span>
+                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-600 mt-0.5 shrink-0 w-24 text-center border border-orange-200">News</span>
                             <div class="leading-relaxed"><span class="font-bold text-slate-500 mr-2">[Apr. 2026]</span> Our two papers at <a href="https://www2026.thewebconf.org/" target="_blank" class="text-blue-600 font-semibold hover:underline">WWW 2026</a> are selected for <strong>Oral Presentation</strong>. See you in Dubai! 🎤</div>
                         </li>
                         <li class="flex gap-3 items-start">
@@ -1439,7 +1458,8 @@
         <div id="publication-tree-view" class="publication-view-panel" role="tabpanel" aria-labelledby="publication-tree-tab" hidden>
             <div class="research-tree-shell">
                 <div class="research-tree-canvas">
-                    <svg class="research-tree-art" viewBox="0 0 1000 820" preserveAspectRatio="none" role="img" aria-label="Research tree connecting graph foundations to four current research directions">
+                    <svg class="research-tree-art" viewBox="0 0 1000 1100" preserveAspectRatio="none" role="img" aria-label="Research tree connecting graph foundations to four current research directions">
+                        <g transform="scale(1 1.3414634146)">
                         <path class="tree-trunk" d="M478 720 C487 698 489 664 489 619 C480 592 474 572 480 562 C490 553 501 578 505 590 C516 571 528 565 531 576 C527 603 514 619 514 641 C514 685 520 703 528 720 C514 731 488 731 478 720 Z"></path>
                         <path class="tree-ring" d="M485 710 C494 700 511 700 520 710"></path>
                         <path class="tree-ring" d="M485 681 C497 671 509 671 520 681"></path>
@@ -1448,26 +1468,31 @@
                         <path class="tree-root" data-branch="foundation" d="M498 714 C467 739 430 751 382 754"></path>
                         <path class="tree-root" data-branch="foundation" d="M510 714 C548 738 591 751 651 754"></path>
                         <path class="tree-root" data-branch="foundation" d="M519 710 C574 714 621 734 690 748"></path>
+                        </g>
 
-                        <path class="tree-branch tree-branch-major" data-branch="structure" d="M497 626 C408 592 276 514 223 444 C183 393 160 349 120 295"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M211 428 Q251 408 250 377"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M247 472 Q180 489 110 467"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M356 558 Q326 566 300 541"></path>
+                        <path class="tree-branch tree-branch-major" data-branch="structure" d="M497 840 C370 800 225 700 200 589 C174 489 152 373 120 286"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M159 420 Q250 428 250 374"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M182 515 Q110 523 110 473"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M208 614 Q250 622 250 572"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M267 702 Q110 710 110 660"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="structure" d="M309 740 Q390 749 390 764.5"></path>
 
-                        <path class="tree-branch tree-branch-major" data-branch="memory" d="M501 615 C468 510 387 371 378 277 C370 215 359 179 360 148"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M378 276 Q420 250 440 213"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M397 353 Q336 346 300 303"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M434 446 Q462 420 450 385"></path>
+                        <path class="tree-branch tree-branch-major" data-branch="memory" d="M501 825 C466 693 398 537 384 400 C374 297 358 217 360 154"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M374 312 Q330 320 330 264"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M385 411 Q450 419 450 363"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M410 532 Q360 540 360 484"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="memory" d="M440 631 Q460 639 460 583"></path>
 
-                        <path class="tree-branch tree-branch-major" data-branch="efficiency" d="M506 619 C548 519 609 403 616 305 C618 243 632 205 650 172"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M616 322 Q573 313 560 279"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M604 383 Q663 384 700 344"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M558 506 Q589 494 590 459"></path>
+                        <path class="tree-branch tree-branch-major" data-branch="efficiency" d="M506 830 C570 730 640 580 644 450 C650 350 660 260 650 198"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M651 345 Q580 353 580 297"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M634 532 Q690 540 690 484"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="efficiency" d="M565 724 Q530 732 530 682"></path>
 
-                        <path class="tree-branch tree-branch-major" data-branch="systems" d="M513 632 C629 613 762 543 809 464 C839 413 870 356 890 303"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M816 451 Q784 442 780 410"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M784 500 Q843 519 890 500"></path>
-                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M682 585 Q722 598 740 574"></path>
+                        <path class="tree-branch tree-branch-major" data-branch="systems" d="M513 848 C635 815 762 728 812 602 C854 493 878 396 890 319"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M857 466 Q780 474 780 418"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M814 598 Q890 606 890 550"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M750 703 Q720 711 720 671"></path>
+                        <path class="tree-branch tree-branch-minor" data-branch="systems" d="M708 745 Q800 753 800 781"></path>
 
                     </svg>
 
@@ -1477,48 +1502,60 @@
                     </div>
 
                     <div class="tree-branch-group tree-group-structure">
+                        <a href="./ReasonLens/" data-url="./ReasonLens/" class="paper-leaf-node leaf-structure" style="--tree-x: 12%; --tree-y: 26%;" data-branch="systems structure" data-title="ReasonLens: Active Perception and Neuro-Symbolic Reasoning for Spatio-Temporal Video Grounding" data-meta="Preprint 2026 · Active Perception &amp; Neuro-Symbolic Video Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/ReasonLens_logo_white_bg_400.webp">
+                            <img src="./assets/img/ReasonLens_logo_white_bg_400.webp" alt="" loading="lazy">
+                            <span><span class="leaf-name">ReasonLens</span><span class="leaf-venue">Preprint 2026</span></span>
+                        </a>
+                        <button type="button" class="paper-leaf-node leaf-structure" style="--tree-x: 25%; --tree-y: 34%;" data-branch="memory structure" data-title="TIDE: Temporal Question Answering over Evolving Document Collections" data-meta="Preprint 2026 · Temporal Reasoning over Evolving Documents" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/TIDE_logo_white_bg_400.webp">
+                            <img src="./assets/img/TIDE_logo_white_bg_400.webp" alt="" loading="lazy">
+                            <span><span class="leaf-name">TIDE</span><span class="leaf-venue">Preprint 2026</span></span>
+                        </button>
                         <div class="tree-branch-label tree-label-structure">
                             <span>Research Interest I</span>
                             <strong>Knowledge-Grounded &amp; Structure-Aware LLM Reasoning</strong>
                         </div>
 
-                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 12%; --tree-y: 36%;" href="https://stevetantan.github.io/BioWeave/" target="_blank" rel="noopener noreferrer" data-branch="structure" data-title="Weaving Multi-Source Evidence for Biomedical Reasoning: The BioMedHop Benchmark and BioWeave Framework" data-meta="Preprint 2026 · Structure-Aware &amp; Multi-Source Reasoning" data-authors="Xingyu Tan, Shiyuan Liu, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/BioMedHop_BioWeave_logo_white_bg_400.webp" data-url="https://stevetantan.github.io/BioWeave/">
+                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 11%; --tree-y: 43%;" href="https://stevetantan.github.io/BioWeave/" target="_blank" rel="noopener noreferrer" data-branch="structure" data-title="Weaving Multi-Source Evidence for Biomedical Reasoning: The BioMedHop Benchmark and BioWeave Framework" data-meta="Preprint 2026 · Structure-Aware &amp; Multi-Source Reasoning" data-authors="Xingyu Tan, Shiyuan Liu, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/BioMedHop_BioWeave_logo_white_bg_400.webp" data-url="https://stevetantan.github.io/BioWeave/">
                             <img src="./assets/img/BioMedHop_BioWeave_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">BioMedHop &amp; BioWeave</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 25%; --tree-y: 46%;" href="https://dl.acm.org/doi/10.1145/3774904.3792611" target="_blank" rel="noopener noreferrer" data-branch="structure" data-title="PRoH: Dynamic Planning and Reasoning over Knowledge Hypergraphs for Retrieval-Augmented Generation" data-meta="WWW 2026 (Oral) · Knowledge Hypergraph Reasoning" data-authors="Xiangjun Zai, Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/PRoH_logo_white_bg_400.webp" data-url="https://dl.acm.org/doi/10.1145/3774904.3792611">
+                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 25%; --tree-y: 52%;" href="https://dl.acm.org/doi/10.1145/3774904.3792611" target="_blank" rel="noopener noreferrer" data-branch="structure" data-title="PRoH: Dynamic Planning and Reasoning over Knowledge Hypergraphs for Retrieval-Augmented Generation" data-meta="WWW 2026 (Oral) · Knowledge Hypergraph Reasoning" data-authors="Xiangjun Zai, Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/PRoH_logo_white_bg_400.webp" data-url="https://dl.acm.org/doi/10.1145/3774904.3792611">
                             <img src="./assets/img/PRoH_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">PRoH</span><span class="leaf-venue">WWW 2026 · Oral</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 11%; --tree-y: 57%;" href="https://github.com/SteveTANTAN/PoG" target="_blank" rel="noopener noreferrer" data-branch="structure efficiency" data-title="Paths-over-Graph: Knowledge Graph Empowered Large Language Model Reasoning" data-meta="WWW 2025 · Knowledge Graph Reasoning &amp; Efficient Path Selection" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Wenjie Zhang" data-image="./assets/img/PoG_logo_400.webp" data-url="https://github.com/SteveTANTAN/PoG">
+                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 11%; --tree-y: 60%;" href="https://github.com/SteveTANTAN/PoG" target="_blank" rel="noopener noreferrer" data-branch="structure efficiency" data-title="Paths-over-Graph: Knowledge Graph Empowered Large Language Model Reasoning" data-meta="WWW 2025 · Knowledge Graph Reasoning &amp; Efficient Path Selection" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Wenjie Zhang" data-image="./assets/img/PoG_logo_400.webp" data-url="https://github.com/SteveTANTAN/PoG">
                             <img src="./assets/img/PoG_logo_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">Paths-over-Graph</span><span class="leaf-venue">WWW 2025</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 30%; --tree-y: 66%;" href="https://arxiv.org/abs/2608.02650" target="_blank" rel="noopener noreferrer" data-branch="memory structure" data-title="HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents" data-meta="Preprint 2026 · Tool-Use Agents &amp; Hypergraphs" data-authors="Zian Zhai, Xingyu Tan, Gaowang Zou, Xiaoyang Wang, Wenjie Zhang" data-image="./assets/img/HyperAgent_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.02650">
+                        <a class="paper-leaf-node leaf-structure" style="--tree-x: 39%; --tree-y: 69.5%;" href="https://arxiv.org/abs/2608.02650" target="_blank" rel="noopener noreferrer" data-branch="memory structure" data-title="HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents" data-meta="Preprint 2026 · Tool-Use Agents &amp; Hypergraphs" data-authors="Zian Zhai, Xingyu Tan, Gaowang Zou, Xiaoyang Wang, Wenjie Zhang" data-image="./assets/img/HyperAgent_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.02650">
                             <img src="./assets/img/HyperAgent_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">HyperAgent</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
                     </div>
 
                     <div class="tree-branch-group tree-group-memory">
+                        <button type="button" class="paper-leaf-node leaf-memory" style="--tree-x: 36%; --tree-y: 14%;" data-branch="memory structure" data-title="TIDE: Temporal Question Answering over Evolving Document Collections" data-meta="Preprint 2026 · Temporal Reasoning over Evolving Documents" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/TIDE_logo_white_bg_400.webp">
+                            <img src="./assets/img/TIDE_logo_white_bg_400.webp" alt="" loading="lazy">
+                            <span><span class="leaf-name">TIDE</span><span class="leaf-venue">Preprint 2026</span></span>
+                        </button>
                         <div class="tree-branch-label tree-label-memory">
                             <span>Research Interest II</span>
                             <strong>Memory, Belief Update &amp; Continual Reasoning for Agents</strong>
                         </div>
 
-                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 36%; --tree-y: 18%;" href="https://arxiv.org/abs/2608.05604" target="_blank" rel="noopener noreferrer" data-branch="memory efficiency" data-title="SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries" data-meta="KDD 2027 · Efficient &amp; Scalable Agent Skill Libraries" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/SkillZip_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.05604">
+                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 33%; --tree-y: 24%;" href="https://arxiv.org/abs/2608.05604" target="_blank" rel="noopener noreferrer" data-branch="memory efficiency" data-title="SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries" data-meta="KDD 2027 · Efficient &amp; Scalable Agent Skill Libraries" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/SkillZip_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.05604">
                             <img src="./assets/img/SkillZip_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">SkillZip</span><span class="leaf-venue">KDD 2027</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 44%; --tree-y: 26%;" href="https://arxiv.org/abs/2608.02650" target="_blank" rel="noopener noreferrer" data-branch="memory structure" data-title="HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents" data-meta="Preprint 2026 · Tool-Use Agents &amp; Hypergraphs" data-authors="Zian Zhai, Xingyu Tan, Gaowang Zou, Xiaoyang Wang, Wenjie Zhang" data-image="./assets/img/HyperAgent_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.02650">
+                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 45%; --tree-y: 33%;" href="https://arxiv.org/abs/2608.02650" target="_blank" rel="noopener noreferrer" data-branch="memory structure" data-title="HyperAgent: Planning and Acting over Tool-Schema Hypergraphs for Tool-Use LLM Agents" data-meta="Preprint 2026 · Tool-Use Agents &amp; Hypergraphs" data-authors="Zian Zhai, Xingyu Tan, Gaowang Zou, Xiaoyang Wang, Wenjie Zhang" data-image="./assets/img/HyperAgent_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.02650">
                             <img src="./assets/img/HyperAgent_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">HyperAgent</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 30%; --tree-y: 37%;" href="https://stevetantan.github.io/MemoTime/" target="_blank" rel="noopener noreferrer" data-branch="memory" data-title="MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning" data-meta="WWW 2026 (Oral) · Temporal Memory &amp; Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/MemoTime_logo_400.webp" data-url="https://stevetantan.github.io/MemoTime/">
+                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 36%; --tree-y: 44%;" href="https://stevetantan.github.io/MemoTime/" target="_blank" rel="noopener noreferrer" data-branch="memory" data-title="MemoTime: Memory-Augmented Temporal Knowledge Graph Enhanced Large Language Model Reasoning" data-meta="WWW 2026 (Oral) · Temporal Memory &amp; Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/MemoTime_logo_400.webp" data-url="https://stevetantan.github.io/MemoTime/">
                             <img src="./assets/img/MemoTime_logo_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">MemoTime</span><span class="leaf-venue">WWW 2026 · Oral</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 45%; --tree-y: 47%;" href="https://stevetantan.github.io/PrivGemo/" target="_blank" rel="noopener noreferrer" data-branch="systems memory" data-title="PrivGemo: Privacy-Preserving Dual-Tower Graph Retrieval for Empowering LLM Reasoning with Memory Augmentation" data-meta="Preprint 2026 · Privacy-Aware Memory Augmentation" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/privgemo_logo_watermark_400.webp" data-url="https://stevetantan.github.io/PrivGemo/">
+                        <a class="paper-leaf-node leaf-memory" style="--tree-x: 46%; --tree-y: 53%;" href="https://stevetantan.github.io/PrivGemo/" target="_blank" rel="noopener noreferrer" data-branch="systems memory" data-title="PrivGemo: Privacy-Preserving Dual-Tower Graph Retrieval for Empowering LLM Reasoning with Memory Augmentation" data-meta="Preprint 2026 · Privacy-Aware Memory Augmentation" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/privgemo_logo_watermark_400.webp" data-url="https://stevetantan.github.io/PrivGemo/">
                             <img src="./assets/img/privgemo_logo_watermark_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">PrivGemo</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
@@ -1530,43 +1567,47 @@
                             <strong>Efficient LLM &amp; Agent Systems</strong>
                         </div>
 
-                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 65%; --tree-y: 21%;" href="https://arxiv.org/abs/2611.19253" target="_blank" rel="noopener noreferrer" data-branch="efficiency" data-title="KaleidoKV: Rearranging Evidence for Efficient KV Cache Reuse in Offline RAG Inference" data-meta="Preprint 2026 · Efficient Offline RAG Inference" data-authors="Peiting Xie, Xingyu Tan, Xiangjun Zai, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/KaleidoKV_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2611.19253">
+                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 65%; --tree-y: 18%;" href="https://arxiv.org/abs/2611.19253" target="_blank" rel="noopener noreferrer" data-branch="efficiency" data-title="KaleidoKV: Rearranging Evidence for Efficient KV Cache Reuse in Offline RAG Inference" data-meta="Preprint 2026 · Efficient Offline RAG Inference" data-authors="Peiting Xie, Xingyu Tan, Xiangjun Zai, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/KaleidoKV_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2611.19253">
                             <img src="./assets/img/KaleidoKV_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">KaleidoKV</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 56%; --tree-y: 34%;" href="https://arxiv.org/abs/2608.05604" target="_blank" rel="noopener noreferrer" data-branch="memory efficiency" data-title="SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries" data-meta="KDD 2027 · Efficient &amp; Scalable Agent Skill Libraries" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/SkillZip_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.05604">
+                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 58%; --tree-y: 27%;" href="https://arxiv.org/abs/2608.05604" target="_blank" rel="noopener noreferrer" data-branch="memory efficiency" data-title="SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries" data-meta="KDD 2027 · Efficient &amp; Scalable Agent Skill Libraries" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/SkillZip_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2608.05604">
                             <img src="./assets/img/SkillZip_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">SkillZip</span><span class="leaf-venue">KDD 2027</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 70%; --tree-y: 42%;" href="https://zaixjun.github.io/DocTrace/" target="_blank" rel="noopener noreferrer" data-branch="systems efficiency" data-title="Trace Only What You Need: Structure-Aware On-Demand Hypergraph Memory for Long-Document Question Answering" data-meta="AAAI 2027 · Efficient Long-Document &amp; On-Demand Memory" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/DocTrace_compass_logo_400.webp" data-url="https://zaixjun.github.io/DocTrace/">
+                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 69%; --tree-y: 44%;" href="https://zaixjun.github.io/DocTrace/" target="_blank" rel="noopener noreferrer" data-branch="systems efficiency" data-title="Trace Only What You Need: Structure-Aware On-Demand Hypergraph Memory for Long-Document Question Answering" data-meta="AAAI 2027 · Efficient Long-Document &amp; On-Demand Memory" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/DocTrace_compass_logo_400.webp" data-url="https://zaixjun.github.io/DocTrace/">
                             <img src="./assets/img/DocTrace_compass_logo_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">DocTrace</span><span class="leaf-venue">AAAI 2027</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 59%; --tree-y: 56%;" href="https://github.com/SteveTANTAN/PoG" target="_blank" rel="noopener noreferrer" data-branch="structure efficiency" data-title="Paths-over-Graph: Knowledge Graph Empowered Large Language Model Reasoning" data-meta="WWW 2025 · Knowledge Graph Reasoning &amp; Efficient Path Selection" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Wenjie Zhang" data-image="./assets/img/PoG_logo_400.webp" data-url="https://github.com/SteveTANTAN/PoG">
+                        <a class="paper-leaf-node leaf-efficiency" style="--tree-x: 53%; --tree-y: 62%;" href="https://github.com/SteveTANTAN/PoG" target="_blank" rel="noopener noreferrer" data-branch="structure efficiency" data-title="Paths-over-Graph: Knowledge Graph Empowered Large Language Model Reasoning" data-meta="WWW 2025 · Knowledge Graph Reasoning &amp; Efficient Path Selection" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Wenjie Zhang" data-image="./assets/img/PoG_logo_400.webp" data-url="https://github.com/SteveTANTAN/PoG">
                             <img src="./assets/img/PoG_logo_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">Paths-over-Graph</span><span class="leaf-venue">WWW 2025</span></span>
                         </a>
                     </div>
 
                     <div class="tree-branch-group tree-group-systems">
+                        <a href="./ReasonLens/" data-url="./ReasonLens/" class="paper-leaf-node leaf-systems" style="--tree-x: 89%; --tree-y: 29%;" data-branch="systems structure" data-title="ReasonLens: Active Perception and Neuro-Symbolic Reasoning for Spatio-Temporal Video Grounding" data-meta="Preprint 2026 · Active Perception &amp; Neuro-Symbolic Video Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/ReasonLens_logo_white_bg_400.webp">
+                            <img src="./assets/img/ReasonLens_logo_white_bg_400.webp" alt="" loading="lazy">
+                            <span><span class="leaf-name">ReasonLens</span><span class="leaf-venue">Preprint 2026</span></span>
+                        </a>
                         <div class="tree-branch-label tree-label-systems">
                             <span>Research Interest IV</span>
-                            <strong>Long-Context, Multi-Source &amp; Privacy-Aware Systems</strong>
+                            <strong>Long-Context, Multimodal &amp; Privacy-Aware Systems</strong>
                         </div>
 
-                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 89%; --tree-y: 37%;" href="https://arxiv.org/abs/2610.41369" target="_blank" rel="noopener noreferrer" data-branch="systems" data-title="BlindStep: A Secure One-Step Kernel for Privacy-Preserving Collaborative Reasoning" data-meta="ACSAC 2026 · Privacy-Preserving Collaborative Reasoning" data-authors="Xiaoxian Liu, Xingyu Tan, Chen Chen, Xiaoyang Wang" data-corresponding="Xingyu Tan" data-image="./assets/img/BlindStep_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2610.41369">
+                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 78%; --tree-y: 38%;" href="https://arxiv.org/abs/2610.41369" target="_blank" rel="noopener noreferrer" data-branch="systems" data-title="BlindStep: A Secure One-Step Kernel for Privacy-Preserving Collaborative Reasoning" data-meta="ACSAC 2026 · Privacy-Preserving Collaborative Reasoning" data-authors="Xiaoxian Liu, Xingyu Tan, Chen Chen, Xiaoyang Wang" data-corresponding="Xingyu Tan" data-image="./assets/img/BlindStep_logo_white_bg_400.webp" data-url="https://arxiv.org/abs/2610.41369">
                             <img src="./assets/img/BlindStep_logo_white_bg_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">BlindStep</span><span class="leaf-venue">ACSAC 2026</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 78%; --tree-y: 50%;" href="https://zaixjun.github.io/DocTrace/" target="_blank" rel="noopener noreferrer" data-branch="systems efficiency" data-title="Trace Only What You Need: Structure-Aware On-Demand Hypergraph Memory for Long-Document Question Answering" data-meta="AAAI 2027 · Efficient Long-Document &amp; On-Demand Memory" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/DocTrace_compass_logo_400.webp" data-url="https://zaixjun.github.io/DocTrace/">
+                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 89%; --tree-y: 50%;" href="https://zaixjun.github.io/DocTrace/" target="_blank" rel="noopener noreferrer" data-branch="systems efficiency" data-title="Trace Only What You Need: Structure-Aware On-Demand Hypergraph Memory for Long-Document Question Answering" data-meta="AAAI 2027 · Efficient Long-Document &amp; On-Demand Memory" data-authors="Xiangjun Zai, Xingyu Tan, Chen Chen, Xiaoyang Wang, Wenjie Zhang" data-corresponding="Xingyu Tan" data-image="./assets/img/DocTrace_compass_logo_400.webp" data-url="https://zaixjun.github.io/DocTrace/">
                             <img src="./assets/img/DocTrace_compass_logo_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">DocTrace</span><span class="leaf-venue">AAAI 2027</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 89%; --tree-y: 61%;" href="https://stevetantan.github.io/PrivGemo/" target="_blank" rel="noopener noreferrer" data-branch="systems memory" data-title="PrivGemo: Privacy-Preserving Dual-Tower Graph Retrieval for Empowering LLM Reasoning with Memory Augmentation" data-meta="Preprint 2026 · Privacy-Aware Memory Augmentation" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/privgemo_logo_watermark_400.webp" data-url="https://stevetantan.github.io/PrivGemo/">
+                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 72%; --tree-y: 61%;" href="https://stevetantan.github.io/PrivGemo/" target="_blank" rel="noopener noreferrer" data-branch="systems memory" data-title="PrivGemo: Privacy-Preserving Dual-Tower Graph Retrieval for Empowering LLM Reasoning with Memory Augmentation" data-meta="Preprint 2026 · Privacy-Aware Memory Augmentation" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/privgemo_logo_watermark_400.webp" data-url="https://stevetantan.github.io/PrivGemo/">
                             <img src="./assets/img/privgemo_logo_watermark_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">PrivGemo</span><span class="leaf-venue">Preprint 2026</span></span>
                         </a>
-                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 74%; --tree-y: 70%;" href="https://stevetantan.github.io/Hydra/" target="_blank" rel="noopener noreferrer" data-branch="systems" data-title="HydraRAG: Structured Cross-Source Enhanced Large Language Model Reasoning" data-meta="EMNLP 2025 · Structured Cross-Source Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/hydra-logo-purple-1024_400.webp" data-url="https://stevetantan.github.io/Hydra/">
+                        <a class="paper-leaf-node leaf-systems" style="--tree-x: 80%; --tree-y: 71%;" href="https://stevetantan.github.io/Hydra/" target="_blank" rel="noopener noreferrer" data-branch="systems" data-title="HydraRAG: Structured Cross-Source Enhanced Large Language Model Reasoning" data-meta="EMNLP 2025 · Structured Cross-Source Reasoning" data-authors="Xingyu Tan, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang" data-image="./assets/img/hydra-logo-purple-1024_400.webp" data-url="https://stevetantan.github.io/Hydra/">
                             <img src="./assets/img/hydra-logo-purple-1024_400.webp" alt="" loading="lazy">
                             <span><span class="leaf-name">HydraRAG</span><span class="leaf-venue">EMNLP 2025</span></span>
                         </a>
@@ -1605,6 +1646,49 @@
         </div>
 
         <div id="publication-list-view" class="publication-view-panel space-y-6" role="tabpanel" aria-labelledby="publication-list-tab">
+
+            <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-lg hover:border-blue-300 transition duration-300 border border-slate-200 flex flex-col md:flex-row gap-6 group relative">
+                <img src="./assets/img/ReasonLens_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
+                <div class="publication-visual w-full md:w-64 shrink-0 flex items-center justify-center rounded-lg bg-white relative z-0">
+                    <a href="./ReasonLens/" aria-label="Visit the ReasonLens project website" class="block w-full">
+                        <picture>
+                            <source media="(min-width: 768px)" srcset="./assets/img/hd/ReasonLens.webp">
+                            <img src="./assets/img/ReasonLens.webp" alt="ReasonLens framework overview" class="w-full max-h-48 object-contain group-hover:scale-105 transition duration-500" loading="lazy">
+                        </picture>
+                    </a>
+                </div>
+                <div class="publication-card-body flex-1 relative z-10 pointer-events-none">
+                    <h3 class="text-lg font-bold text-slate-900">
+                        <a href="./ReasonLens/" class="pointer-events-auto hover:text-blue-700">ReasonLens: Active Perception and Neuro-Symbolic Reasoning for Spatio-Temporal Video Grounding</a>
+                    </h3>
+                    <div class="text-sm text-slate-600 mt-2">
+                        <strong class="text-slate-900">Xingyu Tan</strong>, Xiaoyang Wang, Qing Liu, Xiwei Xu, Xin Yuan, Liming Zhu, Wenjie Zhang
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <span class="paper-tag bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded">Preprint 2026</span>
+                        <a href="./ReasonLens/" class="pointer-events-auto text-sm font-semibold text-blue-700 hover:underline"><i class="fas fa-globe" aria-hidden="true"></i> Project website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-lg hover:border-blue-300 transition duration-300 border border-slate-200 flex flex-col md:flex-row gap-6 group relative">
+                <div class="publication-visual w-full md:w-64 shrink-0 flex items-center justify-center rounded-lg bg-white relative z-0">
+                    <img src="./assets/img/TIDE.webp" alt="TIDE framework overview" class="w-full max-h-48 object-contain group-hover:scale-105 transition duration-500" loading="lazy">
+                </div>
+                <img src="./assets/img/TIDE_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
+                <div class="publication-card-body flex-1 relative z-10 pointer-events-none">
+                    <h3 class="text-lg font-bold text-slate-900">
+                        TIDE: Temporal Question Answering over Evolving Document Collections
+                    </h3>
+                    <div class="text-sm text-slate-600 mt-2">
+                        Xiangjun Zai, <strong class="text-slate-900">Xingyu Tan</strong> <i class="fas fa-envelope text-slate-500 text-xs" title="Corresponding author"></i>, Chen Chen, Xiaoyang Wang, Wenjie Zhang
+                        <div class="text-xs text-slate-500 ml-1">(<i class="fas fa-envelope"></i> Corresponding author)</div>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <span class="paper-tag bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded">Preprint 2026</span>
+                    </div>
+                </div>
+            </div>
 
             <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg hover:border-blue-300 transition duration-300 border border-slate-200 flex flex-col md:flex-row gap-6 group relative">
                 <a href="https://zaixjun.github.io/DocTrace/" class="absolute inset-0 z-0"></a>
@@ -2618,12 +2702,12 @@
         </div>
         <div class="mobile-tree-detail-dock" hidden></div>
     </dialog>
-    <script src="./assets/js/mobile-research-tree.js"></script>
+    <script src="./assets/js/mobile-research-tree.js?v=20261214"></script>
     <script src="./assets/js/scale.fix.js"></script>
     <script src="./assets/js/news-scroll.js"></script>
     <script src="./assets/js/publication-areas.js"></script>
     <script src="./assets/js/vendor/medium-zoom-1.1.0.min.js"></script>
-    <script src="./assets/js/publication-zoom.js"></script>
+    <script src="./assets/js/publication-zoom.js?v=20261215"></script>
     <script>
         document.addEventListener('DOMContentLoaded',function(){
             var b=document.getElementById('nav-toggle');
