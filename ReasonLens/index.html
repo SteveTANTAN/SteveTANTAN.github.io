@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <meta
+      name="description"
+      content="ReasonLens couples active perception with neuro-symbolic reasoning to find the right participant, event, and trajectory in video. A training-free framework for spatio-temporal video grounding."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="ReasonLens — See the event. Follow the evidence."
+    />
+    <meta
+      property="og:description"
+      content="Active Perception and Neuro-Symbolic Reasoning for Spatio-Temporal Video Grounding."
+    />
+    <meta
+      property="og:image"
+      content="https://stevetantan.github.io/ReasonLens/assets/social.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://stevetantan.github.io/ReasonLens/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://stevetantan.github.io/ReasonLens/" />
+    <link rel="icon" type="image/webp" href="assets/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <title>ReasonLens | See the event. Follow the evidence.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#overview">Skip to content</a>
+    <header class="site-header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="#top"
+          ><img src="assets/logo.webp" width="38" height="38" alt="" /><span
+            >Reason<span>Lens</span></span
+          ></a
+        >
+        <div class="nav-links">
+          <a href="#overview">Walkthrough</a><a href="#method">Method</a
+          ><a href="#cases">Cases</a><a href="#results">Results</a
+          ><a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-main wrap">
+          <div class="hero-name">
+            <div class="eyebrow">
+              <span>Research project</span><i></i>2026 preprint
+            </div>
+            <h1 id="hero-title">
+              Reason<span>Lens</span><span class="period">.</span>
+            </h1>
+            <p class="paper-title">
+              Active Perception and Neuro-Symbolic Reasoning<br
+                class="desktop-break"
+              />
+              for Spatio-Temporal Video Grounding
+            </p>
+            <div class="authors">
+              <a href="../">Xingyu&nbsp;Tan</a>, Xiaoyang&nbsp;Wang,
+              Qing&nbsp;Liu, Xiwei&nbsp;Xu, Xin&nbsp;Yuan, Liming&nbsp;Zhu,
+              Wenjie&nbsp;Zhang
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#overview">Explore the film</a>
+            </div>
+          </div>
+          <div class="brand-stage">
+            <span class="orbit-dial" aria-hidden="true"></span>
+            <span class="light-orbit crossing" aria-hidden="true"></span>
+            <span class="light-orbit" aria-hidden="true"></span>
+            <div class="brand-medallion">
+              <img
+                src="assets/logo.webp"
+                width="400"
+                height="400"
+                alt="ReasonLens logo: an eye with a reasoning graph in its iris above a strip of film"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="overview"
+        class="demo"
+        aria-labelledby="demo-title"
+        data-stage="ground"
+        data-frame="interaction"
+      >
+        <div class="wrap screening">
+          <header class="scene-title">
+            <div class="kicker"><i></i>Interactive film study</div>
+            <h2 id="demo-title">
+              A child with <em>black hair</em> pulls another child with
+              <em>golden hair.</em>
+            </h2>
+          </header>
+          <div class="projection">
+            <div class="scene-meta">
+              <span id="frame-caption">During the pull</span
+              ><span>Three stills from the paper</span>
+            </div>
+            <div class="light-table">
+              <div class="film-gate">
+                <div class="film-carriage">
+                  <button
+                    type="button"
+                    class="exposure"
+                    data-frame="before"
+                    aria-label="Inspect the frame before the event"
+                    aria-pressed="false"
+                  >
+                    <span class="negative"
+                      ><img
+                        src="assets/before.webp"
+                        width="400"
+                        height="300"
+                        alt="The children before the pulling event"
+                        draggable="false"
+                      />
+                      <span
+                        class="binding actor-binding"
+                        style="--x: 57%; --y: 36%; --w: 24%; --h: 56%"
+                        ><b>A</b></span
+                      ><span
+                        class="binding partner-binding"
+                        style="--x: 33%; --y: 28%; --w: 29%; --h: 63%"
+                        ><b>B</b></span
+                      ></span
+                    >
+                    <span class="edge-print">Before</span></button
+                  ><button
+                    type="button"
+                    class="exposure"
+                    data-frame="interaction"
+                    aria-label="Inspect the frame during the event"
+                    aria-pressed="true"
+                  >
+                    <span class="negative"
+                      ><img
+                        src="assets/interaction.webp"
+                        width="400"
+                        height="300"
+                        alt="A black-haired child pulling a golden-haired child"
+                        draggable="false"
+                      />
+                      <span
+                        class="binding actor-binding"
+                        style="--x: 61%; --y: 24%; --w: 23%; --h: 60%"
+                        ><b>A</b></span
+                      ><span
+                        class="binding partner-binding"
+                        style="--x: 40%; --y: 27%; --w: 22%; --h: 59%"
+                        ><b>B</b></span
+                      ></span
+                    >
+                    <span class="edge-print">During</span></button
+                  ><button
+                    type="button"
+                    class="exposure"
+                    data-frame="after"
+                    aria-label="Inspect the frame after the event"
+                    aria-pressed="false"
+                  >
+                    <span class="negative"
+                      ><img
+                        src="assets/after.webp"
+                        width="400"
+                        height="300"
+                        alt="The children after the pulling event"
+                        draggable="false"
+                      />
+                      <span
+                        class="binding actor-binding"
+                        style="--x: 68%; --y: 37%; --w: 25%; --h: 49%"
+                        ><b>A</b></span
+                      ><span
+                        class="binding partner-binding"
+                        style="--x: 48%; --y: 27%; --w: 23%; --h: 62%"
+                        ><b>B</b></span
+                      ></span
+                    >
+                    <span class="edge-print">After</span>
+                  </button>
+                </div>
+              </div>
+              <div class="registration" aria-hidden="true"></div>
+            </div>
+            <div class="timeline">
+              <div class="scrub-heading">
+                <label for="event-scrubber">Scrub the event</label
+                ><output id="time-readout" for="event-scrubber">5.86 s</output>
+              </div>
+              <div class="scrub-ruler">
+                <i class="event-band"></i
+                ><input
+                  type="range"
+                  id="event-scrubber"
+                  min="400"
+                  max="938"
+                  value="586"
+                  step="1"
+                  aria-valuetext="5.86 seconds, during the pulling event"
+                />
+              </div>
+              <div class="ruler-marks" aria-hidden="true">
+                <span>4.00</span><b>5.41</b><b>6.31</b><span>9.38 s</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="evidence-sequence"
+            role="group"
+            aria-label="Walkthrough stage"
+          >
+            <button type="button" data-stage="observe" aria-pressed="false">
+              <span class="cue-glyph iris" aria-hidden="true"></span
+              ><span>Observe<small>Identify participant A</small></span>
+            </button>
+            <button type="button" data-stage="reason" aria-pressed="false">
+              <span class="cue-glyph pair" aria-hidden="true"></span
+              ><span>Reason<small>Bind A to the pulling action</small></span>
+            </button>
+            <button type="button" data-stage="ground" aria-pressed="true">
+              <span class="cue-glyph interval" aria-hidden="true"></span
+              ><span>Ground<small>Locate the event boundaries</small></span>
+            </button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <strong id="output-label">A during [5.41, 6.31) s</strong>
+            <p id="stage-explanation">
+              The output follows A only during the pulling event.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="method" class="method chapter">
+        <div class="wrap">
+          <div class="chapter-intro">
+            <div>
+              <div class="kicker"><i></i>Method</div>
+              <h2>How the evidence <br /><em>comes together.</em></h2>
+            </div>
+            <p>
+              Someone can stay in view long after an action ends. ReasonLens
+              connects each observation to a person, an event, and a trajectory
+              through a shared witness graph.
+            </p>
+          </div>
+          <div class="method-spread">
+            <figure class="framework">
+              <button
+                id="open-framework"
+                class="figure-button"
+                aria-label="Enlarge the ReasonLens framework diagram"
+              >
+                <img
+                  src="assets/framework.webp"
+                  width="2400"
+                  height="1020"
+                  alt="ReasonLens framework: revisable joint hypotheses, output-grounded evidence composition, evidence-directed active perception, and dependency-guided grounding revision"
+                  loading="lazy"
+                /><span class="enlarge-label"
+                  >View full framework <span aria-hidden="true">⤢</span></span
+                >
+              </button>
+              <figcaption>
+                The witness graph guides inspection and revision of the target
+                tube.
+              </figcaption>
+            </figure>
+
+            <div class="method-notes">
+              <article>
+                <h3>Keep alternatives open</h3>
+                <p>
+                  Time-first and person-first proposals retain several possible
+                  participants and events. New observations can revise either
+                  choice.
+                </p>
+              </article>
+              <article>
+                <h3>Compose a witness</h3>
+                <p>
+                  Appearance identifies A. The interaction establishes that A
+                  pulls B. Only observations with compatible roles and timing
+                  can support the same output.
+                </p>
+              </article>
+              <article>
+                <h3>Inspect the missing evidence</h3>
+                <p>
+                  Boundary probes locate the start and end of the pull. The
+                  graph identifies which checks to repeat when a participant or
+                  interval changes.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="cases"
+        class="casebook chapter"
+        aria-labelledby="cases-title"
+      >
+        <div class="wrap">
+          <header class="chapter-intro">
+            <div>
+              <div class="kicker"><i></i>Case studies</div>
+              <h2 id="cases-title">
+                Inside four<br />
+                <em>grounding traces.</em>
+              </h2>
+            </div>
+            <p>
+              Open a card to see the original figure from Appendix D, with all ten
+              sampled frames and the decisions behind the candidate trajectory.
+            </p>
+          </header>
+          <div class="archive-desk">
+            <a
+              class="archive-card"
+              href="assets/cases/figure-1.webp"
+              data-viewer="case-1"
+              aria-haspopup="dialog"
+              aria-label="Open the paper figure for case 1: Leaving the elevator"
+              ><span class="archive-tag"
+                ><b>Case 01</b><span>Joint hypothesis search</span></span
+              >
+              <h3>Leaving the elevator</h3>
+              <span class="proof-strip"
+                ><span
+                  ><img
+                    src="assets/cases/case1-2.webp"
+                    width="423"
+                    height="321"
+                    alt="Leaving the elevator, frame 383"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case1-5.webp"
+                    width="422"
+                    height="321"
+                    alt="Leaving the elevator, frame 455"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case1-7.webp"
+                    width="423"
+                    height="321"
+                    alt="Leaving the elevator, frame 491"
+                    loading="lazy" /></span></span
+              ><span class="archive-action"
+                >View paper figure <i aria-hidden="true">⤢</i></span
+              ></a
+            ><a
+              class="archive-card"
+              href="assets/cases/figure-2.webp"
+              data-viewer="case-2"
+              aria-haspopup="dialog"
+              aria-label="Open the paper figure for case 2: Three actions, one participant"
+              ><span class="archive-tag"
+                ><b>Case 02</b><span>Multi-event grounding</span></span
+              >
+              <h3>Three actions, one participant</h3>
+              <span class="proof-strip"
+                ><span
+                  ><img
+                    src="assets/cases/case2-3.webp"
+                    width="498"
+                    height="293"
+                    alt="Three actions, one participant, frame 50"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case2-7.webp"
+                    width="499"
+                    height="293"
+                    alt="Three actions, one participant, frame 135"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case2-10.webp"
+                    width="499"
+                    height="293"
+                    alt="Three actions, one participant, frame 200"
+                    loading="lazy" /></span></span
+              ><span class="archive-action"
+                >View paper figure <i aria-hidden="true">⤢</i></span
+              ></a
+            ><a
+              class="archive-card"
+              href="assets/cases/figure-3.webp"
+              data-viewer="case-3"
+              aria-haspopup="dialog"
+              aria-label="Open the paper figure for case 3: Walking to the window"
+              ><span class="archive-tag"
+                ><b>Case 03</b><span>Complementary inspections</span></span
+              >
+              <h3>Walking to the window</h3>
+              <span class="proof-strip"
+                ><span
+                  ><img
+                    src="assets/cases/case3-3.webp"
+                    width="432"
+                    height="321"
+                    alt="Walking to the window, frame 63"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case3-6.webp"
+                    width="432"
+                    height="321"
+                    alt="Walking to the window, frame 132"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case3-9.webp"
+                    width="432"
+                    height="321"
+                    alt="Walking to the window, frame 260"
+                    loading="lazy" /></span></span
+              ><span class="archive-action"
+                >View paper figure <i aria-hidden="true">⤢</i></span
+              ></a
+            ><a
+              class="archive-card"
+              href="assets/cases/figure-4.webp"
+              data-viewer="case-4"
+              aria-haspopup="dialog"
+              aria-label="Open the paper figure for case 4: The dog and its partner"
+              ><span class="archive-tag"
+                ><b>Case 04</b><span>Nonhuman target grounding</span></span
+              >
+              <h3>The dog and its partner</h3>
+              <span class="proof-strip"
+                ><span
+                  ><img
+                    src="assets/cases/case4-2.webp"
+                    width="241"
+                    height="321"
+                    alt="The dog and its partner, frame 680"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case4-6.webp"
+                    width="241"
+                    height="321"
+                    alt="The dog and its partner, frame 820"
+                    loading="lazy" /></span
+                ><span
+                  ><img
+                    src="assets/cases/case4-10.webp"
+                    width="241"
+                    height="321"
+                    alt="The dog and its partner, frame 976"
+                    loading="lazy" /></span></span
+              ><span class="archive-action"
+                >View paper figure <i aria-hidden="true">⤢</i></span
+              ></a
+            >
+          </div>
+          <dialog class="case-viewer" id="case-1" aria-labelledby="case-title-1">
+            <header class="figure-tools">
+              <h3 id="case-title-1"><small>Case 01</small>Leaving the elevator</h3>
+              <button type="button" class="zoom-case" aria-pressed="false">Zoom in</button>
+              <button type="button" class="dismiss-case" aria-label="Close case study" autofocus>×</button>
+            </header>
+            <div class="figure-stage" tabindex="0" aria-label="Paper figure. Tap to close.">
+              <img loading="lazy" src="assets/cases/figure-1.webp" width="2160" height="2700"
+                alt="Ten sampled frames and the reasoning trace for case 1. Coverage expansion grows the candidate set from seven output families to ten. A boundary probe then narrows the possible onset of the stop from frames 347–599 to 456–491." />
+            </div>
+          </dialog>
+          <dialog class="case-viewer" id="case-2" aria-labelledby="case-title-2">
+            <header class="figure-tools">
+              <h3 id="case-title-2"><small>Case 02</small>Three actions, one participant</h3>
+              <button type="button" class="zoom-case" aria-pressed="false">Zoom in</button>
+              <button type="button" class="dismiss-case" aria-label="Close case study" autofocus>×</button>
+            </header>
+            <div class="figure-stage" tabindex="0" aria-label="Paper figure. Tap to close.">
+              <img loading="lazy" src="assets/cases/figure-2.webp" width="2160" height="2700"
+                alt="Ten sampled frames and the reasoning trace for case 2. The possible end of arm folding narrows from frames 113–140 to 133–136. Inspecting the whole sequence leads to a different revision: the next candidate starts at frame 38 instead of 50, while its end stays at 201." />
+            </div>
+          </dialog>
+          <dialog class="case-viewer" id="case-3" aria-labelledby="case-title-3">
+            <header class="figure-tools">
+              <h3 id="case-title-3"><small>Case 03</small>Walking to the window</h3>
+              <button type="button" class="zoom-case" aria-pressed="false">Zoom in</button>
+              <button type="button" class="dismiss-case" aria-label="Close case study" autofocus>×</button>
+            </header>
+            <div class="figure-stage" tabindex="0" aria-label="Paper figure. Tap to close.">
+              <img loading="lazy" src="assets/cases/figure-3.webp" width="2160" height="2700"
+                alt="Ten sampled frames and the reasoning trace for case 3. A close view supports the boot description and motion evidence supports walking. The destination remains unresolved. After checking the candidate interval [40, 324), the verifier requests an earlier end." />
+            </div>
+          </dialog>
+          <dialog class="case-viewer" id="case-4" aria-labelledby="case-title-4">
+            <header class="figure-tools">
+              <h3 id="case-title-4"><small>Case 04</small>The dog and its partner</h3>
+              <button type="button" class="zoom-case" aria-pressed="false">Zoom in</button>
+              <button type="button" class="dismiss-case" aria-label="Close case study" autofocus>×</button>
+            </header>
+            <div class="figure-stage" tabindex="0" aria-label="Paper figure. Tap to close.">
+              <img loading="lazy" src="assets/cases/figure-4.webp" width="2160" height="2700"
+                alt="Ten sampled frames and the reasoning trace for case 4. The dog supplies the target trajectory and the adult supplies the interaction context. White fur is supported, while the smelling relation remains unresolved. Inspection of [680, 977) requests more context at both ends." />
+            </div>
+          </dialog>
+        </div>
+      </section>
+      <section id="results" class="results chapter">
+        <div class="wrap">
+          <div class="chapter-intro">
+            <div>
+              <div class="kicker"><i></i>Evaluation</div>
+              <h2>Grounding across <br /><em>three benchmarks.</em></h2>
+            </div>
+            <p>
+              Best among compared zero-shot methods on all ten reported metrics
+              across three benchmarks.
+            </p>
+          </div>
+          <div class="results-panel">
+            <div class="results-toolbar">
+              <div
+                class="dataset-controls"
+                role="group"
+                aria-label="Select benchmark"
+              >
+                <button data-dataset="hcv1" aria-pressed="true">
+                  HC-STVG v1</button
+                ><button data-dataset="hcv2" aria-pressed="false">
+                  HC-STVG v2</button
+                ><button data-dataset="vidstg" aria-pressed="false">
+                  VidSTG
+                </button>
+              </div>
+            </div>
+            <div class="results-content">
+              <div
+                class="chart"
+                id="results-chart"
+                role="img"
+                aria-label="HC-STVG v1 mean video IoU: LN-STVG 24.8, RealVG 29.5, ASTG 32.3, ReasonLens 38.4"
+              >
+                <div class="chart-axis">
+                  <span>Mean video IoU (%) · higher is better</span
+                  ><span id="chart-benchmark">HC-STVG v1</span>
+                </div>
+                <div id="chart-bars">
+                  <div class="bar-row">
+                    <span>LN-STVG</span>
+                    <div class="bar-track">
+                      <div class="bar" style="--value: 49.6%"></div>
+                    </div>
+                    <strong>24.8</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>RealVG</span>
+                    <div class="bar-track">
+                      <div class="bar" style="--value: 59.0%"></div>
+                    </div>
+                    <strong>29.5</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>ASTG</span>
+                    <div class="bar-track">
+                      <div class="bar" style="--value: 64.6%"></div>
+                    </div>
+                    <strong>32.3</strong>
+                  </div>
+                  <div class="bar-row ours">
+                    <span>ReasonLens</span>
+                    <div class="bar-track">
+                      <div class="bar" style="--value: 76.8%"></div>
+                    </div>
+                    <strong>38.4</strong>
+                  </div>
+                </div>
+                <div class="axis-ticks">
+                  <span>0</span><span>25</span><span>50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="citation" class="citation chapter">
+        <div class="wrap citation-layout">
+          <div>
+            <div class="kicker"><i></i>Reference</div>
+            <h2>Cite <em>ReasonLens.</em></h2>
+            <p>Xingyu Tan et al. · Preprint, 2026.</p>
+            <a class="text-link" href="assets/reasonlens.bib" download
+              >Download BibTeX</a
+            >
+          </div>
+          <div class="citation-code">
+            <div class="code-heading">
+              <span>BibTeX</span
+              ><button id="copy-citation" type="button">Copy citation</button>
+            </div>
+            <pre><code id="bibtex">@misc{tan2026reasonlens,
+  title = {ReasonLens: Active Perception and Neuro-Symbolic
+           Reasoning for Spatio-Temporal Video Grounding},
+  author = {Tan, Xingyu and Wang, Xiaoyang and Liu, Qing
+            and Xu, Xiwei and Yuan, Xin and Zhu, Liming
+            and Zhang, Wenjie},
+  year = {2026},
+  note = {Preprint},
+  url = {https://stevetantan.github.io/ReasonLens/}
+}</code></pre>
+            <span id="copy-status" class="sr-only" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="footer-shell">
+      <footer class="wrap footer">
+        <a class="brand" href="#top"
+          ><img src="assets/logo.webp" width="30" height="30" alt="" /><span
+            >Reason<span>Lens</span></span
+          ></a
+        >
+        <a href="#top">Back to top</a>
+        <a href="../">Xingyu Tan’s research</a>
+      </footer>
+    </div>
+    <dialog id="framework-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <h2 id="dialog-title">The ReasonLens framework</h2>
+        <button id="close-framework" aria-label="Close framework diagram">
+          ×
+        </button>
+      </div>
+      <img
+        src="assets/framework.webp"
+        width="2400"
+        height="1020"
+        alt="Expanded ReasonLens framework showing the hypothesis, evidence, perception, and revision loop"
+      /><a href="assets/framework.webp" target="_blank" rel="noopener"
+        >Open original image</a
+      >
+    </dialog>
+  </body>
+</html>
