@@ -333,7 +333,13 @@
                 linear-gradient(135deg, rgba(148, 163, 184, 0.24), rgba(148, 163, 184, 0.16)) border-box !important;
             box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
         }
-        #publications .group.relative:hover {
+        /* Ignore sticky touch hover on the toggle itself so a second tap can dim it. */
+        #publications .group.relative:is(
+            :hover:not(:has(> .publication-logo-toggle:hover)),
+            :active,
+            :has(> .publication-logo-toggle[aria-pressed="true"])
+        ) {
+            --paper-logo-opacity: var(--paper-logo-lit, 1);
             transform: translateY(-2px);
             background:
                 linear-gradient(#ffffff, #ffffff) padding-box,
@@ -390,7 +396,7 @@
         .publication-corner-icon {
             z-index: 1;
             object-fit: contain;
-            opacity: 0.105;
+            opacity: var(--paper-logo-opacity, var(--paper-logo-rest, 0.105));
             pointer-events: none;
             filter: saturate(1.05) contrast(1.04);
             transition: opacity 0.28s ease;
@@ -436,7 +442,7 @@
             .publication-logo-blindstep { --logo-visual-scale: 1.04; }
         }
         @media (hover: hover) and (pointer: fine) {
-            #publication-list-view > .group:is(:hover, :focus-within) .publication-corner-icon {
+            #publication-list-view > .group:focus-within .publication-corner-icon {
                 opacity: var(--paper-logo-lit, 1);
             }
         }
@@ -450,11 +456,10 @@
             .publication-logo-toggle {
                 display: block;
             }
-            .publication-corner-icon {
-                opacity: var(--paper-logo-rest, 0.32);
-            }
-            .publication-logo-toggle[aria-pressed="true"] + .publication-corner-icon {
-                opacity: var(--paper-logo-lit, 1);
+            @media (min-width: 768px) {
+                #publication-list-view {
+                    --paper-logo-rest: 0.32;
+                }
             }
         }
         @media (prefers-reduced-motion: reduce) {
