@@ -71,13 +71,15 @@ test('opened preview renders at actual dimensions and restores closing geometry'
 
 for (const mobile of [false, true]) {
     const platform = mobile ? 'mobile' : 'desktop';
-    test(platform + ' loads and zooms the TIDE preprint image', () => {
-        const app = setup('TIDE.webp', mobile);
-        assert.equal(app.source.src, mobile
-            ? 'https://example.test/assets/img/TIDE.webp'
-            : './assets/img/hd/TIDE.webp?v=20261215');
-        assert.equal(app.open().clone.src, app.source.src);
-    });
+    for (const filename of ['ReasonLens.webp', 'TIDE.webp']) {
+        test(platform + ' loads and zooms the correct preprint image: ' + filename, () => {
+            const app = setup(filename, mobile);
+            assert.equal(app.source.src, mobile
+                ? 'https://example.test/assets/img/' + filename
+                : './assets/img/hd/' + filename + '?v=20261215');
+            assert.equal(app.open().clone.src, app.source.src);
+        });
+    }
     test(platform + ' reuses the list image for zoom without another request', () => {
         const app = setup('Hydra.png', mobile);
         assert.equal(app.source.src, mobile

@@ -372,100 +372,89 @@
             position: relative;
             z-index: 2;
         }
-        .publication-corner-icon {
-            --logo-visual-scale: 1;
-            --logo-hover-scale: 1.04;
+        #publication-list-view {
+            --paper-logo-size: 5.5rem;
+        }
+        #publications #publication-list-view > .group:hover {
+            transform: none;
+        }
+        .publication-corner-icon,
+        .publication-logo-toggle {
             position: absolute;
             top: 50%;
-            right: 1.15rem;
+            right: 0.5rem;
+            width: var(--paper-logo-size);
+            height: var(--paper-logo-size);
+            transform: translateY(-50%);
+        }
+        .publication-corner-icon {
             z-index: 1;
-            width: clamp(5.2rem, 8.5vw, 7.4rem);
-            height: clamp(5.2rem, 8.5vw, 7.4rem);
-            padding: 0;
-            border-radius: 0;
             object-fit: contain;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
             opacity: 0.105;
             pointer-events: none;
             filter: saturate(1.05) contrast(1.04);
-            transform-origin: right center;
-            transform: translateY(-50%) scale(var(--logo-visual-scale));
-            transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                width 0.36s ease, height 0.36s ease,
-                opacity 0.28s ease;
+            transition: opacity 0.28s ease;
         }
-        .publication-logo-doctrace {
-            --logo-visual-scale: 1.21;
-            --logo-hover-scale: 1.26;
-        }
-        .publication-logo-bioweave {
-            --logo-visual-scale: 1.24;
-            --logo-hover-scale: 1.29;
-        }
-        .publication-logo-memotime {
-            --logo-visual-scale: 1.02;
-            --logo-hover-scale: 1.06;
-        }
-        .publication-logo-rgvq {
-            --logo-visual-scale: 1.05;
-            --logo-hover-scale: 1.10;
-        }
-        .publication-logo-proh {
-            --logo-visual-scale: 1.28;
-            --logo-hover-scale: 1.33;
-        }
-        .publication-logo-khpeak {
-            --logo-visual-scale: 1.13;
-            --logo-hover-scale: 1.18;
-        }
-        .publication-logo-skillzip {
-            --logo-visual-scale: 1.10;
-            --logo-hover-scale: 1.15;
-        }
-        .publication-logo-hyperagent {
-            --logo-visual-scale: 1.04;
-            --logo-hover-scale: 1.09;
-        }
-        .publication-logo-blindstep {
-            --logo-visual-scale: 1.04;
-            --logo-hover-scale: 1.09;
-        }
-        .publication-logo-kaleidokv {
-            --logo-visual-scale: 1.02;
-            --logo-hover-scale: 1.07;
+        .publication-logo-toggle {
+            display: none;
+            z-index: 1;
+            background: transparent;
+            border: 0;
+            padding: 0;
         }
         @media (min-width: 768px) {
             .publication-card-body {
                 min-height: 10rem;
             }
+            #publication-list-view > .group:has(.publication-corner-icon) .publication-card-body {
+                padding-right: 4rem;
+            }
         }
         @media (max-width: 767px) {
-            .publication-corner-icon {
+            #publication-list-view {
+                --paper-logo-size: 6.25rem;
+                --paper-logo-rest: 0.105;
+                --paper-logo-lit: 0.36;
+            }
+            .publication-corner-icon,
+            .publication-logo-toggle {
                 top: auto;
                 right: 0.9rem;
                 bottom: 0.9rem;
-                width: 6.25rem;
-                height: 6.25rem;
-                opacity: 0.105;
                 transform-origin: right bottom;
-                transform: scale(var(--logo-visual-scale));
+                transform: scale(var(--logo-visual-scale, 1));
+            }
+            .publication-logo-doctrace { --logo-visual-scale: 1.21; }
+            .publication-logo-bioweave { --logo-visual-scale: 1.24; }
+            .publication-logo-memotime,
+            .publication-logo-kaleidokv { --logo-visual-scale: 1.02; }
+            .publication-logo-rgvq { --logo-visual-scale: 1.05; }
+            .publication-logo-proh { --logo-visual-scale: 1.28; }
+            .publication-logo-khpeak { --logo-visual-scale: 1.13; }
+            .publication-logo-skillzip { --logo-visual-scale: 1.10; }
+            .publication-logo-hyperagent,
+            .publication-logo-blindstep { --logo-visual-scale: 1.04; }
+        }
+        @media (hover: hover) and (pointer: fine) {
+            #publication-list-view > .group:is(:hover, :focus-within) .publication-corner-icon {
+                opacity: var(--paper-logo-lit, 1);
             }
         }
-        @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-            /* Keep the full-color logo in its own right-hand text gutter. */
-            #publication-list-view > .group:has(.publication-corner-icon) .publication-card-body {
-                padding-right: 4.5rem;
+        @media (hover: none), (pointer: coarse) {
+            .publication-card-body > .pointer-events-auto {
+                pointer-events: none;
             }
-            #publication-list-view > .group:is(:hover, :focus-within) .publication-corner-icon {
-                right: 0.5rem;
-                z-index: 3;
-                width: 4.5rem;
-                height: 4.5rem;
-                opacity: 1;
-                transform: translateY(-50%);
+            .publication-card-body > .pointer-events-auto a {
+                pointer-events: auto;
+            }
+            .publication-logo-toggle {
+                display: block;
+            }
+            .publication-corner-icon {
+                opacity: var(--paper-logo-rest, 0.32);
+            }
+            .publication-logo-toggle[aria-pressed="true"] + .publication-corner-icon {
+                opacity: var(--paper-logo-lit, 1);
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -1650,12 +1639,7 @@
             <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-lg hover:border-blue-300 transition duration-300 border border-slate-200 flex flex-col md:flex-row gap-6 group relative">
                 <img src="./assets/img/ReasonLens_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
                 <div class="publication-visual w-full md:w-64 shrink-0 flex items-center justify-center rounded-lg bg-white relative z-0">
-                    <a href="./ReasonLens/" aria-label="Visit the ReasonLens project website" class="block w-full">
-                        <picture>
-                            <source media="(min-width: 768px)" srcset="./assets/img/hd/ReasonLens.webp">
-                            <img src="./assets/img/ReasonLens.webp" alt="ReasonLens framework overview" class="w-full max-h-48 object-contain group-hover:scale-105 transition duration-500" loading="lazy">
-                        </picture>
-                    </a>
+                    <img src="./assets/img/ReasonLens.webp" alt="ReasonLens framework overview" class="w-full max-h-48 object-contain group-hover:scale-105 transition duration-500" loading="lazy">
                 </div>
                 <div class="publication-card-body flex-1 relative z-10 pointer-events-none">
                     <h3 class="text-lg font-bold text-slate-900">
@@ -1666,7 +1650,7 @@
                     </div>
                     <div class="mt-3 flex flex-wrap items-center gap-2">
                         <span class="paper-tag bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded">Preprint 2026</span>
-                        <a href="./ReasonLens/" class="pointer-events-auto text-sm font-semibold text-blue-700 hover:underline"><i class="fas fa-globe" aria-hidden="true"></i> Project website</a>
+                        <a href="./ReasonLens/" class="pointer-events-auto text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe" aria-hidden="true"></i> Project Website</a>
                     </div>
                 </div>
             </div>
@@ -1711,9 +1695,9 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2606.10921" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2606.10921" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://zaixjun.github.io/DocTrace/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://zaixjun.github.io/DocTrace/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/DocTrace_compass_logo_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-doctrace" loading="lazy">
@@ -1738,7 +1722,7 @@
                         <span class="paper-tag bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded">Preprint 2026</span>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2611.19253" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2611.19253" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                     </div>
                 </div>
                 <img src="./assets/img/KaleidoKV_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-kaleidokv" loading="lazy">
@@ -1764,9 +1748,9 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2608.05604" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2608.05604" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="./SkillZip/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="./SkillZip/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/SkillZip_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-skillzip" loading="lazy">
@@ -1792,7 +1776,7 @@
                         <span class="bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded flex items-center gap-1"><i class="fas fa-star text-[10px]"></i> CORE A</span>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2610.41369" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2610.41369" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                     </div>
                 </div>
                 <img src="./assets/img/BlindStep_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-blindstep" loading="lazy">
@@ -1817,7 +1801,7 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2608.02650" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2608.02650" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                     </div>
                 </div>
                 <img src="./assets/img/HyperAgent_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-hyperagent" loading="lazy">
@@ -1842,9 +1826,9 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2606.16211" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2606.16211" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://stevetantan.github.io/BioWeave/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://stevetantan.github.io/BioWeave/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/BioMedHop_BioWeave_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-bioweave" loading="lazy">
@@ -1869,9 +1853,9 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2601.08739" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2601.08739" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://stevetantan.github.io/PrivGemo/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://stevetantan.github.io/PrivGemo/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/privgemo_logo_watermark_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
@@ -1897,9 +1881,9 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://arxiv.org/pdf/2508.06588" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://arxiv.org/pdf/2508.06588" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/AzusaFighting/RGVQ" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/AzusaFighting/RGVQ" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                     </div>
                 </div>
                 <img src="./assets/img/RGVQ_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-rgvq" loading="lazy">
@@ -1926,11 +1910,11 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792581" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792581" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/SteveTANTAN/MemoTime" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/SteveTANTAN/MemoTime" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://stevetantan.github.io/MemoTime/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://stevetantan.github.io/MemoTime/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/MemoTime_logo_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-memotime" loading="lazy">
@@ -1962,11 +1946,11 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792611" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792611" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/zaixjun/PRoH" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/zaixjun/PRoH" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792611" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://dl.acm.org/doi/10.1145/3774904.3792611" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                     </div>
                 </div>
                 <img src="./assets/img/PRoH_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-proh" loading="lazy">
@@ -1992,13 +1976,13 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://aclanthology.org/2025.emnlp-main.730/" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://aclanthology.org/2025.emnlp-main.730/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/SteveTANTAN/HydraRAG" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/SteveTANTAN/HydraRAG" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://stevetantan.github.io/Hydra/" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://stevetantan.github.io/Hydra/" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                         <span class="text-slate-300">|</span>
-                        <a href="./assets/files/EMNLP_HydraRAG_poster.pdf" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
+                        <a href="./assets/files/EMNLP_HydraRAG_poster.pdf" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
                     </div>
                 </div>
                 <img src="./assets/img/hydra-logo-purple-1024_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
@@ -2026,13 +2010,13 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://dl.acm.org/doi/abs/10.1145/3696410.3714892" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://dl.acm.org/doi/abs/10.1145/3696410.3714892" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/SteveTANTAN/PoG" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/SteveTANTAN/PoG" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/SteveTANTAN/PoG" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-globe"></i> Website</a>
+                        <a href="https://github.com/SteveTANTAN/PoG" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1 whitespace-nowrap"><i class="fas fa-globe"></i> Project Website</a>
                         <span class="text-slate-300">|</span>
-                        <a href="./assets/files/WWW_PoG_poster.pdf" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
+                        <a href="./assets/files/WWW_PoG_poster.pdf" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
                     </div>
                 </div>
                 <img src="./assets/img/PoG_logo_400.webp" alt="" aria-hidden="true" class="publication-corner-icon" loading="lazy">
@@ -2058,11 +2042,11 @@
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium pointer-events-auto">
-                        <a href="https://dl.acm.org/doi/10.1145/3583780.3615209" class="relative z-20 text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
+                        <a href="https://dl.acm.org/doi/10.1145/3583780.3615209" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="far fa-file-pdf"></i> PDF</a>
                         <span class="text-slate-300">|</span>
-                        <a href="https://github.com/SteveTANTAN/kh-peak" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/SteveTANTAN/kh-peak" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fab fa-github"></i> Code</a>
                         <span class="text-slate-300">|</span>
-                        <a href="./assets/files/CIKM_KHPeak_poster.pdf" class="relative z-20 text-slate-600 hover:text-slate-900 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
+                        <a href="./assets/files/CIKM_KHPeak_poster.pdf" class="relative z-20 text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"><i class="fas fa-image"></i> Poster</a>
                     </div>
                 </div>
                 <img src="./assets/img/KHPeak_logo_white_bg_400.webp" alt="" aria-hidden="true" class="publication-corner-icon publication-logo-khpeak" loading="lazy">
@@ -2705,9 +2689,9 @@
     <script src="./assets/js/mobile-research-tree.js?v=20261214"></script>
     <script src="./assets/js/scale.fix.js"></script>
     <script src="./assets/js/news-scroll.js"></script>
-    <script src="./assets/js/publication-areas.js"></script>
+    <script src="./assets/js/publication-areas.js?v=20261215"></script>
     <script src="./assets/js/vendor/medium-zoom-1.1.0.min.js"></script>
-    <script src="./assets/js/publication-zoom.js?v=20261215"></script>
+    <script src="./assets/js/publication-zoom.js?v=20261215-2"></script>
     <script>
         document.addEventListener('DOMContentLoaded',function(){
             var b=document.getElementById('nav-toggle');

@@ -41,6 +41,13 @@
     tooltip.hidden = true;
     document.body.appendChild(tooltip);
     var active = null;
+    var litLogo = null;
+
+    function setLitLogo(button) {
+        if (litLogo) litLogo.setAttribute('aria-pressed', 'false');
+        litLogo = button;
+        if (litLogo) litLogo.setAttribute('aria-pressed', 'true');
+    }
 
     function hideTooltip() {
         if (active) active.removeAttribute('aria-describedby');
@@ -72,6 +79,18 @@
         var card = body.parentElement;
         var visual = card.querySelector('.publication-visual');
         if (!heading || !row || !visual || visual.querySelector('.publication-image-header')) return;
+        var logo = card.querySelector('.publication-corner-icon');
+        if (logo) {
+            var toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'publication-logo-toggle';
+            toggle.setAttribute('aria-label', 'Highlight logo: ' + heading.textContent.trim());
+            toggle.setAttribute('aria-pressed', 'false');
+            toggle.addEventListener('click', function () {
+                setLitLogo(litLogo === toggle ? null : toggle);
+            });
+            logo.before(toggle);
+        }
         var venue = row.firstElementChild;
         if (!venue) return;
         var header = document.createElement('div');
@@ -126,10 +145,14 @@
     });
 
     document.addEventListener('pointerdown', function (event) {
+        if (litLogo && event.target !== litLogo) setLitLogo(null);
         if (!event.target.closest('.publication-area-dot')) hideTooltip();
     });
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') hideTooltip();
+        if (event.key === 'Escape') {
+            hideTooltip();
+            setLitLogo(null);
+        }
     });
     document.addEventListener('scroll', function () {
         if (!active) return;
