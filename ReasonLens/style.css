@@ -317,17 +317,6 @@ svg {
   offset-distance: 4%;
   animation: revolve 19s linear -0.8s infinite;
 }
-.outer .planet::after {
-  content: "";
-  position: absolute;
-  inset: 30% -42%;
-  transform: rotate(-8deg);
-  border: 1.5px solid #426e87;
-  border-top-color: transparent;
-  border-bottom-color: #b3f3eb;
-  border-radius: 50%;
-  box-shadow: 0 1px 0 #26445e99;
-}
 .crossing .planet {
   width: clamp(11px, 1.13vw, 17px);
   background: radial-gradient(circle at 24% 36%, #fff1bd, #e8aa68 28%, #b36238 65%, #6f3c35 94%);
