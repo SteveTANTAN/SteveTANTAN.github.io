@@ -266,13 +266,61 @@ const taskExamples = {
 };
 
 const wall = $(".task-wall");
+const dialog = $("#figure-dialog");
+let wallVisible = !("IntersectionObserver" in window);
+let wallPaused = reduced.matches;
+
+function playLabel(button, playing, suffix = "") {
+  button.querySelector("span").textContent =
+    (playing ? "Pause" : "Play") + suffix;
+  button
+    .querySelector("use")
+    .setAttribute("href", playing ? "#pause" : "#play");
+}
+
+// Only attach the current set of clips when the examples enter the viewport.
+function syncWall() {
+  const clips = all(".postcard video");
+  const active = wallVisible && !document.hidden && !dialog.open && !wallPaused;
+  playLabel($("#play-tasks"), !wallPaused, " all");
+  for (const clip of clips) {
+    clip.autoplay = active;
+    if (!active) {
+      clip.pause();
+      continue;
+    }
+    if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
+    clip.muted = true;
+    clip.play().catch((error) => {
+      if (
+        error.name === "NotAllowedError" &&
+        clip.isConnected &&
+        !dialog.open
+      ) {
+        wallPaused = true;
+        syncWall();
+      }
+    });
+  }
+}
+$("#play-tasks").onclick = () => {
+  wallPaused = !wallPaused;
+  syncWall();
+};
+reduced.addEventListener("change", () => {
+  wallPaused = reduced.matches;
+  syncWall();
+});
+
 function showExamples() {
   const data = taskExamples[benchmark];
   const cards = data.examples.map((item, index) => {
     const card = $("#task-card").content.firstElementChild.cloneNode(true);
-    const img = card.querySelector("img");
-    img.src = "./assets/" + item.image + ".webp";
-    img.alt = item.query + " " + item.description;
+    const clip = card.querySelector("video");
+    clip.poster = "./assets/" + item.image + ".webp";
+    clip.dataset.src =
+      "./assets/motion/" + item.category.toLowerCase() + ".mp4";
+    clip.setAttribute("aria-label", item.query);
     card.style.setProperty("--order", index);
     card.querySelector("small").textContent = String(index + 1).padStart(
       2,
@@ -281,7 +329,7 @@ function showExamples() {
     card.querySelector("b").textContent = item.category;
     card.setAttribute(
       "aria-label",
-      "Enlarge example " + (index + 1) + ". " + item.query,
+      "Enlarge animated example " + (index + 1) + ". " + item.query,
     );
     card.onclick = () => openTasks(index);
     return card;
@@ -291,27 +339,25 @@ function showExamples() {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-label", data.examples[index].query);
-    button.append(card.querySelector("img").cloneNode());
+    const thumbnail = new Image();
+    thumbnail.src = card.querySelector("video").poster;
+    thumbnail.alt = "";
+    button.append(thumbnail);
     button.onclick = () => browse(index - slideIndex);
     return button;
   });
   $(".filmstrip").replaceChildren(...thumbnails);
   $("#task-source").href = data.source;
   $("#task-source").textContent = data.name + " ↗";
-  $("#play-tasks").setAttribute(
-    "aria-label",
-    "Play all " + cards.length + " " + data.name + " examples",
-  );
+  syncWall();
 }
 showExamples();
 if ("IntersectionObserver" in window) {
-  const reveal = new IntersectionObserver(([entry], observer) => {
-    if (entry.isIntersecting) {
-      wall.classList.add("revealed");
-      observer.disconnect();
-    }
-  });
-  reveal.observe(wall);
+  new IntersectionObserver(([entry]) => {
+    wallVisible = entry.isIntersecting;
+    if (wallVisible) wall.classList.add("revealed");
+    syncWall();
+  }).observe(wall);
 }
 function updateResults() {
   const backbone = document.getElementById("backbone");
@@ -348,91 +394,108 @@ all("[data-benchmark]").forEach((button) => {
 document.getElementById("backbone").addEventListener("change", updateResults);
 updateResults();
 
-const dialog = document.getElementById("figure-dialog");
-const zoomFramework = document.getElementById("zoom-framework");
-const diagramViewport = dialog.querySelector(".dialog-image");
+const slideTools = $(".slide-tools");
+const diagramViewport = $(".dialog-image");
+const zoomButton = $("#zoom-framework");
+const largeImage = diagramViewport.querySelector("img");
+const movie = diagramViewport.querySelector("video");
+const comicButton = $("#show-comic");
+let slideIndex = 0;
+
 function setViewerZoom(zoomed) {
   diagramViewport.classList.toggle("is-zoomed", zoomed);
-  zoomFramework.setAttribute("aria-pressed", String(zoomed));
-  zoomFramework.textContent = zoomed ? "Fit to view" : "Zoom in";
+  zoomButton.setAttribute("aria-pressed", zoomed);
+  zoomButton.textContent = zoomed ? "Fit to view" : "Zoom in";
   diagramViewport.scrollLeft = 0;
   diagramViewport.scrollTop = 0;
 }
-zoomFramework.addEventListener("click", () => {
-  setPlaying(false);
-  setViewerZoom(zoomFramework.getAttribute("aria-pressed") !== "true");
-});
+zoomButton.onclick = () =>
+  setViewerZoom(!diagramViewport.classList.contains("is-zoomed"));
+
+function setMoviePlaying(playing) {
+  if (!playing || movie.hidden || !dialog.open) {
+    movie.pause();
+    return;
+  }
+  movie.muted = true;
+  movie.play().catch(() => playLabel($("#toggle-play"), !movie.paused));
+}
+movie.onplay = movie.onpause = () =>
+  playLabel($("#toggle-play"), !movie.paused);
+function showComic(show) {
+  setViewerZoom(false);
+  largeImage.hidden = !show;
+  movie.hidden = show;
+  comicButton.textContent = show ? "Animation" : "Comic";
+  $("#toggle-play").hidden = show;
+  setMoviePlaying(!show && !wallPaused);
+}
+comicButton.onclick = () => showComic(largeImage.hidden);
+movie.onerror = () => {
+  if (dialog.open && !slideTools.hidden) showComic(true);
+};
+$("#toggle-play").onclick = () => setMoviePlaying(movie.paused);
+
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
-  setPlaying(false);
+  movie.pause();
   slideTools.hidden = true;
   setViewerZoom(false);
+  syncWall();
 });
-
-function showImage(img, title) {
-  const large = dialog.querySelector("img");
-  large.src = img.src;
-  large.alt = img.alt;
-  $("#original").href = img.src;
-  $("#viewer-title").textContent = title;
-}
 all("#expand-figure, .figure-button").forEach(
   (button) =>
     (button.onclick = () => {
       slideTools.hidden = true;
-      setPlaying(false);
+      movie.hidden = true;
+      comicButton.hidden = true;
+      $("#original").hidden = false;
+      largeImage.hidden = false;
+      const img = $(".figure-button img");
+      largeImage.src = img.src;
+      largeImage.alt = img.alt;
+      $("#original").href = img.src;
+      $("#viewer-title").textContent = "Full framework";
       setViewerZoom(false);
-      showImage($(".figure-button img"), "Full framework");
       dialog.showModal();
+      syncWall();
     }),
 );
-const slideTools = $(".slide-tools");
-let slideIndex = 0;
-let slideTimer;
-function setPlaying(playing) {
-  clearInterval(slideTimer);
-  slideTimer = playing ? setInterval(() => stepTask(1), 5500) : null;
-  $("#toggle-play span").textContent = playing ? "Pause" : "Play";
-  $("#toggle-play use").setAttribute("href", playing ? "#pause" : "#play");
-  $("#task-query").setAttribute("aria-live", playing ? "off" : "polite");
-}
+
 function showTask(index) {
   const data = taskExamples[benchmark];
+  const item = data.examples[index];
+  const clip = wall.children[index].querySelector("video");
   slideIndex = index;
-  showImage(wall.children[index].querySelector("img"), data.name);
-  $("#task-query").textContent = data.examples[index].query;
+  $("#viewer-title").textContent = data.name;
+  largeImage.src = clip.poster;
+  largeImage.alt = item.query + " " + item.description;
+  movie.poster = clip.poster;
+  movie.src = clip.dataset.src;
+  movie.setAttribute("aria-label", item.query);
+  $("#task-query").textContent = item.query;
   all(".filmstrip button").forEach((button, i) =>
     button.setAttribute("aria-pressed", i === index),
   );
   $("#position").textContent = index + 1 + " / " + data.examples.length;
+  showComic(false);
 }
-function openTasks(index, play = false) {
-  setViewerZoom(false);
+function openTasks(index) {
   slideTools.hidden = false;
+  comicButton.hidden = false;
+  $("#original").hidden = true;
   showTask(index);
   dialog.showModal();
-  setPlaying(play);
+  syncWall();
+  setMoviePlaying(!wallPaused);
 }
-function stepTask(direction) {
-  const length = wall.children.length;
-  setViewerZoom(false);
-  showTask((slideIndex + direction + length) % length);
-  const image = diagramViewport.querySelector("img");
-  image.style.setProperty("--slide-direction", direction * 24 + "px");
-  image.classList.add("arriving");
-}
-diagramViewport.addEventListener("animationend", (event) =>
-  event.target.classList.remove("arriving"),
-);
 function browse(direction) {
-  setPlaying(false);
-  stepTask(direction);
+  const length = wall.children.length;
+  showTask((slideIndex + direction + length) % length);
+  movie.style.setProperty("--slide-direction", direction * 24 + "px");
+  movie.classList.add("arriving");
 }
-$("#play-tasks").onclick = () => openTasks(0, true);
-$("#toggle-play").onclick = () => {
-  if (!slideTimer) setViewerZoom(false);
-  setPlaying(!slideTimer);
-};
+movie.onanimationend = () => movie.classList.remove("arriving");
 $("#previous-task").onclick = () => browse(-1);
 $("#next-task").onclick = () => browse(1);
 document.addEventListener("keydown", (event) => {
@@ -474,7 +537,8 @@ diagramViewport.addEventListener("touchend", (event) => {
   swipeStart = null;
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && slideTimer) setPlaying(false);
+  syncWall();
+  if (document.hidden) movie.pause();
 });
 $("#close-figure").onclick = () => dialog.close();
 diagramViewport.onclick = () => dialog.close();

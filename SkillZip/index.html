@@ -36,8 +36,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261217-2" />
-    <script src="./script.js?v=20261217-2" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261217-3" />
+    <script src="./script.js?v=20261217-3" defer></script>
   </head>
   <body>
     <a class="skip" href="#overview">Skip to walkthrough</a>
@@ -604,14 +604,23 @@
                     >ALFWorld ↗</a
                   ></span
                 >
-                <button type="button" id="play-tasks" aria-haspopup="dialog">
-                  <svg class="icon"><use href="#play" /></svg>Play all
+                <button type="button" id="play-tasks">
+                  <svg class="icon"><use href="#pause" /></svg
+                  ><span>Pause all</span>
                 </button>
               </div>
               <div class="task-wall"></div>
               <template id="task-card">
                 <button type="button" class="postcard" aria-haspopup="dialog">
-                  <img width="1536" height="1024" loading="lazy" alt="" />
+                  <video
+                    width="960"
+                    height="640"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    disablepictureinpicture
+                  ></video>
                   <span
                     ><small></small><b></b
                     ><svg class="icon"><use href="#expand" /></svg
@@ -733,6 +742,7 @@
           rel="noopener"
           >Original ↗</a
         >
+        <button type="button" id="show-comic" hidden>Comic</button>
         <button id="zoom-framework" type="button" aria-pressed="false">
           Zoom in
         </button>
@@ -747,6 +757,14 @@
         aria-label="Enlarged figure. Click to close."
       >
         <img alt="" />
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          hidden
+        ></video>
       </div>
       <div class="slide-tools" hidden>
         <p id="task-query" aria-live="polite"></p>

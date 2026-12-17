@@ -223,6 +223,10 @@ footer .wrap {
   gap: 14px;
   color: var(--muted);
 }
+.eyebrow {
+  font-size: clamp(0.875rem, 1.26vw, 1.125rem);
+  letter-spacing: 0.115em;
+}
 .eyebrow b {
   color: var(--ink);
   font-weight: 700;
@@ -262,13 +266,15 @@ h1 span {
 }
 .authors {
   margin-top: 20px;
-  color: var(--muted);
+  color: #000;
+  font-weight: 700;
+  letter-spacing: -0.013em;
   font-size: clamp(0.835rem, 1.08vw, 0.92rem);
   text-wrap: balance;
 }
 .authors a {
-  font-weight: 750;
-  color: var(--ink);
+  font-weight: inherit;
+  color: inherit;
 }
 .authors a:hover,
 .source:hover,
@@ -283,9 +289,9 @@ sup {
 }
 .affiliations {
   margin-top: 6px;
-  color: #495877;
+  color: #000;
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 .affiliations span {
@@ -927,7 +933,10 @@ select {
 .postcard:nth-child(even):after {
   transform: rotate(5deg);
 }
-.postcard img {
+.postcard video {
+  display: block;
+  height: auto;
+  pointer-events: none;
   width: 100%;
   aspect-ratio: 1.5;
 }
@@ -1079,6 +1088,13 @@ footer .wrap {
 footer .wrap > span {
   color: var(--muted);
 }
+dialog [hidden] {
+  display: none !important;
+}
+.dialog-image video {
+  display: block;
+  pointer-events: none;
+}
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -1116,12 +1132,12 @@ dialog :is(button, a):hover {
   cursor: zoom-out;
   padding: 1.5vw;
 }
-.dialog-image img {
+.dialog-image :is(img, video) {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.dialog-image.is-zoomed img {
+.dialog-image.is-zoomed :is(img, video) {
   width: max(1100px, 200%);
   height: auto;
   max-width: none;
@@ -1175,7 +1191,9 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   dialog[open]:has(.slide-tools:not([hidden])):not(:has(.is-zoomed)) {
     grid-template-rows: auto minmax(0, 1fr) auto minmax(0, min(21dvh, 200px));
   }
-  dialog:has(.slide-tools:not([hidden])) .dialog-image:not(.is-zoomed) img {
+  dialog:has(.slide-tools:not([hidden]))
+    .dialog-image:not(.is-zoomed)
+    :is(img, video) {
     object-position: center bottom;
   }
   .slide-tools .filmstrip {
@@ -1371,6 +1389,14 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .label {
     font-size: 0.65rem;
     gap: 10px;
+  }
+  .eyebrow {
+    font-size: clamp(0.716rem, 3.3vw, 0.94rem);
+    letter-spacing: 0.078em;
+    gap: 8px;
+  }
+  .eyebrow i {
+    width: clamp(17px, 6vw, 30px);
   }
   h1 {
     font-size: clamp(5rem, 19.8vw, 7.3rem);
