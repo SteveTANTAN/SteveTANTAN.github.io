@@ -638,6 +638,10 @@ svg {
   padding: 0 4px;
   font: 700 0.7rem/1.5 var(--body);
 }
+.actor-binding b {
+  left: auto;
+  right: -1.5px;
+}
 .partner-binding b {
   background: var(--interaction);
 }
