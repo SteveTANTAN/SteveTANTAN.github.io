@@ -34,8 +34,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261217-2" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261217-3" />
+    <script src="script.js?v=20261217" defer></script>
     <title>ReasonLens | See the event. Follow the evidence.</title>
   </head>
   <body>
@@ -115,6 +115,17 @@
               <em>golden hair.</em>
             </h2>
           </header>
+          <figure class="source-film">
+            <video class="input-video" src="assets/playground.mp4"
+              width="640" height="480" poster="assets/interaction.webp?v=20261217"
+              autoplay muted loop playsinline controls preload="metadata"
+              aria-label="Input video of children on a playground"></video>
+            <figcaption>
+              <span>Input video · <a href="https://github.com/Guaranteer/VidSTG-Dataset" target="_blank" rel="noopener">VidSTG</a>
+                / <a href="https://xdshang.github.io/docs/vidor.html" target="_blank" rel="noopener">VidOR</a></span>
+              <small>Faces have been pixelated to protect privacy.</small>
+            </figcaption>
+          </figure>
           <div class="projection">
             <div class="scene-meta">
               <span id="frame-caption">During the pull</span
@@ -334,152 +345,175 @@
               </h2>
             </div>
             <p>
-              Open a card to see the original figure from Appendix D, with all ten
-              sampled frames and the decisions behind the candidate trajectory.
+              Select the frames below each video to open the original figure
+              from Appendix D and follow all ten observations.
             </p>
           </header>
           <div class="archive-desk">
-            <a
-              class="archive-card"
-              href="assets/cases/figure-1.webp"
-              data-viewer="case-1"
-              aria-haspopup="dialog"
-              aria-label="Open the paper figure for case 1: Leaving the elevator"
-              ><span class="archive-tag"
-                ><b>Case 01</b><span>Joint hypothesis search</span></span
-              >
+            <article class="archive-card">
+              <div class="archive-tag">
+                <b>Case 01</b><span>Joint hypothesis search</span>
+              </div>
               <h3>Leaving the elevator</h3>
-              <span class="proof-strip"
-                ><span
-                  ><img
-                    src="assets/cases/case1-2.webp"
-                    width="423"
-                    height="321"
-                    alt="Leaving the elevator, frame 383"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case1-5.webp"
-                    width="422"
-                    height="321"
-                    alt="Leaving the elevator, frame 455"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case1-7.webp"
-                    width="423"
-                    height="321"
-                    alt="Leaving the elevator, frame 491"
-                    loading="lazy" /></span></span
-              ><span class="archive-action"
-                >View paper figure <i aria-hidden="true">⤢</i></span
-              ></a
-            ><a
-              class="archive-card"
-              href="assets/cases/figure-2.webp"
-              data-viewer="case-2"
-              aria-haspopup="dialog"
-              aria-label="Open the paper figure for case 2: Three actions, one participant"
-              ><span class="archive-tag"
-                ><b>Case 02</b><span>Multi-event grounding</span></span
-              >
+              <figure class="case-film">
+                <video class="input-video" loading="lazy" src="assets/cases/case-1.mp4"
+                  poster="assets/cases/case1-5.webp" preload="metadata"
+                  autoplay muted loop playsinline controls
+                  aria-label="Input video for Leaving the elevator"></video>
+                <figcaption>Input video · <a href="https://github.com/tzhhhh123/HC-STVG" target="_blank" rel="noopener">HC-STVG v1</a></figcaption>
+              </figure>
+              <a class="case-figure-link" href="assets/cases/figure-1.webp"
+                data-viewer="case-1" aria-haspopup="dialog"
+                aria-label="Open the paper figure for case 1: Leaving the elevator">
+                <span class="proof-strip"
+                  ><span
+                    ><img
+                      src="assets/cases/case1-2.webp"
+                      width="423"
+                      height="321"
+                      alt="Leaving the elevator, frame 383"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case1-5.webp"
+                      width="422"
+                      height="321"
+                      alt="Leaving the elevator, frame 455"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case1-7.webp"
+                      width="423"
+                      height="321"
+                      alt="Leaving the elevator, frame 491"
+                      loading="lazy" /></span></span
+                >
+                <span class="archive-action">View paper figure <i aria-hidden="true">⤢</i></span>
+              </a>
+            </article>
+            <article class="archive-card">
+              <div class="archive-tag">
+                <b>Case 02</b><span>Multi-event grounding</span>
+              </div>
               <h3>Three actions, one participant</h3>
-              <span class="proof-strip"
-                ><span
-                  ><img
-                    src="assets/cases/case2-3.webp"
-                    width="498"
-                    height="293"
-                    alt="Three actions, one participant, frame 50"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case2-7.webp"
-                    width="499"
-                    height="293"
-                    alt="Three actions, one participant, frame 135"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case2-10.webp"
-                    width="499"
-                    height="293"
-                    alt="Three actions, one participant, frame 200"
-                    loading="lazy" /></span></span
-              ><span class="archive-action"
-                >View paper figure <i aria-hidden="true">⤢</i></span
-              ></a
-            ><a
-              class="archive-card"
-              href="assets/cases/figure-3.webp"
-              data-viewer="case-3"
-              aria-haspopup="dialog"
-              aria-label="Open the paper figure for case 3: Walking to the window"
-              ><span class="archive-tag"
-                ><b>Case 03</b><span>Complementary inspections</span></span
-              >
+              <figure class="case-film">
+                <video class="input-video" loading="lazy" src="assets/cases/case-2.mp4"
+                  poster="assets/cases/case2-7.webp" preload="metadata"
+                  autoplay muted loop playsinline controls
+                  aria-label="Input video for Three actions, one participant"></video>
+                <figcaption>Input video · <a href="https://github.com/tzhhhh123/HC-STVG" target="_blank" rel="noopener">HC-STVG v2</a></figcaption>
+              </figure>
+              <a class="case-figure-link" href="assets/cases/figure-2.webp"
+                data-viewer="case-2" aria-haspopup="dialog"
+                aria-label="Open the paper figure for case 2: Three actions, one participant">
+                <span class="proof-strip"
+                  ><span
+                    ><img
+                      src="assets/cases/case2-3.webp"
+                      width="498"
+                      height="293"
+                      alt="Three actions, one participant, frame 50"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case2-7.webp"
+                      width="499"
+                      height="293"
+                      alt="Three actions, one participant, frame 135"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case2-10.webp"
+                      width="499"
+                      height="293"
+                      alt="Three actions, one participant, frame 200"
+                      loading="lazy" /></span></span
+                >
+                <span class="archive-action">View paper figure <i aria-hidden="true">⤢</i></span>
+              </a>
+            </article>
+            <article class="archive-card">
+              <div class="archive-tag">
+                <b>Case 03</b><span>Complementary inspections</span>
+              </div>
               <h3>Walking to the window</h3>
-              <span class="proof-strip"
-                ><span
-                  ><img
-                    src="assets/cases/case3-3.webp"
-                    width="432"
-                    height="321"
-                    alt="Walking to the window, frame 63"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case3-6.webp"
-                    width="432"
-                    height="321"
-                    alt="Walking to the window, frame 132"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case3-9.webp"
-                    width="432"
-                    height="321"
-                    alt="Walking to the window, frame 260"
-                    loading="lazy" /></span></span
-              ><span class="archive-action"
-                >View paper figure <i aria-hidden="true">⤢</i></span
-              ></a
-            ><a
-              class="archive-card"
-              href="assets/cases/figure-4.webp"
-              data-viewer="case-4"
-              aria-haspopup="dialog"
-              aria-label="Open the paper figure for case 4: The dog and its partner"
-              ><span class="archive-tag"
-                ><b>Case 04</b><span>Nonhuman target grounding</span></span
-              >
+              <figure class="case-film">
+                <video class="input-video" loading="lazy" src="assets/cases/case-3.mp4"
+                  poster="assets/cases/case3-6.webp" preload="metadata"
+                  autoplay muted loop playsinline controls
+                  aria-label="Input video for Walking to the window"></video>
+                <figcaption>Input video · <a href="https://github.com/tzhhhh123/HC-STVG" target="_blank" rel="noopener">HC-STVG v1</a></figcaption>
+              </figure>
+              <a class="case-figure-link" href="assets/cases/figure-3.webp"
+                data-viewer="case-3" aria-haspopup="dialog"
+                aria-label="Open the paper figure for case 3: Walking to the window">
+                <span class="proof-strip"
+                  ><span
+                    ><img
+                      src="assets/cases/case3-3.webp"
+                      width="432"
+                      height="321"
+                      alt="Walking to the window, frame 63"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case3-6.webp"
+                      width="432"
+                      height="321"
+                      alt="Walking to the window, frame 132"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case3-9.webp"
+                      width="432"
+                      height="321"
+                      alt="Walking to the window, frame 260"
+                      loading="lazy" /></span></span
+                >
+                <span class="archive-action">View paper figure <i aria-hidden="true">⤢</i></span>
+              </a>
+            </article>
+            <article class="archive-card">
+              <div class="archive-tag">
+                <b>Case 04</b><span>Nonhuman target grounding</span>
+              </div>
               <h3>The dog and its partner</h3>
-              <span class="proof-strip"
-                ><span
-                  ><img
-                    src="assets/cases/case4-2.webp"
-                    width="241"
-                    height="321"
-                    alt="The dog and its partner, frame 680"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case4-6.webp"
-                    width="241"
-                    height="321"
-                    alt="The dog and its partner, frame 820"
-                    loading="lazy" /></span
-                ><span
-                  ><img
-                    src="assets/cases/case4-10.webp"
-                    width="241"
-                    height="321"
-                    alt="The dog and its partner, frame 976"
-                    loading="lazy" /></span></span
-              ><span class="archive-action"
-                >View paper figure <i aria-hidden="true">⤢</i></span
-              ></a
-            >
+              <figure class="case-film">
+                <video class="input-video" loading="lazy" src="assets/cases/case-4.mp4"
+                  poster="assets/cases/case4-6.webp" preload="metadata"
+                  autoplay muted loop playsinline controls
+                  aria-label="Input video for The dog and its partner"></video>
+                <figcaption>Input video · <a href="https://github.com/Guaranteer/VidSTG-Dataset" target="_blank" rel="noopener">VidSTG</a></figcaption>
+              </figure>
+              <a class="case-figure-link" href="assets/cases/figure-4.webp"
+                data-viewer="case-4" aria-haspopup="dialog"
+                aria-label="Open the paper figure for case 4: The dog and its partner">
+                <span class="proof-strip"
+                  ><span
+                    ><img
+                      src="assets/cases/case4-2.webp"
+                      width="241"
+                      height="321"
+                      alt="The dog and its partner, frame 680"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case4-6.webp"
+                      width="241"
+                      height="321"
+                      alt="The dog and its partner, frame 820"
+                      loading="lazy" /></span
+                  ><span
+                    ><img
+                      src="assets/cases/case4-10.webp"
+                      width="241"
+                      height="321"
+                      alt="The dog and its partner, frame 976"
+                      loading="lazy" /></span></span
+                >
+                <span class="archive-action">View paper figure <i aria-hidden="true">⤢</i></span>
+              </a>
+            </article>
           </div>
           <dialog class="case-viewer" id="case-1" aria-labelledby="case-title-1">
             <header class="figure-tools">

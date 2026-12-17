@@ -147,7 +147,7 @@
     });
   });
 
-  document.querySelectorAll(".archive-card").forEach((card) => {
+  document.querySelectorAll(".case-figure-link").forEach((card) => {
     const viewer = document.getElementById(card.dataset.viewer);
     const stage = viewer.querySelector(".figure-stage");
     const zoom = viewer.querySelector(".zoom-case");

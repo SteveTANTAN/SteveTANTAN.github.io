@@ -387,6 +387,48 @@ svg {
 .scene-title em:last-child {
   color: var(--interaction);
 }
+.input-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #100f16;
+  border-radius: 10px;
+}
+.source-film {
+  max-width: 760px;
+  margin: 4px auto 24px;
+}
+.source-film figcaption,
+.case-film figcaption {
+  font-size: .8rem;
+  text-align: center;
+}
+.source-film figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  color: #e3dce9;
+}
+.source-film small {
+  color: #c4bfcc;
+  font-size: .76rem;
+}
+.source-film a,
+.case-film a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.source-film a:hover,
+.case-film a:hover {
+  text-decoration-color: currentColor;
+}
 .projection {
   --cell: clamp(270px, 36%, 418px);
 }
@@ -1356,7 +1398,7 @@ dialog > a {
 .archive-desk {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 3vw, 44px) 6%;
+  gap: 48px 6%;
   max-width: 1080px;
   margin: auto;
   padding: 20px 18px 76px;
@@ -1441,11 +1483,29 @@ dialog > a {
   font: 400 clamp(1.5rem, 2.4vw, 2.25rem) / 1.1 var(--serif);
   letter-spacing: -0.045em;
 }
+.case-film {
+  position: relative;
+  z-index: 1;
+}
+.case-film .input-video {
+  background: #211e2810;
+  border-radius: 7px;
+}
+.case-film figcaption {
+  margin: 7px 0 15px;
+  color: var(--stamp);
+}
+.case-figure-link {
+  display: block;
+}
+.case-figure-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .proof-strip {
   display: grid;
   gap: 4px;
-}
-.proof-strip {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 6px;
   background: #201e23;
@@ -1478,10 +1538,9 @@ dialog > a {
     box-shadow: 0 17px 29px -10px #4c374650;
   }
 }
-.archive-card:focus-visible {
+.archive-card:focus-within {
   z-index: 1;
   transform: translateY(var(--lift));
-  outline-offset: 4px;
 }
 body:has(.case-viewer[open]) {
   overflow: hidden;
@@ -1566,6 +1625,13 @@ body:has(.case-viewer[open]) {
   .archive-desk {gap: 24px}
 }
 @media (max-width: 650px) {
+  .source-film .input-video {
+    aspect-ratio: 4 / 3;
+  }
+  .source-film figcaption {
+    flex-direction: column;
+    align-items: center;
+  }
   .nav-links a[href="#cases"] {
     display: none;
   }
