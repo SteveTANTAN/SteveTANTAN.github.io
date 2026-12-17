@@ -16,7 +16,7 @@ function setup() {
   function clip() {
     const listeners = {};
     return {
-      top: 900, paused: true, controls: true, dataset: {}, attempts: 0,
+      top: 900, paused: true, dataset: {}, attempts: 0,
       getBoundingClientRect() { return { top: this.top, bottom: this.top + 200, height: 200 }; },
       getAttribute() { return null; },
       addEventListener(name, handler) { listeners[name] = handler; },
@@ -30,11 +30,11 @@ function setup() {
     };
   }
   const videos = [clip(), clip()];
-  context.watchInlineVideos(videos, { enabled: () => true });
+  context.watchInlineVideos(videos, { enabled: () => true, individual: true });
   return { events, videos };
 }
 
-test("load and scroll start only visible clips and preserve a native pause", async () => {
+test("load and scroll start only visible clips and preserve a manual pause", async () => {
   const { events, videos: [a, b] } = setup();
   a.top = 100;
   events.load();
@@ -67,9 +67,13 @@ test("a touch retries blocked videos synchronously without toggling the tapped p
   await Promise.resolve();
   assert.ok(a.paused && b.paused);
   a.denied = b.denied = false;
-  events.touchend({ isTrusted: true, target: a });
+  const toggle = {
+    previousElementSibling: a,
+    closest(selector) { return selector === ".video-toggle" ? this : null; },
+  };
+  events.touchend({ isTrusted: true, target: toggle });
   assert.ok(!b.paused);
   assert.equal(a.attempts, 1);
-  await a.play(); // Native controls handle the tapped video.
+  await a.play(); // The button handles the tapped video.
   assert.ok(!a.paused && !b.paused);
 });

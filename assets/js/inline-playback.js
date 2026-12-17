@@ -1,5 +1,5 @@
 // A group shares playback policy, but each clip loads and plays independently.
-function watchInlineVideos(videos, { enabled, onVisible, onBlocked }) {
+function watchInlineVideos(videos, { enabled, onVisible, onBlocked, individual = false }) {
   const blocked = new Set();
   const paused = new Set();
   const playing = new Set();
@@ -25,7 +25,7 @@ function watchInlineVideos(videos, { enabled, onVisible, onBlocked }) {
       if (visible) onVisible?.();
       const autoplay = visible && active && !paused.has(video);
       if (video.autoplay !== autoplay) video.autoplay = autoplay;
-      if (!visible || (!active && !video.controls)) {
+      if (!visible || (!active && !individual)) {
         blocked.delete(video);
         playing.delete(video);
         if (!video.paused) video.pause();
@@ -71,9 +71,9 @@ function watchInlineVideos(videos, { enabled, onVisible, onBlocked }) {
       if (blocked.size) sync(video);
     });
     video.addEventListener("pause", () => {
-      // Only the clips with native controls can be paused individually.
+      // Keep a manual pause separate from a pause caused by scrolling.
       if (!video.paused || video.seeking || !playing.delete(video)) return;
-      if (!video.controls || document.hidden || !inView(video)) return;
+      if (!individual || document.hidden || !inView(video)) return;
       paused.add(video);
       video.autoplay = false;
     });
@@ -85,7 +85,8 @@ function watchInlineVideos(videos, { enabled, onVisible, onBlocked }) {
   // or IntersectionObserver fires. Leave the tapped player's controls alone.
   function retry(event) {
     if (!event.isTrusted || event.target.closest?.(".play-tasks")) return;
-    sync(event.target);
+    const toggle = event.target.closest?.(".video-toggle");
+    sync(toggle ? toggle.previousElementSibling : event.target);
   }
   document.addEventListener("touchend", retry, { passive: true });
   document.addEventListener("click", retry, true);

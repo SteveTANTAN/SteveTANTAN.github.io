@@ -1,9 +1,26 @@
 (() => {
   "use strict";
 
-  // Some mobile players replace even the poster with a black error screen.
   const videos = document.querySelectorAll("video.input-video");
   for (const video of videos) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "video-toggle";
+    const name = video.getAttribute("aria-label");
+    function updateToggle() {
+      toggle.classList.toggle("is-paused", video.paused);
+      toggle.setAttribute("aria-label", (video.paused ? "Play " : "Pause ") + name);
+    }
+    toggle.onclick = () => {
+      if (video.paused) video.play().catch(updateToggle);
+      else video.pause();
+    };
+    video.after(toggle);
+    video.addEventListener("play", updateToggle);
+    video.addEventListener("pause", updateToggle);
+    updateToggle();
+
+    // Some mobile players replace even the poster with a black error screen.
     function showRetry() {
       if (video.hidden) return;
       const retry = document.createElement("button");
@@ -17,21 +34,24 @@
       retry.append(poster, label);
       retry.onclick = () => {
         retry.remove();
-        video.hidden = false;
+        video.hidden = toggle.hidden = false;
         video.load();
         video.play().catch(() => {
           if (video.error) showRetry();
         });
       };
-      video.hidden = true;
-      video.after(retry);
+      video.hidden = toggle.hidden = true;
+      toggle.after(retry);
     }
     video.addEventListener("error", showRetry);
     if (video.error) showRetry();
   }
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const syncVideos = watchInlineVideos(videos, { enabled: () => !reduced.matches });
+  const syncVideos = watchInlineVideos(videos, {
+    enabled: () => !reduced.matches,
+    individual: true,
+  });
   reduced.addEventListener("change", () => syncVideos());
 
   const demo = document.querySelector(".demo");
