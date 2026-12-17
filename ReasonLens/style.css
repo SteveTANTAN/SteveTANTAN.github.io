@@ -209,19 +209,25 @@ svg {
 }
 .authors {
   margin: 17px 0 0;
-  font-size: clamp(0.83rem, 1.3vw, 0.9rem);
+  font-size: clamp(0.83rem, 1.18vw, 0.9rem);
+  letter-spacing: -.013em;
   text-wrap: balance;
 }
 @media (min-width: 1024px) {
   .authors {
     /* Let the byline use part of the gap before the logo. */
-    margin-inline-end: -6%;
+    margin-inline-end: -11.5%;
   }
 }
 .affiliations {
   margin-top: 6px;
   font-size: .84rem;
   letter-spacing: .02em;
+}
+.hero sup {
+  font-size: .67em;
+  line-height: 0;
+  color: var(--iris);
 }
 .affiliations span {
   margin-inline: .3em;
