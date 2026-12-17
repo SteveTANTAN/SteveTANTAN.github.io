@@ -329,7 +329,6 @@ function setupBenchmark(section) {
   const wall = section.querySelector(".task-wall");
   const toggle = section.querySelector(".play-tasks");
   const gallery = { data, wall, paused: reduced.matches };
-  let visible = !("IntersectionObserver" in window);
   const cards = data.examples.map((item, index) => {
     const card = $("#task-card").content.firstElementChild.cloneNode(true);
     const clip = card.querySelector("video");
@@ -337,6 +336,14 @@ function setupBenchmark(section) {
     clip.dataset.src =
       "./assets/motion/" + item.category.toLowerCase() + ".mp4";
     clip.setAttribute("aria-label", item.query);
+    clip.addEventListener("error", () => {
+      // The card can still open the original comic if a decoder fails.
+      const poster = new Image();
+      poster.alt = "";
+      poster.src = clip.poster;
+      clip.hidden = true;
+      clip.after(poster);
+    });
     card.style.setProperty("--order", index);
     card.querySelector("small").textContent = String(index + 1).padStart(
       2,
@@ -352,49 +359,71 @@ function setupBenchmark(section) {
   });
   wall.replaceChildren(...cards);
 
-  // Loading and playback are independent for the two groups.
-  function sync() {
-    const active =
-      visible && !document.hidden && !dialog.open && !gallery.paused;
-    playLabel(toggle, !gallery.paused, " all");
+  // A phone can show just one row at a time. A failed play request
+  // belongs to that clip, not to the user's pause setting for the group.
+  const clips = [...wall.querySelectorAll("video")];
+  const visible = new Set();
+  const blocked = new Set();
+
+  function updateToggle() {
+    playLabel(toggle, !gallery.paused && !blocked.size, " all");
     toggle.setAttribute(
       "aria-label",
       toggle.textContent.trim() + " " + data.name + " animations",
     );
-    for (const clip of wall.querySelectorAll("video")) {
-      clip.autoplay = active;
-      if (!active) {
+  }
+
+  function sync() {
+    const active = !document.hidden && !dialog.open && !gallery.paused;
+    for (const clip of clips) {
+      const shouldPlay = active && visible.has(clip);
+      clip.autoplay = shouldPlay;
+      if (!shouldPlay) {
+        blocked.delete(clip);
         clip.pause();
         continue;
       }
-      if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
+      if (clip.error || !clip.paused || blocked.has(clip)) continue;
       clip.muted = true;
+      clip.playsInline = true;
+      if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
       clip.play().catch((error) => {
-        if (
-          error.name === "NotAllowedError" &&
-          !dialog.open &&
-          !gallery.paused
-        ) {
-          gallery.paused = true;
-          sync();
+        if (error.name === "NotAllowedError" && clip.autoplay && clip.paused) {
+          blocked.add(clip);
+          updateToggle();
         }
       });
     }
+    updateToggle();
   }
+
   toggle.onclick = () => {
-    gallery.paused = !gallery.paused;
+    gallery.paused = !gallery.paused && !blocked.size;
+    blocked.clear();
     sync();
   };
   reduced.addEventListener("change", () => {
     gallery.paused = reduced.matches;
     sync();
   });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) wall.classList.add("revealed");
-      sync();
-    }).observe(wall);
+
+  const observer =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          }
+          if (visible.size) wall.classList.add("revealed");
+          sync();
+        })
+      : null;
+  for (const clip of clips) {
+    clip.addEventListener("playing", () => {
+      if (blocked.delete(clip)) updateToggle();
+    });
+    if (observer) observer.observe(clip);
+    else visible.add(clip);
   }
   sync();
   return sync;
@@ -563,6 +592,7 @@ diagramViewport.addEventListener("touchend", (event) => {
   }
   swipeStart = null;
 });
+window.addEventListener("pageshow", syncGalleries);
 document.addEventListener("visibilitychange", () => {
   syncGalleries();
   if (document.hidden) movie.pause();

@@ -1,6 +1,81 @@
 (() => {
   "use strict";
 
+  // Some mobile players replace even the poster with a black error screen.
+  const videos = document.querySelectorAll("video.input-video");
+  for (const video of videos) {
+    function showRetry() {
+      if (video.hidden) return;
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "video-retry";
+      const poster = new Image();
+      poster.alt = "";
+      poster.src = video.poster;
+      const label = document.createElement("span");
+      label.textContent = "Retry video";
+      retry.append(poster, label);
+      retry.onclick = () => {
+        retry.remove();
+        video.hidden = false;
+        video.load();
+        video.play().catch(() => {
+          if (video.error) showRetry();
+        });
+      };
+      video.hidden = true;
+      video.after(retry);
+    }
+    video.addEventListener("error", showRetry);
+    if (video.error) showRetry();
+  }
+
+  // Resume silent previews as they come back into view. Keep a pause
+  // made with the native controls separate from an offscreen pause.
+  if ("IntersectionObserver" in window) {
+    const visible = new Set();
+    const paused = new Set();
+
+    function syncVideos() {
+      for (const video of videos) {
+        const active = visible.has(video) && !document.hidden;
+        video.autoplay = active && !paused.has(video);
+        if (!active) {
+          video.pause();
+        } else if (!video.error && video.autoplay && video.paused && video.muted) {
+          // Native controls stay available if the browser requires a tap.
+          video.play().catch(() => {});
+        }
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      syncVideos();
+    });
+
+    for (const video of videos) {
+      video.muted = true;
+      video.playsInline = true;
+      video.addEventListener("pause", () => {
+        if (!video.paused || video.seeking || document.hidden || !visible.has(video))
+          return;
+        const rect = video.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          paused.add(video);
+          video.autoplay = false;
+        }
+      });
+      video.addEventListener("play", () => paused.delete(video));
+      observer.observe(video);
+    }
+    window.addEventListener("pageshow", syncVideos);
+    document.addEventListener("visibilitychange", syncVideos);
+  }
+
   const demo = document.querySelector(".demo");
   const stageButtons = [...document.querySelectorAll("button[data-stage]")];
   const stages = {

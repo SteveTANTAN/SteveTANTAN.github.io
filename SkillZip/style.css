@@ -1011,7 +1011,8 @@ select {
 .postcard:nth-child(even):after {
   transform: rotate(5deg);
 }
-.postcard video {
+.postcard > img,
+.postcard video:not([hidden]) {
   display: block;
   height: auto;
   pointer-events: none;
