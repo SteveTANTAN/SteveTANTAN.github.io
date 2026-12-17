@@ -202,21 +202,25 @@ svg {
   font: 400 clamp(1.2rem, 1.8vw, 1.62rem) / 1.38 var(--serif);
   letter-spacing: -0.018em;
 }
+.authors,
+.affiliations {
+  color: #000;
+  font-weight: 700;
+}
 .authors {
   margin: 17px 0 0;
-  color: var(--muted);
   font-size: clamp(0.83rem, 1.3vw, 0.9rem);
   text-wrap: balance;
 }
-.authors a {
-  font-weight: 650;
-  color: var(--ink);
+@media (min-width: 1024px) {
+  .authors {
+    /* Let the byline use part of the gap before the logo. */
+    margin-inline-end: -6%;
+  }
 }
 .affiliations {
   margin-top: 6px;
-  color: #66566e;
   font-size: .84rem;
-  font-weight: 550;
   letter-spacing: .02em;
 }
 .affiliations span {
