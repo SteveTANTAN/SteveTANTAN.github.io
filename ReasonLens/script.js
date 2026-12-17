@@ -30,51 +30,9 @@
     if (video.error) showRetry();
   }
 
-  // Resume silent previews as they come back into view. Keep a pause
-  // made with the native controls separate from an offscreen pause.
-  if ("IntersectionObserver" in window) {
-    const visible = new Set();
-    const paused = new Set();
-
-    function syncVideos() {
-      for (const video of videos) {
-        const active = visible.has(video) && !document.hidden;
-        video.autoplay = active && !paused.has(video);
-        if (!active) {
-          video.pause();
-        } else if (!video.error && video.autoplay && video.paused && video.muted) {
-          // Native controls stay available if the browser requires a tap.
-          video.play().catch(() => {});
-        }
-      }
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      syncVideos();
-    });
-
-    for (const video of videos) {
-      video.muted = true;
-      video.playsInline = true;
-      video.addEventListener("pause", () => {
-        if (!video.paused || video.seeking || document.hidden || !visible.has(video))
-          return;
-        const rect = video.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) {
-          paused.add(video);
-          video.autoplay = false;
-        }
-      });
-      video.addEventListener("play", () => paused.delete(video));
-      observer.observe(video);
-    }
-    window.addEventListener("pageshow", syncVideos);
-    document.addEventListener("visibilitychange", syncVideos);
-  }
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const syncVideos = watchInlineVideos(videos, { enabled: () => !reduced.matches });
+  reduced.addEventListener("change", () => syncVideos());
 
   const demo = document.querySelector(".demo");
   const stageButtons = [...document.querySelectorAll("button[data-stage]")];

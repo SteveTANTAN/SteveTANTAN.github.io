@@ -359,73 +359,35 @@ function setupBenchmark(section) {
   });
   wall.replaceChildren(...cards);
 
-  // A phone can show just one row at a time. A failed play request
-  // belongs to that clip, not to the user's pause setting for the group.
-  const clips = [...wall.querySelectorAll("video")];
-  const visible = new Set();
-  const blocked = new Set();
+  let showsPlay;
+  const sync = watchInlineVideos(wall.querySelectorAll("video"), {
+    enabled: () => !dialog.open && !gallery.paused,
+    onVisible: () => wall.classList.add("revealed"),
+    onBlocked(blocked) {
+      const showPlay = gallery.paused || blocked;
+      if (showsPlay === showPlay) return;
+      showsPlay = showPlay;
+      playLabel(toggle, !showPlay, " all");
+      toggle.setAttribute(
+        "aria-label",
+        toggle.textContent.trim() + " " + data.name + " animations",
+      );
+    },
+  });
 
-  function updateToggle() {
-    playLabel(toggle, !gallery.paused && !blocked.size, " all");
-    toggle.setAttribute(
-      "aria-label",
-      toggle.textContent.trim() + " " + data.name + " animations",
-    );
-  }
-
-  function sync() {
-    const active = !document.hidden && !dialog.open && !gallery.paused;
-    for (const clip of clips) {
-      const shouldPlay = active && visible.has(clip);
-      clip.autoplay = shouldPlay;
-      if (!shouldPlay) {
-        blocked.delete(clip);
-        clip.pause();
-        continue;
-      }
-      if (clip.error || !clip.paused || blocked.has(clip)) continue;
-      clip.muted = true;
-      clip.playsInline = true;
-      if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
-      clip.play().catch((error) => {
-        if (error.name === "NotAllowedError" && clip.autoplay && clip.paused) {
-          blocked.add(clip);
-          updateToggle();
-        }
-      });
-    }
-    updateToggle();
-  }
-
-  toggle.onclick = () => {
-    gallery.paused = !gallery.paused && !blocked.size;
-    blocked.clear();
+  // A pending autoplay retry can succeed between touch-down and click.
+  let requestedPlay;
+  toggle.onpointerdown = () => { requestedPlay = showsPlay; };
+  toggle.onpointercancel = () => { requestedPlay = undefined; };
+  toggle.onclick = (event) => {
+    gallery.paused = !(event.detail && requestedPlay !== undefined ? requestedPlay : showsPlay);
+    requestedPlay = undefined;
     sync();
   };
   reduced.addEventListener("change", () => {
     gallery.paused = reduced.matches;
     sync();
   });
-
-  const observer =
-    "IntersectionObserver" in window
-      ? new IntersectionObserver((entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) visible.add(entry.target);
-            else visible.delete(entry.target);
-          }
-          if (visible.size) wall.classList.add("revealed");
-          sync();
-        })
-      : null;
-  for (const clip of clips) {
-    clip.addEventListener("playing", () => {
-      if (blocked.delete(clip)) updateToggle();
-    });
-    if (observer) observer.observe(clip);
-    else visible.add(clip);
-  }
-  sync();
   return sync;
 }
 
@@ -592,9 +554,7 @@ diagramViewport.addEventListener("touchend", (event) => {
   }
   swipeStart = null;
 });
-window.addEventListener("pageshow", syncGalleries);
 document.addEventListener("visibilitychange", () => {
-  syncGalleries();
   if (document.hidden) movie.pause();
 });
 $("#close-figure").onclick = () => dialog.close();
