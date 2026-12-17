@@ -1,136 +1,163 @@
 "use strict";
 
-// These interactions illustrate the paper; they do not run the SkillZip system.
-const graphStage = document.querySelector(".graph-stage");
-const graphCaption = document.getElementById("graph-caption");
-const svgNS = "http://www.w3.org/2000/svg";
-const rawNodes = document.getElementById("raw-nodes");
-[104, 194, 284].forEach((y) => {
-  ["Load", "Normalize", "Check"].forEach((label, i) => {
-    const x = 158 + i * 79;
-    const group = document.createElementNS(svgNS, "g");
-    group.setAttribute("class", "raw-node");
-    const rect = document.createElementNS(svgNS, "rect");
-    Object.entries({ x, y: y - 18, width: 66, height: 36, rx: 7 }).forEach(
-      ([key, value]) => rect.setAttribute(key, value),
-    );
-    const text = document.createElementNS(svgNS, "text");
-    text.setAttribute("x", x + 33);
-    text.setAttribute("y", y + 4);
-    text.setAttribute("text-anchor", "middle");
-    text.textContent = label;
-    group.append(rect, text);
-    rawNodes.append(group);
-  });
-});
-document.querySelectorAll("[data-graph]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const compressed = button.dataset.graph === "compressed";
-    graphStage.dataset.state = button.dataset.graph;
-    document
-      .querySelectorAll("[data-graph]")
-      .forEach((item) =>
-        item.setAttribute("aria-pressed", String(item === button)),
-      );
-    document
-      .querySelector(".raw-content")
-      .setAttribute("aria-hidden", String(compressed));
-    document
-      .querySelector(".compressed-content")
-      .setAttribute("aria-hidden", String(!compressed));
-    document.getElementById("graph-title").textContent = compressed
-      ? "Shared procedures, compressed into reusable macros"
-      : "Repeated procedures across original skill packages";
-    graphCaption.textContent = compressed
-      ? "Shared routines become reversible macros. Each verifier stays connected."
-      : "Compatible loading, normalization, and checking routines recur across skills.";
-  });
-});
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => Array.from(document.querySelectorAll(selector));
 
-const methods = {
-  sec2graph: {
-    tag: "SOURCE-GROUNDED REPRESENTATION",
-    title: "Make the procedure visible.",
-    description:
-      "Split each skill into typed sections: inputs, operations, preconditions, verifiers, and outputs. Connect them through procedural dependencies while retaining pointers to the source.",
-    takeaway: "The reusable unit is an executable section graph.",
-    image: "./assets/sec2graph.webp",
-    caption: "Source-grounded sections form an executable graph.",
-    alt: "Skill documents separate into typed inputs, operations, guards, and verifier nodes, with provenance connections back to the source.",
-  },
-  motifzip: {
-    tag: "CONTRACT-PRESERVING COMPRESSION",
-    title: "Reuse a routine. Keep its contract.",
-    description:
-      "Find recurring section-level motifs with compatible interfaces. Replace valid occurrences with ported macros only when dependencies remain closed and verifiers stay reachable.",
-    takeaway: "A macro is a reversible graph rewrite, with recoverable source.",
-    image: "./assets/motifzip.webp",
-    caption: "Recurring motifs become macros with explicit ports.",
-    alt: "Repeated teal, white, and lilac procedural motifs are packed into a translucent macro with external ports and a connected verifier.",
-  },
-  pathhydrate: {
-    tag: "BUDGETED EXECUTABLE CONTEXT",
-    title: "Reveal only the detail a task needs.",
-    description:
-      "Anchor the task to relevant sections, close required dependencies, and repair missing execution roles. Render macros at the lowest sufficient detail, expanding them when execution requires it.",
-    takeaway: "Context stays compact, dependency-closed, and expandable.",
-    image: "./assets/pathhydrate.webp",
-    caption: "Expand only the detail needed for the current task.",
-    alt: "A compact macro progressively reveals its boundary contract, a short outline, and a complete highlighted executable path.",
-  },
-  rezip: {
-    tag: "EXECUTION-AWARE MAINTENANCE",
-    title: "Let the library keep learning.",
-    description:
-      "Match incoming skills against existing macros and promote new recurring motifs. Use execution traces to refine hydration, split incompatible routines, or retire risky abstractions.",
-    takeaway:
-      "Maintain reusable procedures as skills and execution evidence evolve.",
-    image: "./assets/rezip.webp",
-    caption: "New skills and execution evidence refine the library.",
-    alt: "New skill documents add a compatible branch to an existing graph while a feedback loop of execution traces guides refinement.",
-  },
+// The curves share a centre but vary in eccentricity and rotation, like
+// successive impressions on a geometric lathe.
+const weave = $(".weave");
+const threads = $(".threads");
+const svg = (name, attrs) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attrs))
+    node.setAttribute(key, value);
+  return node;
 };
-const tabs = [...document.querySelectorAll("[data-method]")];
-function showMethod(button) {
-  const method = methods[button.dataset.method];
-  tabs.forEach((tab) => {
-    tab.setAttribute("aria-selected", String(tab === button));
-    tab.tabIndex = tab === button ? 0 : -1;
-  });
-  document
-    .getElementById("method-panel")
-    .setAttribute("aria-labelledby", button.id);
-  ["tag", "title", "description", "takeaway"].forEach((key) => {
-    document.getElementById(`method-${key}`).textContent = method[key];
-  });
-  const illustration = document.getElementById("method-illustration");
-  illustration.src = method.image;
-  illustration.alt = method.alt;
-  document.getElementById("method-caption").textContent = method.caption;
+for (let i = 0; i < 68; i++) {
+  const t = i / 67;
+  const angle = Math.PI * t;
+  threads.append(
+    svg("ellipse", {
+      rx: 295 - 56 * Math.sin(angle),
+      ry: 104 + 71 * Math.sin(angle) ** 2,
+      transform: `rotate(${-28 + 47 * t})`,
+      opacity: 0.26 + 0.27 * Math.sin(angle),
+      "stroke-width": 0.86,
+    }),
+  );
 }
-tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => showMethod(tab));
-  tab.addEventListener("keydown", (event) => {
-    let next;
-    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-    if (event.key === "ArrowLeft")
-      next = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = tabs.length - 1;
-    if (next !== undefined) {
-      event.preventDefault();
-      tabs[next].focus();
-      showMethod(tabs[next]);
-    }
+const echo = svg("svg", {
+  viewBox: "-355 -270 710 540",
+  class: "echo",
+  "aria-hidden": "true",
+});
+echo.append(threads.cloneNode(true));
+$("#citation").append(echo);
+
+// Motion follows the same ellipses that are drawn in the print.
+const routes = $(".routes");
+
+for (const [rx, ry, phase, period, color, r] of [
+  [312, 117, 0.47, 29, "gold", 9],
+  [312, 117, 0.93, 29, "aqua", 12],
+  [266, 181, 0.23, 41, "blue", 9],
+  [266, 181, 0.67, 41, "gold", 5],
+]) {
+  const node = svg("g", {});
+  node.append(svg("circle", { r, fill: `url(#${color})` }));
+  node.append(
+    svg("animateMotion", {
+      path: `M${rx} 0A${rx} ${ry} 0 1 1 ${-rx} 0A${rx} ${ry} 0 1 1 ${rx} 0`,
+      dur: period + "s",
+      begin: -period * phase + "s",
+      repeatCount: "indefinite",
+    }),
+  );
+  routes.append(node);
+}
+
+let onScreen = true;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function syncMotion() {
+  if (reduced.matches || document.hidden || !onScreen) weave.pauseAnimations();
+  else weave.unpauseAnimations();
+}
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    syncMotion();
+  }).observe(weave);
+}
+reduced.addEventListener("change", syncMotion);
+document.addEventListener("visibilitychange", syncMotion);
+syncMotion();
+
+// A conceptual example, independent of the benchmark data below.
+const tones = ["#78e3d7", "#9abcff", "#ceb9fc"];
+for (const group of all(".traces g")) {
+  [...group.children].forEach((wire, i) => {
+    const line = wire.cloneNode();
+    line.setAttribute("class", "signal");
+    line.setAttribute("pathLength", "600");
+    line.style.setProperty("--tone", tones[i]);
+    group.append(line);
+  });
+}
+for (const tone of tones) {
+  for (const label of ["Load", "Normalize", "Check"]) {
+    const step = document.createElement("span");
+    step.style.setProperty("--tone", tone);
+    step.textContent = label;
+    $(".steps").append(step);
+  }
+}
+const board = $(".switchboard");
+function changeGraph(state) {
+  const zipped = state === "compressed";
+  $(".demo").dataset.state = state;
+  all("[data-graph]").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.graph === state),
+  );
+  board.setAttribute(
+    "aria-label",
+    zipped ? "Expand the shared routine" : "Compress repeated steps",
+  );
+  $("#graph-caption").textContent = zipped
+    ? "One reversible macro serves all three skills. Expand it to see the original steps."
+    : "Each skill repeats the same three steps. Combine them into one shared macro.";
+}
+all("[data-graph]").forEach(
+  (b) => (b.onclick = () => changeGraph(b.dataset.graph)),
+);
+board.onclick = () =>
+  changeGraph($(".demo").dataset.state === "raw" ? "compressed" : "raw");
+
+const methodViews = {
+  sec2graph: [
+    "Source-grounded sections form an executable graph.",
+    "Three documents become connected graphs of typed sections.",
+  ],
+  motifzip: [
+    "A shared macro preserves the connections to each verifier.",
+    "Three matching sequences pass through a common macro to a verification step.",
+  ],
+  pathhydrate: [
+    "A task can use a compact view or expand the underlying steps.",
+    "A macro reveals its contract, outline and full executable path.",
+  ],
+  rezip: [
+    "New skills and execution traces inform the next update.",
+    "A skill joins the graph and a loop feeds execution evidence back to it.",
+  ],
+};
+const methods = all("[data-method]");
+const illustration = $("#method-illustration");
+methods.forEach((button, index) => {
+  button.onclick = () => {
+    const key = button.dataset.method;
+    methods.forEach((item) => {
+      item.setAttribute("aria-expanded", item === button);
+      $("#note-" + item.dataset.method).hidden = item !== button;
+    });
+    $("#method-panel").setAttribute("aria-labelledby", button.id);
+    illustration.src = "./assets/" + key + ".webp";
+    const [caption, alt] = methodViews[key];
+    $("#method-caption").textContent = caption;
+    illustration.alt = alt;
+  };
+  button.addEventListener("keydown", (event) => {
+    const next = {
+      ArrowDown: (index + 1) % methods.length,
+      ArrowUp: (index + methods.length - 1) % methods.length,
+      Home: 0,
+      End: methods.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    methods[next].focus();
+    methods[next].click();
   });
 });
-showMethod(tabs[0]);
-// Warm the small WebP assets so tab switches do not wait on image downloads.
-Object.values(methods).forEach(({ image }) => {
-  const preload = new Image();
-  preload.src = image;
-});
-
 // Paper Table 1. Scores are task reward (%) or episode success rate (%).
 const scores = {
   minimax: {
@@ -162,7 +189,6 @@ methodNames.forEach((name, index) => {
 // Conceptual examples of published task types, not recorded benchmark runs.
 const taskExamples = {
   alfworld: {
-    title: "ALFWorld · everyday actions",
     source: "https://alfworld.github.io/",
     examples: [
       {
@@ -189,7 +215,6 @@ const taskExamples = {
     ],
   },
   skillsbench: {
-    title: "SkillsBench · diverse domains",
     source: "https://www.skillsbench.ai/skills",
     examples: [
       {
@@ -216,50 +241,26 @@ const taskExamples = {
     ],
   },
 };
-const taskCards = [...document.querySelectorAll(".task-example")];
-const taskPickers = [...document.querySelectorAll("[data-task-index]")];
-function selectTask(index) {
-  taskCards.forEach((card, i) => {
-    card.classList.toggle("is-front", i === index);
-    card.setAttribute("aria-pressed", String(i === index));
-    taskPickers[i].setAttribute("aria-pressed", String(i === index));
-  });
-}
-let displayedBenchmark;
-function showTaskExamples() {
-  if (displayedBenchmark === benchmark) return;
-  displayedBenchmark = benchmark;
+
+const comic = $("#comic");
+const examples = all("[data-example]");
+function showExample(index) {
   const data = taskExamples[benchmark];
-  const name = benchmark === "alfworld" ? "ALFWorld" : "SkillsBench";
-  document.getElementById("task-showcase-title").textContent = data.title;
-  document
-    .getElementById("task-stack")
-    .setAttribute("aria-label", `${name} illustrative task examples`);
-  const source = document.getElementById("task-source");
-  source.href = data.source;
-  source.textContent = `About ${name} ↗`;
-  taskCards.forEach((card, i) => {
-    const example = data.examples[i];
-    const img = card.querySelector("img");
-    img.src = `./assets/${example.image}.webp`;
-    img.alt = `Query: ${example.query} ${example.description}`;
-    card.setAttribute("aria-label", `Show task: ${example.query}`);
-    taskPickers[i].textContent = example.category;
-    taskPickers[i].setAttribute(
-      "aria-label",
-      `View example ${i + 1}: ${example.query}`,
-    );
+  const item = data.examples[index];
+  comic.src = "./assets/" + item.image + ".webp";
+  comic.alt = item.query + " " + item.description;
+  examples.forEach((button, i) => {
+    button.setAttribute("aria-pressed", i === index);
+    button.textContent = data.examples[i].category;
+    button.setAttribute("aria-label", data.examples[i].query);
   });
-  selectTask(taskCards.length - 1);
+  $("#task-source").href = data.source;
+  $("#task-source").textContent =
+    (benchmark === "alfworld" ? "ALFWorld" : "SkillsBench") + " ↗";
 }
-taskCards.forEach((card, i) =>
-  card.addEventListener("click", () => selectTask(i)),
-);
-taskPickers.forEach((button, i) =>
-  button.addEventListener("click", () => selectTask(i)),
-);
+examples.forEach((button, i) => (button.onclick = () => showExample(i)));
+showExample(0);
 function updateResults() {
-  showTaskExamples();
   const backbone = document.getElementById("backbone");
   const values = scores[backbone.value][benchmark];
   const benchmarkName = benchmark === "alfworld" ? "ALFWorld" : "SkillsBench";
@@ -268,7 +269,8 @@ function updateResults() {
   document.getElementById("chart-title").textContent = metric;
   chart.querySelectorAll(".bar-row").forEach((row, index) => {
     row.querySelector(".bar-fill").style.width = `${values[index]}%`;
-    row.querySelector(".bar-value").textContent = values[index].toFixed(1);
+    row.querySelector(".bar-value").textContent =
+      values[index].toFixed(1) + "%";
   });
   chart.setAttribute(
     "aria-label",
@@ -277,9 +279,10 @@ function updateResults() {
   document.getElementById("chart-summary").innerHTML =
     `<strong>+${(values[4] - values[3]).toFixed(1)} points</strong> over SkillDAG on ${benchmarkName}.`;
 }
-document.querySelectorAll("[data-benchmark]").forEach((button) => {
+all("[data-benchmark]").forEach((button) => {
   button.addEventListener("click", () => {
     benchmark = button.dataset.benchmark;
+    showExample(0);
     document
       .querySelectorAll("[data-benchmark]")
       .forEach((item) =>
@@ -297,7 +300,7 @@ const diagramViewport = dialog.querySelector(".dialog-image");
 function setFrameworkZoom(zoomed) {
   diagramViewport.classList.toggle("is-zoomed", zoomed);
   zoomFramework.setAttribute("aria-pressed", String(zoomed));
-  zoomFramework.textContent = zoomed ? "Fit to view" : "Zoom 2×";
+  zoomFramework.textContent = zoomed ? "Fit to view" : "Zoom in";
   diagramViewport.scrollLeft = 0;
   diagramViewport.scrollTop = 0;
 }
@@ -305,27 +308,24 @@ zoomFramework.addEventListener("click", () => {
   setFrameworkZoom(zoomFramework.getAttribute("aria-pressed") !== "true");
 });
 dialog.addEventListener("close", () => setFrameworkZoom(false));
-document
-  .querySelectorAll("#expand-figure, .figure-button")
-  .forEach((button) =>
-    button.addEventListener("click", () => dialog.showModal()),
-  );
-document
-  .getElementById("close-figure")
-  .addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) {
-    const bounds = dialog.getBoundingClientRect();
-    if (
-      event.clientX < bounds.left ||
-      event.clientX > bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom
-    )
-      dialog.close();
-  }
-});
 
+function viewImage(img, title) {
+  const large = dialog.querySelector("img");
+  large.src = img.src;
+  large.alt = img.alt;
+  $("#original").href = img.src;
+  $("#viewer-title").textContent = title;
+  dialog.showModal();
+}
+all("#expand-figure, .figure-button").forEach(
+  (button) =>
+    (button.onclick = () =>
+      viewImage($(".figure-button img"), "Full framework")),
+);
+$("#open-task").onclick = () =>
+  viewImage(comic, benchmark === "alfworld" ? "ALFWorld" : "SkillsBench");
+$("#close-figure").onclick = () => dialog.close();
+diagramViewport.onclick = () => dialog.close();
 let copyTimer;
 document.getElementById("copy-citation").addEventListener("click", async () => {
   const button = document.getElementById("copy-citation");
@@ -351,21 +351,28 @@ document.getElementById("copy-citation").addEventListener("click", async () => {
   }, 3000);
 });
 
-if ("IntersectionObserver" in window) {
-  const links = [...document.querySelectorAll(".nav-links a")];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting)
-          links.forEach((link) => {
-            const active = link.hash === `#${entry.target.id}`;
-            link.classList.toggle("active", active);
-            if (active) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
-      });
-    },
-    { rootMargin: "-15% 0px -55% 0px" },
-  );
-  links.forEach((link) => observer.observe(document.querySelector(link.hash)));
+const sections = all(".nav-links a").map((link) => ({
+  link,
+  section: $(link.hash),
+}));
+let current;
+function markSection() {
+  const bottom =
+    window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = bottom
+    ? sections.at(-1)
+    : sections.findLast(
+        ({ section }) =>
+          section.getBoundingClientRect().top <= innerHeight * 0.33,
+      );
+  if (current === active) return;
+  current = active;
+  for (const item of sections) {
+    item.link.classList.toggle("active", item === active);
+    if (item === active) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
+  }
 }
+addEventListener("scroll", markSection, { passive: true });
+addEventListener("resize", markSection);
+markSection();

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#102c45" />
+    <meta name="theme-color" content="#f8f6ef" />
     <meta
       name="description"
       content="SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries. A KDD 2027 research project on compact, executable procedural memory for AI agents."
@@ -36,292 +36,332 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261217" />
+    <script src="./script.js?v=20261217" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#overview">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="SkillZip home"
+    <a class="skip" href="#overview">Skip to walkthrough</a>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="sheet" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M3 9h18M3 15h18M10 9v12" />
+      </symbol>
+      <symbol id="pivot" viewBox="0 0 24 24">
+        <path
+          d="M4 5h10m-4-4 4 4-4 4m10 10H10m4 4-4-4 4-4M4 10v9h2M20 14V5h-2"
+        />
+      </symbol>
+      <symbol id="plot" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M7 15l5-6 4 3 5-8" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="#top"
           ><img
             src="../assets/img/SkillZip_logo_white_bg_400.webp"
             alt=""
-            width="42"
-            height="42"
-          /><span>Skill<span class="brand-accent">Zip</span></span></a
+            width="36"
+            height="36"
+          /><span>Skill<span>Zip</span></span></a
         >
         <div class="nav-links">
-          <a href="#overview">Overview</a><a href="#method">Method</a
+          <a href="#overview">Walkthrough</a><a href="#method">Method</a
           ><a href="#results">Results</a><a href="#citation">Citation</a>
         </div>
         <a
-          class="nav-paper"
+          class="arxiv"
           href="https://arxiv.org/abs/2608.05604"
           target="_blank"
-          rel="noopener noreferrer"
-          >Read paper
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M5 2.5h7l3 3v12H5zM12 2.5v4h3M8 10h4M8 13h4" /></svg
+          rel="noopener"
+          >arXiv <svg class="icon diagonal"><use href="#arrow" /></svg
         ></a>
       </nav>
     </header>
     <main id="top">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="venue">ACM SIGKDD (KDD) 2027</span
-            ><span>Research Track</span>
-          </div>
-          <h1 id="hero-title">
-            Skill<span>Zip</span><span class="title-period">.</span>
-          </h1>
-          <h2 class="paper-title">
-            Contract-Preserving Graph Compression for Scalable Agent Skill
-            Libraries
-          </h2>
-          <p class="hero-description">
-            Smaller context.<br /><strong>Executable skills.</strong>
-          </p>
-          <p class="hero-explainer">
-            Turn recurring procedures into reusable macros.<br
-              class="desktop-break"
-            />
-            Keep the contracts that make them work.
-          </p>
-          <div class="hero-actions">
-            <a
-              class="button primary"
-              href="https://arxiv.org/pdf/2608.05604"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" /></svg
-              >Read the paper</a
-            ><a class="button secondary" href="#method">Explore the method</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="visual-topline">
-            <span class="mono">PROCEDURAL MEMORY</span
-            ><span class="visual-badge">Contract-aware</span>
-          </div>
-          <div class="graph-stage" data-state="compressed">
-            <svg
-              id="skill-graph"
-              viewBox="0 0 540 385"
-              role="img"
-              aria-labelledby="graph-title graph-description"
-            >
-              <title id="graph-title">
-                Shared procedures, compressed into reusable macros
-              </title>
-              <desc id="graph-description">
-                Illustrative graph: three skill packages share a tabular
-                ingestion routine. SkillZip replaces compatible occurrences with
-                reversible macros while keeping each skill's output and verifier
-                connected.
-              </desc>
-              <defs>
-                <pattern
-                  id="dots"
-                  width="22"
-                  height="22"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="1" cy="1" r="1" fill="#c8d4df" opacity=".65" />
-                </pattern>
-                <linearGradient id="macro-fill" x1="0" x2="1" y1="0" y2="1">
-                  <stop stop-color="#163d57" />
-                  <stop offset="1" stop-color="#102b45" />
-                </linearGradient>
-                <filter
-                  id="node-shadow"
-                  x="-40%"
-                  y="-40%"
-                  width="180%"
-                  height="180%"
-                >
-                  <feDropShadow
-                    dx="0"
-                    dy="8"
-                    stdDeviation="10"
-                    flood-color="#153a53"
-                    flood-opacity=".09"
-                  />
-                </filter>
-              </defs>
-              <rect width="540" height="385" fill="url(#dots)" />
-              <g class="graph-labels">
-                <text x="32" y="35">SKILL PACKAGES</text>
-                <text x="386" y="35">VERIFIED OUTPUTS</text>
-              </g>
-              <g class="graph-wires" fill="none" stroke-width="1.7">
-                <path
-                  d="M115 104C180 104 155 177 219 177M115 194H219M115 284C175 284 160 211 219 211"
-                />
-                <path
-                  d="M321 177C380 177 356 104 416 104M321 194H416M321 211C380 211 356 284 416 284"
-                />
-              </g>
-              <g class="compressed-content">
-                <rect
-                  class="macro-orbit"
-                  x="184"
-                  y="110"
-                  width="172"
-                  height="168"
-                  rx="31"
-                  fill="none"
-                  stroke="#78b5b5"
-                  stroke-dasharray="4 6"
-                  opacity=".6"
-                />
-                <g filter="url(#node-shadow)">
-                  <rect
-                    x="209"
-                    y="135"
-                    width="122"
-                    height="119"
-                    rx="23"
-                    fill="url(#macro-fill)"
-                  />
-                  <path
-                    d="m270 153 14 8v16l-14 8-14-8v-16zM256 161l14 8 14-8M270 169v16"
-                    fill="none"
-                    stroke="#8ee0cf"
-                    stroke-width="1.6"
-                  />
-                  <text class="macro-name" x="270" y="211" text-anchor="middle">
-                    Tabular ingest
-                  </text>
-                  <text
-                    class="macro-detail"
-                    x="270"
-                    y="233"
-                    text-anchor="middle"
-                  >
-                    REUSABLE MACRO
-                  </text>
-                </g>
-                <g fill="#fff" stroke="#5b9d9f" stroke-width="2">
-                  <circle cx="209" cy="177" r="4" />
-                  <circle cx="209" cy="194" r="4" />
-                  <circle cx="209" cy="211" r="4" />
-                  <circle cx="331" cy="177" r="4" />
-                  <circle cx="331" cy="194" r="4" />
-                  <circle cx="331" cy="211" r="4" />
-                </g>
-                <text class="port-label" x="270" y="303" text-anchor="middle">
-                  Typed ports · reversible expansion
-                </text>
-              </g>
-              <g class="raw-content" aria-hidden="true">
-                <g class="raw-edges" stroke="#86a5b8" fill="none">
-                  <path d="M115 104H416M115 194H416M115 284H416" />
-                </g>
-                <g id="raw-nodes"></g>
-              </g>
-              <g class="skill-node">
-                <rect x="28" y="79" width="100" height="50" rx="12" />
-                <text x="78" y="109" text-anchor="middle">Clean CSV</text>
-              </g>
-              <g class="skill-node teal">
-                <rect x="28" y="169" width="100" height="50" rx="12" />
-                <text x="78" y="199" text-anchor="middle">Pivot table</text>
-              </g>
-              <g class="skill-node purple">
-                <rect x="28" y="259" width="100" height="50" rx="12" />
-                <text x="78" y="289" text-anchor="middle">Plot data</text>
-              </g>
-              <g class="output-node">
-                <rect x="412" y="79" width="100" height="50" rx="12" />
-                <text x="462" y="109" text-anchor="middle">Cleaned CSV</text>
-              </g>
-              <g class="output-node teal">
-                <rect x="412" y="169" width="100" height="50" rx="12" />
-                <text x="462" y="199" text-anchor="middle">Pivot output</text>
-              </g>
-              <g class="output-node purple">
-                <rect x="412" y="259" width="100" height="50" rx="12" />
-                <text x="462" y="289" text-anchor="middle">Chart output</text>
-              </g>
-              <g
-                class="verified-mark"
-                fill="#278b80"
-                stroke="#fff"
-                stroke-width="1.6"
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap cover">
+          <div class="title-block">
+            <div class="eyebrow">
+              <b>ACM SIGKDD 2027</b><i></i>Research track
+            </div>
+            <h1 id="hero-title">Skill<em>Zip</em><span>.</span></h1>
+            <p class="paper-title">
+              Contract-Preserving Graph Compression for Scalable Agent Skill
+              Libraries
+            </p>
+            <div class="authors">
+              <a href="../">Xingyu&nbsp;Tan<sup>1,2</sup></a
+              >, Xiaoyang&nbsp;Wang<sup>1</sup>, Qing&nbsp;Liu<sup>2</sup>,
+              Xiwei&nbsp;Xu<sup>2</sup>, Xin&nbsp;Yuan<sup>1,2</sup>,
+              Liming&nbsp;Zhu<sup>2</sup>, Wenjie&nbsp;Zhang<sup>1</sup>
+            </div>
+            <div class="affiliations">
+              <sup>1</sup> UNSW Sydney <span>·</span> <sup>2</sup> CSIRO
+            </div>
+            <div class="actions">
+              <a
+                class="primary"
+                href="https://arxiv.org/pdf/2608.05604"
+                target="_blank"
+                rel="noopener"
+                ><svg class="icon"><use href="#doc" /></svg>Read the paper</a
               >
-                <circle cx="507" cy="81" r="8" />
-                <path d="m503 81 3 3 5-5" fill="none" />
-                <circle cx="507" cy="171" r="8" />
-                <path d="m503 171 3 3 5-5" fill="none" />
-                <circle cx="507" cy="261" r="8" />
-                <path d="m503 261 3 3 5-5" fill="none" />
+              <a href="#overview"
+                >Try the walkthrough
+                <svg class="icon down"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="engraving">
+            <svg class="weave" viewBox="-355 -270 710 540" aria-hidden="true">
+              <defs>
+                <linearGradient id="silk" x1="0" x2="1" y1=".1" y2=".9">
+                  <stop stop-color="#0f9897" />
+                  <stop offset=".45" stop-color="#2765ba" />
+                  <stop offset=".85" stop-color="#6355ad" />
+                  <stop offset="1" stop-color="#9673c1" />
+                </linearGradient>
+                <radialGradient id="gold" cx=".3" cy=".24" r=".8">
+                  <stop stop-color="#fff2be" />
+                  <stop offset=".42" stop-color="#f4a34a" />
+                  <stop offset="1" stop-color="#ae4c21" />
+                </radialGradient>
+                <radialGradient id="aqua" cx=".3" cy=".24" r=".8">
+                  <stop stop-color="#ccfbf1" />
+                  <stop offset=".45" stop-color="#37bdb9" />
+                  <stop offset="1" stop-color="#175775" />
+                </radialGradient>
+                <radialGradient id="blue" cx=".35" cy=".25" r=".8">
+                  <stop stop-color="#e1eaff" />
+                  <stop offset=".5" stop-color="#698bde" />
+                  <stop offset="1" stop-color="#323f8c" />
+                </radialGradient>
+                <path
+                  id="spark"
+                  d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11Z"
+                />
+              </defs>
+              <g class="threads" fill="none" stroke="url(#silk)"></g>
+              <g class="routes" transform="rotate(-22)" fill="none">
+                <ellipse
+                  rx="312"
+                  ry="117"
+                  stroke="#ce8243"
+                  stroke-width="1.15"
+                />
+                <ellipse
+                  rx="266"
+                  ry="181"
+                  stroke="#275990"
+                  stroke-dasharray="2 6"
+                />
+                <circle r="154" stroke="#345b90" opacity=".45" />
+                <circle
+                  r="139"
+                  stroke="#234576"
+                  stroke-width="6"
+                  stroke-dasharray="1 6.28"
+                />
               </g>
-              <text x="270" y="357" text-anchor="middle" class="graph-footer">
-                LESS REPETITION. CONTRACTS INTACT.
-              </text>
+              <g fill="#c87232">
+                <use href="#spark" x="-195" y="-143" />
+                <use href="#spark" x="192" y="141" />
+              </g>
+              <use href="#spark" x="250" y="-161" fill="#4c62b2" />
             </svg>
+            <div class="seal">
+              <img
+                width="400"
+                height="400"
+                src="../assets/img/SkillZip_logo_white_bg_400.webp"
+                alt="SkillZip logo, a compass and a network of connected skills"
+                fetchpriority="high"
+              />
+            </div>
           </div>
-          <div
-            class="graph-controls"
-            role="group"
-            aria-label="Illustrative graph view"
-          >
-            <button type="button" data-graph="raw" aria-pressed="false">
-              Original sections</button
-            ><button type="button" data-graph="compressed" aria-pressed="true">
-              With SkillZip
-            </button>
-          </div>
-          <p class="visual-caption" id="graph-caption" aria-live="polite">
-            Shared routines become reversible macros. Each verifier stays
-            connected.
-          </p>
-          <span class="illustration-label">Conceptual illustration</span>
         </div>
       </section>
-      <div class="authors wrap">
-        <p>
-          <a href="../">Xingyu Tan<sup>1,2</sup></a
-          ><span>Xiaoyang Wang<sup>1</sup></span
-          ><span>Qing Liu<sup>2</sup></span
-          ><span>Xiwei Xu<sup>2</sup></span
-          ><span>Xin Yuan<sup>1,2</sup></span
-          ><span>Liming Zhu<sup>2</sup></span
-          ><span>Wenjie Zhang<sup>1</sup></span>
-        </p>
-        <div class="affiliations">
-          <span><sup>1</sup> UNSW Sydney</span><span><sup>2</sup> CSIRO</span>
-        </div>
-      </div>
-      <section class="overview section wrap" id="overview">
-        <div class="section-heading">
-          <span class="eyebrow">THE CORE IDEA</span>
-          <h2>
-            A smaller library.<br />
-            A complete procedure.
-          </h2>
-        </div>
-        <div class="overview-copy">
-          <p class="lead">
-            An agent does not need every line of every skill. It needs the right
-            procedure, with everything required to execute and verify it.
-          </p>
-          <p>
-            SkillZip opens skill packages into source-grounded section graphs.
-            Recurring, contract-compatible routines become reusable macros;
-            task-time retrieval exposes only the relevant executable context.
-          </p>
-          <div class="principles">
-            <span><i aria-hidden="true">✓</i> Explicit interfaces</span
-            ><span><i aria-hidden="true">✓</i> Closed dependencies</span
-            ><span><i aria-hidden="true">✓</i> Reachable verifiers</span
-            ><span><i aria-hidden="true">✓</i> Recoverable source</span>
+      <section class="walk night" id="overview" aria-labelledby="idea">
+        <div class="wrap section">
+          <div class="intro">
+            <div>
+              <p class="label">Interactive walkthrough</p>
+              <h2 id="idea">Three skills.<br /><em>One shared routine.</em></h2>
+            </div>
+            <p>
+              To clean a CSV, pivot a table or plot a chart, an agent first
+              loads, normalizes and checks the data. SkillZip stores that
+              routine once. Each skill keeps its own output checks.
+            </p>
           </div>
-          <details class="abstract">
-            <summary>Read the summary<span aria-hidden="true">+</span></summary>
+          <div class="demo" data-state="compressed">
+            <div class="demo-toolbar">
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Compare the two graphs"
+              >
+                <button type="button" data-graph="raw" aria-pressed="false">
+                  Original skills
+                </button>
+                <button
+                  type="button"
+                  data-graph="compressed"
+                  aria-pressed="true"
+                >
+                  With SkillZip
+                </button>
+              </div>
+              <span class="plate">Illustrative example</span>
+            </div>
+            <div
+              class="machine"
+              role="group"
+              aria-label="Three data tasks and their verified outputs"
+            >
+              <div class="ports sources">
+                <b>Skill</b>
+                <span
+                  ><svg class="icon"><use href="#sheet" /></svg>Clean CSV</span
+                >
+                <span
+                  ><svg class="icon"><use href="#pivot" /></svg>Pivot
+                  table</span
+                >
+                <span
+                  ><svg class="icon"><use href="#plot" /></svg>Plot data</span
+                >
+              </div>
+              <button
+                type="button"
+                class="switchboard"
+                aria-label="Expand the shared routine"
+                aria-controls="graph-caption"
+              >
+                <svg
+                  class="traces"
+                  aria-hidden="true"
+                  viewBox="0 0 600 300"
+                  preserveAspectRatio="none"
+                >
+                  <g class="connected">
+                    <path
+                      d="M0 50C150 50 130 119 252 119H348C470 119 450 50 600 50"
+                    />
+                    <path d="M0 150H600" />
+                    <path
+                      d="M0 250C150 250 130 181 252 181H348C470 181 450 250 600 250"
+                    />
+                  </g>
+                  <g class="separate">
+                    <path d="M0 50H600" />
+                    <path d="M0 150H600" />
+                    <path d="M0 250H600" />
+                  </g>
+                </svg>
+                <span class="steps" aria-hidden="true"></span>
+                <span class="macro" aria-hidden="true">
+                  <svg viewBox="0 0 210 172">
+                    <defs>
+                      <linearGradient id="glass">
+                        <stop stop-color="#3467ae" />
+                        <stop offset=".55" stop-color="#192e62" />
+                        <stop offset="1" stop-color="#6395ec" />
+                      </linearGradient>
+                      <linearGradient id="topface" x2=".8" y2=".8">
+                        <stop stop-color="#d9ffff" />
+                        <stop offset=".5" stop-color="#7adace" />
+                        <stop offset="1" stop-color="#4094ba" />
+                      </linearGradient>
+                      <g id="layer" stroke-linejoin="round" stroke-width="1.3">
+                        <path
+                          d="M14 48 105 6 196 48V59L105 102 14 59Z"
+                          fill="url(#glass)"
+                        />
+                        <path
+                          d="M14 48 105 6 196 48 105 91Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          d="M105 91V102M36 52l69 32 69-32"
+                          fill="none"
+                          opacity=".6"
+                        />
+                      </g>
+                    </defs>
+                    <g class="tile bottom">
+                      <use
+                        href="#layer"
+                        y="61"
+                        color="#505097"
+                        stroke="#c3b5fc"
+                      />
+                    </g>
+                    <g class="tile middle">
+                      <use
+                        href="#layer"
+                        y="31"
+                        color="#3665bd"
+                        stroke="#abc9ff"
+                      />
+                    </g>
+                    <g class="tile top">
+                      <use href="#layer" color="#6bc5c0" stroke="#bdfbf7" />
+                      <path
+                        d="M14 48 105 6 196 48 105 91Z"
+                        fill="url(#topface)"
+                        stroke="#bdfbf7"
+                      />
+                      <g
+                        transform="translate(105 48) scale(1 .56) rotate(45)"
+                        stroke="#173b5a"
+                        stroke-width="4"
+                        fill="#c8ffff"
+                      >
+                        <path d="M-22 22v-44h44v44Z" fill="none" />
+                        <circle cx="-22" cy="22" r="7" />
+                        <circle cx="-22" cy="-22" r="7" />
+                        <circle cx="22" cy="-22" r="7" />
+                        <circle cx="22" cy="22" r="7" />
+                      </g>
+                    </g></svg
+                  ><strong>Tabular ingest</strong><small>Shared macro</small>
+                </span>
+              </button>
+              <div class="ports targets">
+                <b>Verified output</b>
+                <span
+                  >Cleaned CSV<svg class="icon"><use href="#check" /></svg
+                ></span>
+                <span
+                  >Pivot table<svg class="icon"><use href="#check" /></svg
+                ></span>
+                <span
+                  >Chart<svg class="icon"><use href="#check" /></svg
+                ></span>
+              </div>
+            </div>
+            <p id="graph-caption" aria-live="polite">
+              One reversible macro serves all three skills. Expand it to see the
+              original steps.
+            </p>
+          </div>
+          <details class="summary">
+            <summary>Read the abstract</summary>
             <div id="abstract-text">
               <p>
                 Large Language Models (LLMs) increasingly act as agents whose
@@ -344,133 +384,134 @@
                 verifier reachability, and source-level expansion. At inference
                 time, it hydrates a compact, dependency-closed context and
                 expands macros only when required. ReZip further integrates new
-                skills and revises risky macros using execution evidence. This
-                unified procedural representation supports compact context
-                construction and incremental maintenance as skill libraries
-                grow.
+                skills and revises risky macros using execution evidence.
+                Comprehensive experiments on technical and embodied agent
+                benchmarks show SkillZip consistently outperforms the strongest
+                baseline by up to 12.2 points, while achieving a 3.46×
+                compression ratio with 99.2% dependency preservation and 98.7%
+                verifier reachability. Scaling analyses further confirm robust
+                retrieval across skill libraries ranging from 200 to 100K
+                skills.
               </p>
             </div>
           </details>
         </div>
       </section>
-      <section class="method-section" id="method">
+      <section id="method" aria-labelledby="method-heading">
         <div class="wrap section">
-          <div class="section-heading heading-row">
+          <div class="intro">
             <div>
-              <span class="eyebrow">INSIDE SKILLZIP</span>
-              <h2>From packages to<br />procedural memory.</h2>
+              <p class="label">Method</p>
+              <h2 id="method-heading">How <em>SkillZip</em> works.</h2>
             </div>
             <p>
-              One graph connects how skills are<br />represented, compressed,
-              and executed.
+              SkillZip turns skill documents into a graph. Each reusable routine
+              keeps a contract that specifies what it needs, what it produces
+              and how to check the result.
             </p>
           </div>
-          <div
-            class="method-tabs"
-            role="tablist"
-            aria-label="SkillZip components"
-          >
-            <button
-              id="tab-sec2graph"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="method-panel"
-              data-method="sec2graph"
+          <div class="method-body">
+            <div
+              class="method-tabs"
+              role="group"
+              aria-label="Explore the four stages"
             >
-              <span class="tab-symbol" aria-hidden="true">⌘</span
-              >Sec2Graph<small>Represent</small></button
-            ><button
-              id="tab-motifzip"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="method-panel"
-              tabindex="-1"
-              data-method="motifzip"
-            >
-              <span class="tab-symbol" aria-hidden="true">◇</span>MotifZip<small
-                >Compress</small
-              ></button
-            ><button
-              id="tab-pathhydrate"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="method-panel"
-              tabindex="-1"
-              data-method="pathhydrate"
-            >
-              <span class="tab-symbol" aria-hidden="true">≋</span
-              >PathHydrate<small>Retrieve &amp; expand</small></button
-            ><button
-              id="tab-rezip"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="method-panel"
-              tabindex="-1"
-              data-method="rezip"
-            >
-              <span class="tab-symbol" aria-hidden="true">⟳</span>ReZip<small
-                >Maintain</small
+              <button
+                type="button"
+                aria-expanded="true"
+                id="tab-sec2graph"
+                data-method="sec2graph"
+                aria-controls="note-sec2graph method-panel"
               >
-            </button>
-          </div>
-          <div
-            class="method-panel"
-            id="method-panel"
-            role="tabpanel"
-            aria-labelledby="tab-sec2graph"
-            tabindex="0"
-          >
-            <div class="method-text">
-              <span class="panel-tag" id="method-tag"
-                >SOURCE-GROUNDED REPRESENTATION</span
-              >
-              <h3 id="method-title">Make the procedure visible.</h3>
-              <p id="method-description">
-                Split each skill into typed sections: inputs, operations,
-                preconditions, verifiers, and outputs. Connect them through
-                procedural dependencies while retaining pointers to the source.
+                <span class="ordinal">01</span><span>Sec2Graph</span
+                ><small>Represent</small
+                ><svg class="icon"><use href="#arrow" /></svg>
+              </button>
+              <p id="note-sec2graph">
+                Connect inputs, operations, preconditions and verifiers in a
+                graph. Each section points back to its source in the skill
+                document.
               </p>
-              <p class="method-takeaway" id="method-takeaway">
-                The reusable unit is an executable section graph.
+              <button
+                type="button"
+                aria-expanded="false"
+                id="tab-motifzip"
+                data-method="motifzip"
+                aria-controls="note-motifzip method-panel"
+              >
+                <span class="ordinal">02</span><span>MotifZip</span
+                ><small>Compress</small
+                ><svg class="icon"><use href="#arrow" /></svg>
+              </button>
+              <p id="note-motifzip" hidden>
+                Replace repeated steps with a macro only when their interfaces
+                match, their dependencies stay intact and their verification
+                steps remain reachable.
+              </p>
+              <button
+                type="button"
+                aria-expanded="false"
+                id="tab-pathhydrate"
+                data-method="pathhydrate"
+                aria-controls="note-pathhydrate method-panel"
+              >
+                <span class="ordinal">03</span><span>PathHydrate</span
+                ><small>Retrieve</small
+                ><svg class="icon"><use href="#arrow" /></svg>
+              </button>
+              <p id="note-pathhydrate" hidden>
+                Select the sections a task needs, add missing dependencies and
+                expand a macro into its original steps when the agent needs more
+                detail.
+              </p>
+              <button
+                type="button"
+                aria-expanded="false"
+                id="tab-rezip"
+                data-method="rezip"
+                aria-controls="note-rezip method-panel"
+              >
+                <span class="ordinal">04</span><span>ReZip</span
+                ><small>Maintain</small
+                ><svg class="icon"><use href="#arrow" /></svg>
+              </button>
+              <p id="note-rezip" hidden>
+                Match new skills to existing macros. Use execution traces to
+                split or retire unreliable macros. We tested retrieval in
+                libraries of up to 100,000 skills.
               </p>
             </div>
-            <figure class="method-demo" id="method-demo">
-              <img
-                id="method-illustration"
-                src="./assets/sec2graph.webp"
-                width="1536"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                alt="Skill documents separate into typed inputs, operations, guards, and verifier nodes, with provenance connections back to the source."
-              />
-              <figcaption>
-                <span id="method-caption"
-                  >Source-grounded sections form an executable graph.</span
-                ><small>Conceptual illustration</small>
-              </figcaption>
-            </figure>
+            <div
+              id="method-panel"
+              role="region"
+              aria-labelledby="tab-sec2graph"
+              tabindex="0"
+            >
+              <figure class="method-demo">
+                <img
+                  id="method-illustration"
+                  src="./assets/sec2graph.webp"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  alt="Three documents become connected graphs of typed sections."
+                />
+                <figcaption id="method-caption">
+                  Source-grounded sections form an executable graph.
+                </figcaption>
+              </figure>
+            </div>
           </div>
           <figure class="framework">
-            <div class="figure-header">
-              <span>THE COMPLETE FRAMEWORK</span>
-              <div class="figure-actions">
-                <a
-                  href="./assets/framework.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Original PDF</a
-                >
-                <button type="button" id="expand-figure">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5" /></svg
-                  >Enlarge
-                </button>
-              </div>
+            <div class="figure-bar">
+              <h3>Full framework</h3>
+              <a href="./assets/framework.pdf" target="_blank" rel="noopener"
+                >Figure PDF
+                <svg class="icon diagonal"><use href="#arrow" /></svg
+              ></a>
+              <button type="button" id="expand-figure">
+                <svg class="icon"><use href="#expand" /></svg>Enlarge
+              </button>
             </div>
             <button
               class="figure-button"
@@ -479,279 +520,201 @@
             >
               <img
                 src="./assets/framework.svg"
-                alt="SkillZip framework: Sec2Graph builds procedural subgraphs; MotifZip validates contracts and compresses motifs; PathHydrate constructs budgeted executable context; ReZip maintains the library using new skills and execution traces."
+                alt="Sec2Graph builds procedural subgraphs. MotifZip validates contracts and compresses motifs. PathHydrate builds context for a task. ReZip updates the library."
                 width="5526"
                 height="2434"
                 loading="lazy"
               />
             </button>
-            <figcaption>
-              Offline abstraction, task-time hydration, and execution-aware
-              maintenance in one framework.
-            </figcaption>
           </figure>
         </div>
       </section>
-      <section class="results section wrap" id="results">
-        <div class="section-heading heading-row">
-          <div>
-            <span class="eyebrow">EXPERIMENTAL RESULTS</span>
-            <h2>Compact context.<br />Stronger execution.</h2>
-          </div>
-          <p>
-            Evaluated on technical tasks and embodied agents,<br />with
-            consistent gains across comparable settings.
-          </p>
-        </div>
-        <div class="results-layout">
-          <div class="benchmark-card">
-            <div class="chart-toolbar">
-              <div class="segmented" role="group" aria-label="Benchmark">
-                <button
-                  type="button"
-                  data-benchmark="skillsbench"
-                  aria-pressed="false"
-                >
-                  SkillsBench</button
-                ><button
-                  type="button"
-                  data-benchmark="alfworld"
-                  aria-pressed="true"
-                >
-                  ALFWorld
-                </button>
-              </div>
-              <label class="model-select"
-                ><span class="sr-only">Model backbone</span
-                ><select id="backbone" aria-label="Model backbone">
-                  <option value="minimax">MiniMax-M2.7</option>
-                  <option value="codex">gpt-5.2-codex</option></select
-                ><svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="m4 6 4 4 4-4" /></svg
-              ></label>
+      <section id="results" aria-labelledby="results-title">
+        <div class="wrap section">
+          <div class="intro">
+            <div>
+              <p class="label">Experimental results</p>
+              <h2 id="results-title">
+                How well do<br />agents <em>perform?</em>
+              </h2>
             </div>
-            <div class="chart-heading">
-              <h3 id="chart-title">Episode success rate</h3>
-              <span>Higher is better · %</span>
-            </div>
-            <div
-              id="result-chart"
-              class="bar-chart"
-              role="img"
-              aria-label="ALFWorld episode success rate, MiniMax-M2.7: Vanilla Skills 47.1, Vector Skills 50.7, GoS 54.3, SkillDAG 67.1, SkillZip 79.3"
-            ></div>
-            <p class="chart-summary" id="chart-summary" aria-live="polite">
-              <strong>+12.2 points</strong> over SkillDAG on ALFWorld.
+            <p>
+              We tested agents on technical tasks in SkillsBench and household
+              tasks in ALFWorld. SkillZip scored highest among the five methods
+              on both benchmarks with both models.
             </p>
-            <p class="source-note">
-              Reported main results ·
+          </div>
+          <div class="controls">
+            <div class="segmented" role="group" aria-label="Benchmark">
+              <button
+                type="button"
+                data-benchmark="alfworld"
+                aria-pressed="true"
+              >
+                ALFWorld
+              </button>
+              <button
+                type="button"
+                data-benchmark="skillsbench"
+                aria-pressed="false"
+              >
+                SkillsBench
+              </button>
+            </div>
+            <label
+              >Model<select id="backbone">
+                <option value="minimax">MiniMax-M2.7</option>
+                <option value="codex">gpt-5.2-codex</option>
+              </select></label
+            >
+          </div>
+          <div class="results-layout">
+            <div class="plot">
+              <h3 id="chart-title">Episode success rate</h3>
+              <p id="chart-summary" aria-live="polite"></p>
+              <div
+                id="result-chart"
+                role="img"
+                aria-label="Benchmark results"
+              ></div>
               <a
                 href="https://arxiv.org/html/2608.05604v1#S5"
                 target="_blank"
-                rel="noopener noreferrer"
-                >Paper, §5.1</a
+                rel="noopener"
+                class="source"
+                >Table 1 · Main results ↗</a
               >
-            </p>
+            </div>
+            <aside class="examples" aria-label="Illustrative benchmark tasks">
+              <div class="postcard">
+                <button
+                  id="open-task"
+                  type="button"
+                  aria-label="Enlarge illustrated task"
+                >
+                  <img
+                    id="comic"
+                    src="./assets/alfworld-task-comic.webp"
+                    width="1536"
+                    height="1024"
+                    alt="Put a clean apple in the fridge."
+                    loading="lazy"
+                  /><svg class="icon"><use href="#expand" /></svg>
+                </button>
+                <div
+                  class="picker"
+                  role="group"
+                  aria-label="Choose an illustration"
+                >
+                  <button type="button" data-example="0" aria-pressed="true">
+                    Clean
+                  </button>
+                  <button type="button" data-example="1" aria-pressed="false">
+                    Examine
+                  </button>
+                  <button type="button" data-example="2" aria-pressed="false">
+                    Heat
+                  </button>
+                </div>
+              </div>
+              <p>
+                Illustrative tasks ·
+                <a
+                  class="source"
+                  id="task-source"
+                  href="https://alfworld.github.io/"
+                  target="_blank"
+                  rel="noopener"
+                  >ALFWorld ↗</a
+                >
+              </p>
+            </aside>
           </div>
-          <aside class="task-showcase" aria-labelledby="task-showcase-title">
-            <div class="task-showcase-heading">
-              <span class="eyebrow" id="task-showcase-title"
-                >ALFWorld · everyday actions</span
-              >
-              <span class="task-stack-hint"
-                >Tap a card to bring it forward</span
-              >
-            </div>
-            <div
-              class="task-stack"
-              id="task-stack"
-              role="group"
-              aria-label="ALFWorld illustrative task examples"
-            >
-              <button
-                class="task-example"
-                type="button"
-                aria-pressed="false"
-                aria-label="Show task: Put a clean apple in the fridge."
-              >
-                <img
-                  src="./assets/alfworld-task-comic.webp"
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Query: Put a clean apple in the fridge. A comic shows picking up an apple, washing it, and placing it in a fridge."
-                />
-              </button>
-              <button
-                class="task-example"
-                type="button"
-                aria-pressed="false"
-                aria-label="Show task: Examine an alarm clock with a lamp."
-              >
-                <img
-                  src="./assets/alfworld-lamp-comic.webp"
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Query: Examine an alarm clock with a lamp. A comic shows picking up a clock, carrying it to a lamp, and examining it in the light."
-                />
-              </button>
-              <button
-                class="task-example is-front"
-                type="button"
-                aria-pressed="true"
-                aria-label="Show task: Heat a potato and put it on the table."
-              >
-                <img
-                  src="./assets/alfworld-heat-comic.webp"
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Query: Heat a potato and put it on the table. A comic shows heating a potato in a microwave and placing the hot potato on the table."
-                />
-              </button>
-            </div>
-            <div
-              class="task-picker"
-              role="group"
-              aria-label="Choose a task example"
-            >
-              <button
-                type="button"
-                data-task-index="0"
-                aria-pressed="false"
-                aria-label="View example 1: Put a clean apple in the fridge."
-              >
-                Clean
-              </button>
-              <button
-                type="button"
-                data-task-index="1"
-                aria-pressed="false"
-                aria-label="View example 2: Examine an alarm clock with a lamp."
-              >
-                Examine
-              </button>
-              <button
-                type="button"
-                data-task-index="2"
-                aria-pressed="true"
-                aria-label="View example 3: Heat a potato and put it on the table."
-              >
-                Heat
-              </button>
-            </div>
-            <p class="task-showcase-note">
-              Illustrative task queries ·
-              <a
-                id="task-source"
-                href="https://alfworld.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >About ALFWorld ↗</a
-              >
-            </p>
-          </aside>
         </div>
       </section>
       <section
-        class="highlights section wrap"
         id="highlights"
-        aria-labelledby="highlights-title"
+        class="wrap section"
+        aria-labelledby="context-title"
       >
-        <div class="section-heading heading-row">
+        <div class="intro">
           <div>
-            <span class="eyebrow">WHY SKILLZIP</span>
-            <h2 id="highlights-title">
-              Built to preserve.<br />Designed to scale.
-            </h2>
+            <p class="label">Compression study</p>
+            <h2 id="context-title">What survives<br /><em>compression?</em></h2>
           </div>
           <p>
-            Compact procedural memory that keeps<br />the structure agents need
-            to act.
+            On SkillsBench with MiniMax-M2.7, SkillZip and the text compression
+            baseline both used 1,941 tokens on average. The difference was how
+            much of the procedure the agent could still follow.
           </p>
         </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <span class="feature-label">CONNECTED PROCEDURES</span>
-            <h3>Dependency preservation</h3>
-            <p>
-              Keep required inputs, preconditions, and procedural dependencies
-              explicit as recurring routines are compressed.
-            </p>
-            <div class="feature-takeaway">
-              Preserve the connections that execution relies on.
-            </div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-label">VERIFIABLE EXECUTION</span>
-            <h3>Verifier reachability</h3>
-            <p>
-              Retain paths from state-changing operations to their verification
-              steps, keeping checks connected to the actions they validate.
-            </p>
-            <div class="feature-takeaway">Keep verification within reach.</div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-label">COMPACT CONTEXT</span>
-            <h3>Efficient compression</h3>
-            <p>
-              Replace recurring, contract-compatible routines with reusable
-              macros. Expand their source sections when more detail is needed.
-            </p>
-            <div class="feature-takeaway">
-              Less repetition. Recoverable detail.
-            </div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-label">GROWING SKILL LIBRARIES</span>
-            <h3>100K-scale skill libraries</h3>
-            <p>
-              Organize procedural knowledge at the scale of a hundred thousand
-              skills, with ReZip integrating new skills and refining reusable
-              macros.
-            </p>
-            <div class="feature-takeaway">
-              Grow the library. Reuse its structure.
-            </div>
-          </article>
+        <div class="comparison">
+          <div class="ratio">
+            <p>Library compression</p>
+            <strong>3.46<em>×</em></strong>
+            <p>Matched across both methods</p>
+            <a
+              class="source"
+              href="https://arxiv.org/html/2608.05604v1#S5"
+              target="_blank"
+              rel="noopener"
+              >Compression study · RQ3 ↗</a
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Text compression</th>
+                <th scope="col">SkillZip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Dependencies preserved</th>
+                <td>65.0%</td>
+                <td>99.2%</td>
+              </tr>
+              <tr>
+                <th scope="row">Verifiers reachable</th>
+                <td>60.0%</td>
+                <td>98.7%</td>
+              </tr>
+              <tr>
+                <th scope="row">Task reward</th>
+                <td>25.5%</td>
+                <td>33.3%</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
-      <section class="citation-section" id="citation">
-        <div class="wrap section citation-layout">
-          <div class="section-heading">
-            <span class="eyebrow">BUILD ON THIS WORK</span>
-            <h2>A small citation.<br />A big thank you.</h2>
-            <p>
-              If SkillZip is useful to your research,<br />please consider
-              citing our paper.
-            </p>
+      <section id="citation" class="night" aria-labelledby="cite-title">
+        <div class="wrap section cite">
+          <div>
+            <p class="label">Citation</p>
+            <h2 id="cite-title">Cite <em>SkillZip.</em></h2>
             <a
-              class="text-link"
+              class="source"
               href="https://arxiv.org/abs/2608.05604"
               target="_blank"
-              rel="noopener noreferrer"
-              >arXiv:2608.05604</a
+              rel="noopener"
+              >arXiv:2608.05604 ↗</a
             >
           </div>
           <div class="citation-card">
-            <div class="citation-toolbar">
-              <span class="mono">BIBTEX</span
-              ><button type="button" id="copy-citation">
-                <svg viewBox="0 0 20 20" aria-hidden="true">
+            <div class="figure-bar">
+              <span class="plate">BibTeX</span
+              ><a href="./assets/skillzip.bib" download>Download .bib</a>
+              <button type="button" id="copy-citation">
+                <svg class="icon" viewBox="0 0 20 20">
                   <path d="M7 7h9v10H7zM4 13H3V3h9v1" /></svg
                 ><span>Copy citation</span>
               </button>
             </div>
             <pre id="bibtex"><code>@article{tan2026skillzip,
-  title   = {SkillZip: Contract-Preserving Graph
-             Compression for Scalable Agent Skill Libraries},
-  author  = {Tan, Xingyu and Wang, Xiaoyang and Liu, Qing
-             and Xu, Xiwei and Yuan, Xin and Zhu, Liming
-             and Zhang, Wenjie},
+  title   = {SkillZip: Contract-Preserving Graph Compression for Scalable Agent Skill Libraries},
+  author  = {Tan, Xingyu and Wang, Xiaoyang and Liu, Qing and Xu, Xiwei and Yuan, Xin and Zhu, Liming and Zhang, Wenjie},
   journal = {arXiv preprint arXiv:2608.05604},
   year    = {2026},
   doi     = {10.48550/arXiv.2608.05604}
@@ -761,65 +724,40 @@
         </div>
       </section>
     </main>
-    <footer class="wrap footer">
-      <a href="#top" class="brand"
-        ><img
-          src="../assets/img/SkillZip_logo_white_bg_400.webp"
-          alt=""
-          width="36"
-          height="36"
-        /><span>Skill<span class="brand-accent">Zip</span></span></a
-      >
-      <p>Procedural memory, thoughtfully compressed.</p>
-      <span class="footer-copyright"
-        >© 2026 SkillZip Team. All rights reserved.</span
-      >
+    <footer class="night">
+      <div class="wrap">
+        <a href="#top" class="brand"><span>Skill<em>Zip</em>.</span></a
+        ><span>© 2026 SkillZip Team</span
+        ><a href="#top"
+          >Back to top <svg class="icon up"><use href="#arrow" /></svg
+        ></a>
+      </div>
     </footer>
-    <dialog id="figure-dialog" aria-label="SkillZip framework, enlarged">
-      <div class="dialog-header">
-        <strong>SkillZip framework</strong>
-        <div class="dialog-actions">
-          <a
-            href="./assets/framework.svg"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Open SVG</a
-          >
-          <a
-            href="./assets/framework.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Original PDF</a
-          >
-          <button type="button" id="zoom-framework" aria-pressed="false">
-            Zoom 2×
-          </button>
-          <button
-            type="button"
-            id="close-figure"
-            aria-label="Close enlarged framework"
-          >
-            Close <span aria-hidden="true">×</span>
-          </button>
-        </div>
+    <dialog id="figure-dialog" aria-labelledby="viewer-title">
+      <div class="figure-bar">
+        <strong id="viewer-title">Full framework</strong>
+        <a
+          id="original"
+          href="./assets/framework.svg"
+          target="_blank"
+          rel="noopener"
+          >Original ↗</a
+        >
+        <button id="zoom-framework" type="button" aria-pressed="false">
+          Zoom in
+        </button>
+        <button id="close-figure" type="button" aria-label="Close viewer">
+          ×
+        </button>
       </div>
       <div
         class="dialog-image"
         tabindex="0"
         role="region"
-        aria-label="Scrollable framework diagram"
+        aria-label="Enlarged figure. Click to close."
       >
-        <img
-          src="./assets/framework.svg"
-          alt="Full SkillZip framework showing Sec2Graph, MotifZip, PathHydrate, and ReZip."
-          width="5526"
-          height="2434"
-        />
+        <img alt="" />
       </div>
-      <p>
-        Vector artwork · Use Zoom 2× for details, then scroll to explore. Open
-        the original PDF for further magnification.
-      </p>
     </dialog>
   </body>
 </html>
