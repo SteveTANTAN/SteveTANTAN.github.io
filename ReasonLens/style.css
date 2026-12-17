@@ -203,10 +203,10 @@ svg {
   letter-spacing: -0.018em;
 }
 .authors {
-  max-width: 540px;
   margin: 17px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: clamp(0.83rem, 1.3vw, 0.9rem);
+  text-wrap: balance;
 }
 .authors a {
   font-weight: 650;
@@ -1203,7 +1203,6 @@ dialog > a {
   }
   .authors {
     margin: 12px 0 0;
-    font-size: 0.83rem;
   }
   .brand-stage {
     min-height: 200px;
@@ -1482,8 +1481,12 @@ dialog > a {
 }
 .archive-card h3 {
   margin: 13px 0 17px;
-  font: 400 clamp(1.5rem, 2.4vw, 2.25rem) / 1.1 var(--serif);
-  letter-spacing: -0.045em;
+  font: 400 clamp(1.25rem, 2.25vw, 1.75rem) / 1.18 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.archive-card h3 em {
+  color: var(--stamp);
 }
 .case-film {
   position: relative;
@@ -1651,7 +1654,7 @@ body:has(.case-viewer[open]) {
     margin: 0 0 0 4%;
   }
   .archive-card h3 {
-    font-size: 1.6rem;
+    font-size: clamp(1.25rem, 5.8vw, 1.6rem);
   }
   .proof-strip img {
     height: clamp(67px, 19vw, 98px);
