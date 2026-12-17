@@ -18,7 +18,7 @@
 }
 html {
   scroll-behavior: smooth;
-  font-size: clamp(100%, 1.16vw, 135%);
+  font-size: clamp(100%, 0.93vw, 108%);
   scroll-padding-top: calc(4.25rem + 1px);
 }
 body {
@@ -114,7 +114,7 @@ img {
   background: white;
 }
 .wrap {
-  width: min(1728px, 92%);
+  width: min(80rem, 92%);
   margin-inline: auto;
 }
 .mast {
@@ -217,7 +217,7 @@ footer .wrap {
   display: grid;
   grid-template-columns: 53% 47%;
   align-items: center;
-  padding-block: clamp(54px, 5.3vw, 84px) clamp(56px, 5.7vw, 94px);
+  padding-block: clamp(54px, 5.3vw, 4rem) clamp(56px, 5.7vw, 4.5rem);
 }
 .title-block {
   z-index: 1;
@@ -379,7 +379,7 @@ sup {
   background: var(--night);
 }
 .section {
-  padding-block: clamp(62px, 6.4vw, 96px);
+  padding-block: clamp(62px, 6.4vw, 4.5rem);
 }
 .intro {
   display: grid;
@@ -410,7 +410,7 @@ h2 {
     linear-gradient(117deg, #0f1b30, #122039 70%, #16253d);
 }
 .walk .section {
-  padding-block: clamp(52px, 4.9vw, 76px) 35px;
+  padding-block: clamp(52px, 4.9vw, 3.625rem) 30px;
 }
 .walk .label,
 .walk .plate,
@@ -825,7 +825,7 @@ footer a {
 }
 .controls {
   border-block: 1px solid var(--rule);
-  padding-block: 18px;
+  padding-block: 14px;
 }
 .skills-band {
   --blue: #994323;
@@ -836,7 +836,7 @@ footer a {
   border-top: 1px solid var(--rule);
 }
 .skills-band .section {
-  padding-top: clamp(34px, 4vw, 64px);
+  padding-top: clamp(34px, 4vw, 3rem);
 }
 .controls h3 {
   display: flex;
@@ -868,7 +868,7 @@ select {
 .results-layout {
   grid-template-columns: minmax(0, 1fr) 60%;
   gap: 5%;
-  padding-top: 34px;
+  padding-top: 26px;
 }
 .chart-summary {
   color: var(--muted);
