@@ -258,6 +258,14 @@ svg {
   max-width: 315px;
   aspect-ratio: 1;
   border-radius: 50%;
+  transform: rotate(144deg);
+  animation: turn-dial 48s linear infinite;
+}
+.orbit-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: repeating-conic-gradient(
     #70617f 0 0.65deg,
     transparent 0.8deg 5deg
@@ -269,29 +277,72 @@ svg {
     transparent 69.8%
   );
 }
-.light-orbit {
-  position: absolute;
-  width: 98%;
-  height: 43%;
-  transform: rotate(-20deg);
-  border: 1px solid #87729a8a;
-  border-radius: 50%;
-}
-.light-orbit::after {
+.orbit-dial::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 33%;
-  width: 7px;
-  height: 7px;
+  top: 50%;
+  left: 98.7%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #ad7646;
+  background: radial-gradient(circle at 68% 70%, #f6dfff, #976ebd 42%, #422e61 85%);
+  box-shadow: 0 0 0 3px #f4eefa, 0 0 12px #8963ba75;
+}
+.light-orbit {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1.82;
+  transform: rotate(-19deg);
+  border: 1px solid #79649280;
+  border-radius: 50%;
+  pointer-events: none;
 }
 .light-orbit.crossing {
-  width: 75%;
-  height: 64%;
-  transform: rotate(26deg);
-  opacity: 0.5;
+  width: 82%;
+  aspect-ratio: 1.56;
+  transform: rotate(29deg);
+  border-color: #99795766;
+}
+.planet {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: clamp(15px, 1.5vw, 22px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 22%, #edfffa, #59c4c2 23%, #146c84 60%, #0a294e 88%);
+  box-shadow: inset -2px -2px 4px #16284547, 0 2px 8px #17557544;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: 4%;
+  animation: revolve 19s linear -0.8s infinite;
+}
+.outer .planet::after {
+  content: "";
+  position: absolute;
+  inset: 30% -42%;
+  transform: rotate(-8deg);
+  border: 1.5px solid #426e87;
+  border-top-color: transparent;
+  border-bottom-color: #b3f3eb;
+  border-radius: 50%;
+  box-shadow: 0 1px 0 #26445e99;
+}
+.crossing .planet {
+  width: clamp(11px, 1.13vw, 17px);
+  background: radial-gradient(circle at 24% 36%, #fff1bd, #e8aa68 28%, #b36238 65%, #6f3c35 94%);
+  box-shadow: inset -1px -2px 3px #72342455, 0 2px 7px #a45a3644;
+  offset-distance: 55%;
+  animation: revolve 13s linear -7.15s infinite;
+}
+@keyframes revolve {
+  from { offset-distance: 0%; }
+  25% { scale: 1.14; }
+  75% { scale: .81; }
+  to { offset-distance: 100%; }
+}
+@keyframes turn-dial {
+  to { transform: rotate(504deg); }
 }
 .brand-medallion {
   width: clamp(175px, 17vw, 248px);
@@ -1122,9 +1173,9 @@ dialog > a {
     font-size: 0.83rem;
   }
   .brand-stage {
-    min-height: 164px;
+    min-height: 200px;
     margin-inline: auto;
-    width: min(340px, 95%);
+    width: min(310px, 94%);
   }
   .brand-medallion {
     width: 128px;
@@ -1260,17 +1311,6 @@ dialog > a {
   }
   .citation-layout {
     gap: 28px;
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .light-orbit {
-    transition: transform 0.75s ease;
-  }
-  .brand-stage:hover .light-orbit {
-    transform: rotate(-16deg);
-  }
-  .brand-stage:hover .crossing {
-    transform: rotate(21deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
