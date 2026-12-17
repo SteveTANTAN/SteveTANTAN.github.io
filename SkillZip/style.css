@@ -399,7 +399,6 @@ h2 {
 }
 .demo-toolbar,
 .controls,
-.picker,
 .controls label,
 .segmented {
   display: flex;
@@ -727,8 +726,7 @@ summary::-webkit-details-marker {
     linear-gradient(90deg, transparent, #000 5% 95%, transparent);
   mask-composite: intersect;
 }
-.method-demo figcaption,
-.examples p {
+.method-demo figcaption {
   font-size: 0.84rem;
   text-align: center;
   color: var(--muted);
@@ -796,9 +794,9 @@ select {
   font-weight: 600;
 }
 .results-layout {
-  grid-template-columns: 1fr 43%;
-  gap: 9%;
-  padding-top: 50px;
+  grid-template-columns: minmax(0, 1fr) 51%;
+  gap: 6%;
+  padding-top: 34px;
 }
 #chart-summary {
   color: var(--muted);
@@ -846,70 +844,143 @@ select {
   margin-top: 22px;
 }
 .examples {
-  padding-inline: 3%;
+  padding: 0 1%;
+}
+.gallery-header,
+.gallery-header button,
+.postcard span,
+.slide-tools div,
+.slide-tools button {
+  display: flex;
+  align-items: center;
+}
+.gallery-header {
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 0 0 19px;
+}
+.gallery-header button {
+  gap: 6px;
+  min-height: 42px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.gallery-header button:hover {
+  color: var(--blue);
+}
+.gallery-header .icon {
+  width: 1em;
+}
+.task-wall {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(19px, 2.1vw, 30px) 4%;
 }
 .postcard {
-  padding: 13px 13px 0;
+  --tilt: -2.6deg;
+  grid-column: span 3;
   position: relative;
+  padding: clamp(5px, 0.7vw, 10px) clamp(5px, 0.7vw, 10px) 0;
   background: #fffefa;
   box-shadow:
-    0 12px 25px #16283e21,
-    0 3px 5px #46505a18;
-  transform: rotate(2deg);
+    0 11px 20px -6px #16283e30,
+    0 2px 4px #46505a1c;
+  transform: rotate(var(--tilt));
   border: 1px solid #17294725;
+  cursor: zoom-in;
+  transition:
+    transform 0.32s,
+    box-shadow 0.32s;
+}
+.postcard:nth-child(2) {
+  --tilt: 2deg;
+  top: 7px;
+}
+.postcard:nth-child(3) {
+  --tilt: 1.6deg;
+}
+.postcard:nth-child(4) {
+  --tilt: -1.9deg;
+  top: 7px;
+}
+.postcard:nth-child(5) {
+  --tilt: 2.8deg;
+}
+.task-wall:has(:nth-child(5)) .postcard:nth-child(n + 3) {
+  grid-column: span 2;
 }
 .postcard:after {
   content: "";
   position: absolute;
-  top: -10px;
-  left: 38%;
-  width: 24%;
-  height: 22px;
-  transform: rotate(-5deg);
+  top: -8px;
+  left: 37%;
+  width: 26%;
+  height: 15px;
+  transform: rotate(-4deg);
   background:
     repeating-linear-gradient(90deg, #ded6be80 0 1px, transparent 1px 4px),
-    #e7dfc591;
+    #e7dfc5bf;
   pointer-events: none;
 }
-#open-task {
-  display: block;
-  position: relative;
-  cursor: zoom-in;
-  width: 100%;
+.postcard:nth-child(even):after {
+  transform: rotate(5deg);
 }
-#open-task .icon {
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 31px;
-  height: 31px;
-  padding: 6px;
-  background: #fffdf2e6;
-  border-radius: 4px;
-}
-#comic {
+.postcard img {
   width: 100%;
   aspect-ratio: 1.5;
 }
-.picker {
-  justify-content: space-evenly;
-  font-size: 0.84rem;
+.postcard span {
+  gap: 9px;
+  line-height: 1.2;
+  padding: 10px 3px;
+  font-size: clamp(0.76rem, 1vw, 0.89rem);
+}
+.postcard small {
+  font: 500 0.76em var(--mono);
+  letter-spacing: 0.055em;
+  color: var(--blue);
+}
+.postcard b {
+  font-weight: 600;
+}
+.postcard .icon {
+  margin-left: auto;
+  width: 1.1em;
   color: var(--muted);
 }
-.picker button {
-  padding: 14px 8px;
+@media (hover: hover) {
+  .postcard:hover {
+    transform: translateY(-5px) scale(1.055);
+    box-shadow: 0 16px 28px -6px #16283e3b;
+    z-index: 2;
+  }
 }
-.picker button[aria-pressed="true"] {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  font-weight: 650;
+.postcard:focus-visible {
+  transform: none;
+  z-index: 2;
 }
-.picker button:hover {
-  color: var(--blue);
-}
-.examples p {
-  margin-top: 27px;
+@media (prefers-reduced-motion: no-preference) {
+  .task-wall.revealed .postcard {
+    animation: deal 0.52s cubic-bezier(0.18, 0.82, 0.18, 1.12)
+      calc(var(--order) * 80ms) backwards;
+  }
+  @keyframes deal {
+    from {
+      opacity: 0;
+      transform: translateY(30px) rotate(-7deg) scale(0.91);
+    }
+  }
+  .dialog-image .arriving {
+    animation: arrive 0.38s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.22;
+      transform: translateX(var(--slide-direction));
+    }
+  }
 }
 .comparison {
   border-top: 1px solid var(--rule);
@@ -1055,6 +1126,118 @@ dialog :is(button, a):hover {
   height: auto;
   max-width: none;
 }
+.slide-tools {
+  padding: 10px 12px max(18px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.slide-tools p {
+  font: 400 clamp(1.2rem, 2.3vw, 1.9rem) / 1.25 var(--serif);
+  text-wrap: balance;
+}
+.slide-tools div {
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.slide-tools button {
+  height: 44px;
+  min-width: 44px;
+  gap: 8px;
+  justify-content: center;
+}
+#previous-task svg {
+  transform: rotate(180deg);
+}
+#position {
+  font: 0.85rem var(--mono);
+  color: #cad8ee;
+}
+#toggle-play {
+  font-size: 0.875rem;
+  width: 86px;
+  border-left: 1px solid #ffffff33;
+  padding-left: 12px;
+}
+#toggle-play svg {
+  width: 14px;
+}
+dialog[open]:has(.slide-tools:not([hidden])) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.dialog-image:not(.is-zoomed) {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.slide-tools .filmstrip {
+  display: none;
+}
+@media (orientation: portrait) and (min-height: 640px) {
+  dialog[open]:has(.slide-tools:not([hidden])):not(:has(.is-zoomed)) {
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, min(21dvh, 200px));
+  }
+  dialog:has(.slide-tools:not([hidden])) .dialog-image:not(.is-zoomed) img {
+    object-position: center bottom;
+  }
+  .slide-tools .filmstrip {
+    display: flex;
+    gap: 8px;
+    margin-block: 24px 18px;
+  }
+  .is-zoomed + .slide-tools .filmstrip {
+    display: none;
+  }
+  .filmstrip button {
+    min-width: 0;
+    width: min(16vw, 92px);
+    height: auto;
+    opacity: 0.57;
+  }
+  .filmstrip img {
+    width: 100%;
+    aspect-ratio: 1.5;
+  }
+  .filmstrip button[aria-pressed="true"] {
+    opacity: 1;
+    outline: 2px solid #ffcf8f;
+    outline-offset: 2px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 560px) {
+  .slide-tools {
+    position: absolute;
+    top: 0;
+    left: 28%;
+    padding: 8px;
+  }
+  .slide-tools p {
+    display: none;
+  }
+  .slide-tools div {
+    margin: 0;
+    gap: 0;
+  }
+  dialog:has(.slide-tools:not([hidden])) #original {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .postcard span {
+    gap: 5px;
+    padding: 8px 1px;
+  }
+  .gallery-header,
+  .gallery-header a {
+    font-size: 0.8rem;
+  }
+  .task-wall:has(:nth-child(5)) .postcard:nth-child(n + 3) {
+    grid-column: span 3;
+  }
+  .task-wall:has(:nth-child(5)) .postcard:nth-child(5) {
+    grid-column: 2/6;
+    justify-self: center;
+    width: 75%;
+  }
+}
 @media (max-width: 1080px) {
   .wrap {
     width: 92%;
@@ -1128,16 +1311,14 @@ dialog :is(button, a):hover {
     font-size: 0.65rem;
   }
   .results-layout {
-    grid-template-columns: 1fr 42%;
+    grid-template-columns: minmax(0, 1fr) 51%;
     gap: 4%;
   }
   .bar-row {
     grid-template-columns: 6.3em 1fr 3.4em;
     gap: 8px;
   }
-  .postcard {
-    padding: 7px 7px 0;
-  }
+
   .cite,
   .comparison {
     grid-template-columns: 1fr;
@@ -1372,7 +1553,7 @@ dialog :is(button, a):hover {
     margin-bottom: 16px;
   }
   .examples {
-    max-width: 460px;
+    width: min(100%, 540px);
     margin: auto;
   }
   .comparison {
@@ -1457,7 +1638,6 @@ dialog :is(button, a):hover {
   .mast,
   .actions,
   .demo-toolbar,
-  .picker,
   footer,
   dialog,
   .engraving {

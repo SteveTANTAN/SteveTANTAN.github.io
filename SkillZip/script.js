@@ -189,6 +189,7 @@ methodNames.forEach((name, index) => {
 // Conceptual examples of published task types, not recorded benchmark runs.
 const taskExamples = {
   alfworld: {
+    name: "ALFWorld",
     source: "https://alfworld.github.io/",
     examples: [
       {
@@ -212,9 +213,17 @@ const taskExamples = {
         description:
           "A comic shows heating a potato in a microwave and placing the hot potato on the table.",
       },
+      {
+        image: "alfworld-two-apples-comic",
+        category: "Collect",
+        query: "Put two apples on the table.",
+        description:
+          "The agent puts down one apple, finds another and places it beside the first.",
+      },
     ],
   },
   skillsbench: {
+    name: "SkillsBench",
     source: "https://www.skillsbench.ai/skills",
     examples: [
       {
@@ -238,32 +247,76 @@ const taskExamples = {
         description:
           "A comic shows telescope observations, periodic dips in a stellar light curve, and the inferred planetary orbit.",
       },
+      {
+        image: "skillsbench-paper-comic",
+        category: "Paper",
+        query: "Remove author details from a paper.",
+        description:
+          "The manuscript is checked for names and affiliations, then anonymized.",
+      },
+      {
+        image: "skillsbench-slides-comic",
+        category: "Slides",
+        query: "Add an Excel table to a presentation.",
+        description:
+          "A spreadsheet table is selected and inserted into a slide beside a chart.",
+      },
     ],
   },
 };
 
-const comic = $("#comic");
-const examples = all("[data-example]");
-function showExample(index) {
+const wall = $(".task-wall");
+function showExamples() {
   const data = taskExamples[benchmark];
-  const item = data.examples[index];
-  comic.src = "./assets/" + item.image + ".webp";
-  comic.alt = item.query + " " + item.description;
-  examples.forEach((button, i) => {
-    button.setAttribute("aria-pressed", i === index);
-    button.textContent = data.examples[i].category;
-    button.setAttribute("aria-label", data.examples[i].query);
+  const cards = data.examples.map((item, index) => {
+    const card = $("#task-card").content.firstElementChild.cloneNode(true);
+    const img = card.querySelector("img");
+    img.src = "./assets/" + item.image + ".webp";
+    img.alt = item.query + " " + item.description;
+    card.style.setProperty("--order", index);
+    card.querySelector("small").textContent = String(index + 1).padStart(
+      2,
+      "0",
+    );
+    card.querySelector("b").textContent = item.category;
+    card.setAttribute(
+      "aria-label",
+      "Enlarge example " + (index + 1) + ". " + item.query,
+    );
+    card.onclick = () => openTasks(index);
+    return card;
   });
+  wall.replaceChildren(...cards);
+  const thumbnails = cards.map((card, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", data.examples[index].query);
+    button.append(card.querySelector("img").cloneNode());
+    button.onclick = () => browse(index - slideIndex);
+    return button;
+  });
+  $(".filmstrip").replaceChildren(...thumbnails);
   $("#task-source").href = data.source;
-  $("#task-source").textContent =
-    (benchmark === "alfworld" ? "ALFWorld" : "SkillsBench") + " ↗";
+  $("#task-source").textContent = data.name + " ↗";
+  $("#play-tasks").setAttribute(
+    "aria-label",
+    "Play all " + cards.length + " " + data.name + " examples",
+  );
 }
-examples.forEach((button, i) => (button.onclick = () => showExample(i)));
-showExample(0);
+showExamples();
+if ("IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(([entry], observer) => {
+    if (entry.isIntersecting) {
+      wall.classList.add("revealed");
+      observer.disconnect();
+    }
+  });
+  reveal.observe(wall);
+}
 function updateResults() {
   const backbone = document.getElementById("backbone");
   const values = scores[backbone.value][benchmark];
-  const benchmarkName = benchmark === "alfworld" ? "ALFWorld" : "SkillsBench";
+  const benchmarkName = taskExamples[benchmark].name;
   const metric =
     benchmark === "alfworld" ? "Episode success rate" : "Task reward";
   document.getElementById("chart-title").textContent = metric;
@@ -281,8 +334,9 @@ function updateResults() {
 }
 all("[data-benchmark]").forEach((button) => {
   button.addEventListener("click", () => {
+    if (benchmark === button.dataset.benchmark) return;
     benchmark = button.dataset.benchmark;
-    showExample(0);
+    showExamples();
     document
       .querySelectorAll("[data-benchmark]")
       .forEach((item) =>
@@ -297,7 +351,7 @@ updateResults();
 const dialog = document.getElementById("figure-dialog");
 const zoomFramework = document.getElementById("zoom-framework");
 const diagramViewport = dialog.querySelector(".dialog-image");
-function setFrameworkZoom(zoomed) {
+function setViewerZoom(zoomed) {
   diagramViewport.classList.toggle("is-zoomed", zoomed);
   zoomFramework.setAttribute("aria-pressed", String(zoomed));
   zoomFramework.textContent = zoomed ? "Fit to view" : "Zoom in";
@@ -305,25 +359,123 @@ function setFrameworkZoom(zoomed) {
   diagramViewport.scrollTop = 0;
 }
 zoomFramework.addEventListener("click", () => {
-  setFrameworkZoom(zoomFramework.getAttribute("aria-pressed") !== "true");
+  setPlaying(false);
+  setViewerZoom(zoomFramework.getAttribute("aria-pressed") !== "true");
 });
-dialog.addEventListener("close", () => setFrameworkZoom(false));
+dialog.addEventListener("close", () => {
+  if (dialog.open) return;
+  setPlaying(false);
+  slideTools.hidden = true;
+  setViewerZoom(false);
+});
 
-function viewImage(img, title) {
+function showImage(img, title) {
   const large = dialog.querySelector("img");
   large.src = img.src;
   large.alt = img.alt;
   $("#original").href = img.src;
   $("#viewer-title").textContent = title;
-  dialog.showModal();
 }
 all("#expand-figure, .figure-button").forEach(
   (button) =>
-    (button.onclick = () =>
-      viewImage($(".figure-button img"), "Full framework")),
+    (button.onclick = () => {
+      slideTools.hidden = true;
+      setPlaying(false);
+      setViewerZoom(false);
+      showImage($(".figure-button img"), "Full framework");
+      dialog.showModal();
+    }),
 );
-$("#open-task").onclick = () =>
-  viewImage(comic, benchmark === "alfworld" ? "ALFWorld" : "SkillsBench");
+const slideTools = $(".slide-tools");
+let slideIndex = 0;
+let slideTimer;
+function setPlaying(playing) {
+  clearInterval(slideTimer);
+  slideTimer = playing ? setInterval(() => stepTask(1), 5500) : null;
+  $("#toggle-play span").textContent = playing ? "Pause" : "Play";
+  $("#toggle-play use").setAttribute("href", playing ? "#pause" : "#play");
+  $("#task-query").setAttribute("aria-live", playing ? "off" : "polite");
+}
+function showTask(index) {
+  const data = taskExamples[benchmark];
+  slideIndex = index;
+  showImage(wall.children[index].querySelector("img"), data.name);
+  $("#task-query").textContent = data.examples[index].query;
+  all(".filmstrip button").forEach((button, i) =>
+    button.setAttribute("aria-pressed", i === index),
+  );
+  $("#position").textContent = index + 1 + " / " + data.examples.length;
+}
+function openTasks(index, play = false) {
+  setViewerZoom(false);
+  slideTools.hidden = false;
+  showTask(index);
+  dialog.showModal();
+  setPlaying(play);
+}
+function stepTask(direction) {
+  const length = wall.children.length;
+  setViewerZoom(false);
+  showTask((slideIndex + direction + length) % length);
+  const image = diagramViewport.querySelector("img");
+  image.style.setProperty("--slide-direction", direction * 24 + "px");
+  image.classList.add("arriving");
+}
+diagramViewport.addEventListener("animationend", (event) =>
+  event.target.classList.remove("arriving"),
+);
+function browse(direction) {
+  setPlaying(false);
+  stepTask(direction);
+}
+$("#play-tasks").onclick = () => openTasks(0, true);
+$("#toggle-play").onclick = () => {
+  if (!slideTimer) setViewerZoom(false);
+  setPlaying(!slideTimer);
+};
+$("#previous-task").onclick = () => browse(-1);
+$("#next-task").onclick = () => browse(1);
+document.addEventListener("keydown", (event) => {
+  if (
+    !dialog.open ||
+    slideTools.hidden ||
+    diagramViewport.classList.contains("is-zoomed")
+  )
+    return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    browse(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+let swipeStart;
+diagramViewport.addEventListener(
+  "touchstart",
+  (event) => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  },
+  { passive: true },
+);
+diagramViewport.addEventListener("touchend", (event) => {
+  if (
+    !swipeStart ||
+    slideTools.hidden ||
+    diagramViewport.classList.contains("is-zoomed")
+  )
+    return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - swipeStart.clientX;
+  if (
+    Math.abs(dx) > 45 &&
+    Math.abs(dx) > Math.abs(end.clientY - swipeStart.clientY)
+  ) {
+    if (event.cancelable) event.preventDefault();
+    browse(dx < 0 ? 1 : -1);
+  }
+  swipeStart = null;
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && slideTimer) setPlaying(false);
+});
 $("#close-figure").onclick = () => dialog.close();
 diagramViewport.onclick = () => dialog.close();
 let copyTimer;
