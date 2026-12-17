@@ -4,6 +4,7 @@
   --muted: #546071;
   --blue: #3256a6;
   --warm: #cb7033;
+  --conference: #b43d22;
   --rule: #17284430;
   --sea: #126d72;
   --night: #101c31;
@@ -126,7 +127,7 @@ img {
 }
 .mast nav,
 .brand,
-.arxiv,
+.paper-link,
 .nav-links,
 .actions,
 .actions a,
@@ -150,6 +151,15 @@ footer .wrap {
   gap: 9px;
   letter-spacing: -0.055em;
   font: 800 1.24rem/1 var(--display);
+}
+.brand small {
+  color: var(--conference);
+  font: 700 0.8em/1.1 var(--sans);
+  letter-spacing: -0.025em;
+}
+.brand,
+.paper-link {
+  white-space: nowrap;
 }
 .brand img {
   width: 2.25rem;
@@ -189,7 +199,7 @@ footer .wrap {
 .nav-links .active {
   color: var(--blue);
 }
-.arxiv {
+.paper-link {
   gap: 4px;
   font-weight: 650;
   padding-left: 30px;
@@ -227,12 +237,17 @@ footer .wrap {
   color: var(--muted);
 }
 .eyebrow {
-  font-size: clamp(0.875rem, 1.26vw, 1.125rem);
-  letter-spacing: 0.115em;
+  font-size: clamp(0.94rem, 1.63vw, 1.44rem);
+  letter-spacing: 0.08em;
+  color: var(--conference);
+  font-weight: 700;
+  gap: 0.65em;
 }
 .eyebrow b {
-  color: var(--ink);
-  font-weight: 700;
+  font-weight: 800;
+}
+.eyebrow i {
+  flex: 0 1 1.65em;
 }
 .eyebrow i,
 .label:before {
@@ -1281,7 +1296,7 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .mast nav {
     gap: 20px;
   }
-  .arxiv {
+  .paper-link {
     padding-left: 20px;
   }
   .machine {
@@ -1314,6 +1329,13 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   }
 }
 @media (max-width: 820px) {
+  .mast nav,
+  .nav-links {
+    gap: 14px;
+  }
+  .paper-link {
+    padding-left: 14px;
+  }
   .intro {
     gap: 5%;
     grid-template-columns: 1fr 1fr;
@@ -1392,7 +1414,7 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     gap: 14px;
   }
   .nav-links a:first-child,
-  .arxiv {
+  .paper-link {
     display: none;
   }
   .brand {
@@ -1417,12 +1439,12 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     gap: 10px;
   }
   .eyebrow {
-    font-size: clamp(0.716rem, 3.3vw, 0.94rem);
-    letter-spacing: 0.078em;
+    font-size: clamp(0.76rem, 3.96vw, 1.2rem);
+    letter-spacing: 0.05em;
     gap: 8px;
   }
   .eyebrow i {
-    width: clamp(17px, 6vw, 30px);
+    flex-basis: 1.25em;
   }
   h1 {
     font-size: clamp(5rem, 19.8vw, 7.3rem);
@@ -1450,7 +1472,7 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .engraving {
     width: min(94%, 380px);
     margin: 17px auto 12px;
-    aspect-ratio: 1.43;
+    aspect-ratio: 1.2;
     z-index: -1;
   }
   .hero {
@@ -1611,6 +1633,14 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   }
   dialog .figure-bar {
     gap: 10px;
+  }
+}
+@media (max-width: 440px) {
+  .brand small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0;
   }
 }
 @media (max-width: 380px) {

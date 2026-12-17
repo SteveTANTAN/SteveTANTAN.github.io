@@ -3,8 +3,6 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
 
-// Each strand folds into the centre from both edges. The phase offset
-// across strands makes the folds travel through the sheet.
 const weave = $(".weave");
 const threads = $(".threads");
 const svg = (name, attrs) => {
@@ -14,25 +12,33 @@ const svg = (name, attrs) => {
   return node;
 };
 
+// A closed ribbon around the stationary logo. At the narrowest point
+// the folds flatten into a tight ring, then open back up together.
+const cycle = 6;
 function strand(t, phase) {
-  const u = t * 2 - 1;
-  const wave = Math.sin(phase + 4.5 * t);
-  const fold = Math.cos(phase - 4 * t);
-  const ripple = Math.sin(Math.PI * u);
-  const width = 249 - 33 * u * u + 21 * wave;
-  const rise = 133 + 59 * ripple + 18 * fold;
-  const bend = 128 - 60 * ripple + 29 * wave;
-  const shoulder = 92 * u + 33 * fold;
-  const points = [
-    [-width, -rise * 1.93, -width - 84, -rise + shoulder, -width, shoulder],
-    [-width + 84, rise + shoulder, -116, bend * 1.78, 0, 0],
-  ];
-  // Mirrored control points make the two halves meet behind the logo.
-  const half = (sign) =>
-    points
-      .map((coords) => "C" + coords.map((v) => (sign * v).toFixed(1)).join(" "))
-      .join("");
-  return "M0 0" + half(1) + half(-1);
+  const breath = (1 + Math.cos(phase)) / 2;
+  const twist = t * Math.PI;
+  const count = 32;
+  const points = Array.from({ length: count }, (_, i) => {
+    const angle = (i * 2 * Math.PI) / count;
+    const fold = Math.sin(3 * angle + twist + phase);
+    const wave = Math.cos(5 * angle - twist - phase);
+    const r =
+      151 +
+      46 * breath +
+      (10 + 22 * breath) * (0.7 * fold + 0.32 * wave + 0.52 * t);
+    return [r * Math.cos(angle), r * Math.sin(angle)];
+  });
+
+  // Adjacent curves share a tangent at each midpoint, including the seam.
+  const coords = (x, y) => x.toFixed(1) + " " + y.toFixed(1);
+  const midpoint = ([x, y], [u, v]) => coords((x + u) / 2, (y + v) / 2);
+  let d = "M" + midpoint(points.at(-1), points[0]);
+  points.forEach((point, i) => {
+    d +=
+      "Q" + coords(...point) + " " + midpoint(point, points[(i + 1) % count]);
+  });
+  return d + "Z";
 }
 
 const echo = svg("svg", {
@@ -44,10 +50,10 @@ const imprint = threads.cloneNode();
 echo.append(imprint);
 $("#citation").append(echo);
 
-for (let i = 0; i < 72; i++) {
-  const t = i / 71;
+for (let i = 0; i < 50; i++) {
+  const t = i / 49;
   const frames = Array.from({ length: 16 }, (_, j) =>
-    strand(t, (j * Math.PI) / 8),
+    strand(2 * t - 1, (j * Math.PI) / 8),
   );
   const line = svg("path", {
     d: frames[0],
@@ -59,16 +65,16 @@ for (let i = 0; i < 72; i++) {
     svg("animate", {
       attributeName: "d",
       values: [...frames, frames[0]].join(";"),
-      dur: "10s",
+      dur: cycle + "s",
       repeatCount: "indefinite",
     }),
   );
   threads.append(line);
-  if (i % 17 === 3) {
+  if (i % 12 === 2) {
     const glint = line.cloneNode(true);
     glint.setAttribute("pathLength", "1000");
-    glint.setAttribute("stroke-dasharray", "42 458");
-    glint.setAttribute("stroke", i === 37 ? "#f9a342" : "#fff");
+    glint.setAttribute("stroke-dasharray", "26 474");
+    glint.setAttribute("stroke", i === 26 ? "#f9a342" : "#fff");
     glint.setAttribute("stroke-width", "1.75");
     glint.setAttribute("stroke-linecap", "round");
     glint.setAttribute("opacity", ".92");
@@ -78,7 +84,7 @@ for (let i = 0; i < 72; i++) {
         from: "0",
         to: "-500",
         begin: -t * 4 + "s",
-        dur: "5s",
+        dur: cycle + "s",
         repeatCount: "indefinite",
       }),
     );
