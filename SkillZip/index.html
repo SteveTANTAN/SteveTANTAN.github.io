@@ -36,8 +36,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261217-3" />
-    <script src="./script.js?v=20261217-3" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261217-4" />
+    <script src="./script.js?v=20261217-4" defer></script>
   </head>
   <body>
     <a class="skip" href="#overview">Skip to walkthrough</a>
@@ -545,41 +545,52 @@
               </h2>
             </div>
             <p>
-              We tested agents on technical tasks in SkillsBench and household
-              tasks in ALFWorld. SkillZip scored highest among the five methods
-              on both benchmarks with both models.
+              We tested agents on household tasks in ALFWorld and technical
+              tasks in SkillsBench. SkillZip scored highest among the five
+              methods on both benchmarks with both models.
             </p>
           </div>
-          <div class="controls">
-            <div class="segmented" role="group" aria-label="Benchmark">
-              <button
-                type="button"
-                data-benchmark="alfworld"
-                aria-pressed="true"
-              >
-                ALFWorld
-              </button>
-              <button
-                type="button"
-                data-benchmark="skillsbench"
-                aria-pressed="false"
-              >
-                SkillsBench
-              </button>
+          <section
+            id="alfworld"
+            class="benchmark"
+            aria-labelledby="alfworld-title"
+          >
+            <div class="controls">
+              <h3 id="alfworld-title">
+                <small aria-hidden="true">01</small>ALFWorld
+              </h3>
             </div>
-            <label
-              >Model<select id="backbone">
-                <option value="minimax">MiniMax-M2.7</option>
-                <option value="codex">gpt-5.2-codex</option>
-              </select></label
-            >
-          </div>
+          </section>
+        </div>
+        <div class="skills-band">
+          <section
+            id="skillsbench"
+            class="wrap section benchmark"
+            aria-labelledby="skillsbench-title"
+          >
+            <div class="controls">
+              <h3 id="skillsbench-title">
+                <small aria-hidden="true">02</small>SkillsBench
+              </h3>
+            </div>
+          </section>
+        </div>
+        <template id="model-picker">
+          <label
+            ><span>Model</span
+            ><select>
+              <option value="minimax">MiniMax-M2.7</option>
+              <option value="codex">gpt-5.2-codex</option>
+            </select></label
+          >
+        </template>
+        <template id="benchmark-body">
           <div class="results-layout">
             <div class="plot">
-              <h3 id="chart-title">Episode success rate</h3>
-              <p id="chart-summary" aria-live="polite"></p>
+              <h4></h4>
+              <p class="chart-summary" aria-live="polite"></p>
               <div
-                id="result-chart"
+                class="result-chart"
                 role="img"
                 aria-label="Benchmark results"
               ></div>
@@ -595,98 +606,34 @@
               <div class="gallery-header">
                 <span
                   >Illustrative tasks ·
-                  <a
-                    class="source"
-                    id="task-source"
-                    href="https://alfworld.github.io/"
-                    target="_blank"
-                    rel="noopener"
-                    >ALFWorld ↗</a
-                  ></span
-                >
-                <button type="button" id="play-tasks">
+                  <a class="source" target="_blank" rel="noopener"></a
+                ></span>
+                <button type="button" class="play-tasks">
                   <svg class="icon"><use href="#pause" /></svg
                   ><span>Pause all</span>
                 </button>
               </div>
               <div class="task-wall"></div>
-              <template id="task-card">
-                <button type="button" class="postcard" aria-haspopup="dialog">
-                  <video
-                    width="960"
-                    height="640"
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    disablepictureinpicture
-                  ></video>
-                  <span
-                    ><small></small><b></b
-                    ><svg class="icon"><use href="#expand" /></svg
-                  ></span>
-                </button>
-              </template>
             </aside>
           </div>
-        </div>
-      </section>
-      <section
-        id="highlights"
-        class="wrap section"
-        aria-labelledby="context-title"
-      >
-        <div class="intro">
-          <div>
-            <p class="label">Compression study</p>
-            <h2 id="context-title">What survives<br /><em>compression?</em></h2>
-          </div>
-          <p>
-            On SkillsBench with MiniMax-M2.7, SkillZip and the text compression
-            baseline both used 1,941 tokens on average. The difference was how
-            much of the procedure the agent could still follow.
-          </p>
-        </div>
-        <div class="comparison">
-          <div class="ratio">
-            <p>Library compression</p>
-            <strong>3.46<em>×</em></strong>
-            <p>Matched across both methods</p>
-            <a
-              class="source"
-              href="https://arxiv.org/html/2608.05604v1#S5"
-              target="_blank"
-              rel="noopener"
-              >Compression study · RQ3 ↗</a
-            >
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Metric</th>
-                <th scope="col">Text compression</th>
-                <th scope="col">SkillZip</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Dependencies preserved</th>
-                <td>65.0%</td>
-                <td>99.2%</td>
-              </tr>
-              <tr>
-                <th scope="row">Verifiers reachable</th>
-                <td>60.0%</td>
-                <td>98.7%</td>
-              </tr>
-              <tr>
-                <th scope="row">Task reward</th>
-                <td>25.5%</td>
-                <td>33.3%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        </template>
+        <template id="task-card">
+          <button type="button" class="postcard" aria-haspopup="dialog">
+            <video
+              width="960"
+              height="640"
+              muted
+              loop
+              playsinline
+              preload="none"
+              disablepictureinpicture
+            ></video>
+            <span
+              ><small></small><b></b
+              ><svg class="icon"><use href="#expand" /></svg
+            ></span>
+          </button>
+        </template>
       </section>
       <section id="citation" class="night" aria-labelledby="cite-title">
         <div class="wrap section cite">

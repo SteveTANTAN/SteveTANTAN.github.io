@@ -29,6 +29,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 figure,
 pre {
@@ -672,7 +673,6 @@ summary::-webkit-details-marker {
 }
 .method-body,
 .results-layout,
-.comparison,
 .cite {
   display: grid;
   grid-template-columns: 41% 1fr;
@@ -747,7 +747,8 @@ summary::-webkit-details-marker {
 .figure-bar > :first-child {
   margin-right: auto;
 }
-h3 {
+h3,
+.plot h4 {
   font: 400 clamp(1.7rem, 2.5vw, 2.2rem) / 1.18 var(--serif);
   letter-spacing: -0.03em;
 }
@@ -779,12 +780,30 @@ footer a {
   border-block: 1px solid var(--rule);
   padding-block: 18px;
 }
-.controls .segmented {
-  background: #d5dfe9;
+.skills-band {
+  --blue: #994323;
+  --rule: #6c371f38;
+  --muted: #66574e;
+  --sea: var(--blue);
+  background: linear-gradient(112deg, #f4e5d8, #faf3e6 56%, #f2e1d4);
+  border-top: 1px solid var(--rule);
 }
-.controls .segmented [aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
+.skills-band .section {
+  padding-top: clamp(34px, 4vw, 64px);
+}
+.controls h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font: 750 clamp(1.55rem, 3vw, 2.55rem) / 1.2 var(--display);
+  letter-spacing: -0.05em;
+}
+.controls small {
+  color: var(--blue);
+  font: 500 0.42em var(--mono);
+  letter-spacing: 0.04em;
+  border-right: 1px solid var(--rule);
+  padding-right: 1em;
 }
 .controls label {
   gap: 12px;
@@ -794,7 +813,7 @@ footer a {
 select {
   padding: 10px 30px 10px 14px;
   background: transparent;
-  border: 1px solid #7b889b;
+  border: 1px solid var(--muted);
   border-radius: 6px;
   color: var(--ink);
   font-weight: 600;
@@ -804,11 +823,11 @@ select {
   gap: 6%;
   padding-top: 34px;
 }
-#chart-summary {
+.chart-summary {
   color: var(--muted);
   margin: 8px 0 24px;
 }
-#chart-summary strong {
+.chart-summary strong {
   color: var(--sea);
 }
 .bar-row {
@@ -839,6 +858,18 @@ select {
 }
 .ours .bar-fill {
   background: linear-gradient(90deg, #385299, #3469c8);
+}
+.skills-band .bar-track {
+  background: #ac795425;
+}
+.skills-band .bar-fill {
+  background: #b78c74;
+}
+.skills-band .ours {
+  color: var(--blue);
+}
+.skills-band .ours .bar-fill {
+  background: linear-gradient(90deg, #a34626, #d67438);
 }
 .source {
   font-size: 0.86rem;
@@ -990,51 +1021,6 @@ select {
       transform: translateX(var(--slide-direction));
     }
   }
-}
-.comparison {
-  border-top: 1px solid var(--rule);
-  padding-top: 32px;
-}
-.ratio {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.ratio a {
-  display: inline-block;
-  margin-top: 14px;
-}
-.ratio strong {
-  display: block;
-  font: 400 clamp(4.4rem, 7.9vw, 7rem) / 1.1 var(--serif);
-  letter-spacing: -0.07em;
-  color: var(--ink);
-}
-.ratio em {
-  color: var(--warm);
-  font-size: 0.78em;
-}
-table {
-  width: 100%;
-  text-align: right;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-th,
-td {
-  padding: 13px 4px;
-  border-bottom: 1px solid var(--rule);
-  font-weight: 500;
-}
-thead th {
-  color: var(--muted);
-  font-size: 0.84rem;
-}
-tr > :first-child {
-  text-align: left;
-}
-tr > :last-child {
-  color: var(--blue);
-  font-weight: 700;
 }
 #citation {
   position: relative;
@@ -1274,8 +1260,7 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     grid-template-columns: 20% 1fr 20%;
   }
   .method-body,
-  .results-layout,
-  .comparison {
+  .results-layout {
     gap: 5%;
   }
   .method-body {
@@ -1337,16 +1322,24 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     gap: 8px;
   }
 
-  .cite,
-  .comparison {
+  .cite {
     grid-template-columns: 1fr;
     gap: 26px;
   }
   .echo {
     display: none;
   }
-  .ratio strong {
-    font-size: 4rem;
+}
+@media (max-width: 470px) {
+  .controls label span {
+    display: none;
+  }
+  .controls h3 {
+    font-size: clamp(1.15rem, 5.6vw, 1.55rem);
+  }
+  .controls small {
+    font-size: 0.53em;
+    padding-right: 0.65em;
   }
 }
 @media (max-width: 700px) {
@@ -1542,27 +1535,20 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     gap: 14px;
     font-size: 0.78rem;
   }
-  h3 {
+  h3,
+  .plot h4 {
     font-size: 1.45rem;
   }
   .controls {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-block: 16px;
+    gap: 6px;
+    padding-block: 14px;
   }
   .controls label {
-    font-size: 0.825rem;
+    font-size: 0.8rem;
+    gap: 6px;
   }
   .controls select {
-    padding: 8px 18px 8px 10px;
-    flex: 1;
-  }
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  .controls .segmented button {
-    flex: 1;
+    padding: 10px 14px 10px 6px;
   }
   .results-layout {
     gap: 36px;
@@ -1574,29 +1560,13 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .plot .source {
     margin-top: 14px;
   }
-  #chart-summary {
+  .chart-summary {
     font-size: 0.88rem;
     margin-bottom: 16px;
   }
   .examples {
     width: min(100%, 540px);
     margin: auto;
-  }
-  .comparison {
-    padding-top: 20px;
-  }
-  .ratio {
-    font-size: 0.83rem;
-  }
-  table {
-    font-size: 0.86rem;
-  }
-  thead th {
-    font-size: 0.76rem;
-  }
-  th,
-  td {
-    padding: 10px 3px;
   }
   .cite h2 {
     font-size: 2.6rem;

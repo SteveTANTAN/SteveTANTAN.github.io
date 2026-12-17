@@ -176,20 +176,11 @@ const methodNames = [
   "SkillDAG",
   "SkillZip",
 ];
-const chart = document.getElementById("result-chart");
-let benchmark = "alfworld";
-methodNames.forEach((name, index) => {
-  const row = document.createElement("div");
-  row.className = `bar-row${index === 4 ? " ours" : ""}`;
-  row.innerHTML =
-    '<span class="bar-label"></span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-value"></span>';
-  row.querySelector(".bar-label").textContent = name;
-  chart.append(row);
-});
 // Conceptual examples of published task types, not recorded benchmark runs.
 const taskExamples = {
   alfworld: {
     name: "ALFWorld",
+    metric: "Episode success rate",
     source: "https://alfworld.github.io/",
     examples: [
       {
@@ -224,6 +215,7 @@ const taskExamples = {
   },
   skillsbench: {
     name: "SkillsBench",
+    metric: "Task reward",
     source: "https://www.skillsbench.ai/skills",
     examples: [
       {
@@ -265,10 +257,8 @@ const taskExamples = {
   },
 };
 
-const wall = $(".task-wall");
 const dialog = $("#figure-dialog");
-let wallVisible = !("IntersectionObserver" in window);
-let wallPaused = reduced.matches;
+let activeGallery;
 
 function playLabel(button, playing, suffix = "") {
   button.querySelector("span").textContent =
@@ -278,42 +268,54 @@ function playLabel(button, playing, suffix = "") {
     .setAttribute("href", playing ? "#pause" : "#play");
 }
 
-// Only attach the current set of clips when the examples enter the viewport.
-function syncWall() {
-  const clips = all(".postcard video");
-  const active = wallVisible && !document.hidden && !dialog.open && !wallPaused;
-  playLabel($("#play-tasks"), !wallPaused, " all");
-  for (const clip of clips) {
-    clip.autoplay = active;
-    if (!active) {
-      clip.pause();
-      continue;
-    }
-    if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
-    clip.muted = true;
-    clip.play().catch((error) => {
-      if (
-        error.name === "NotAllowedError" &&
-        clip.isConnected &&
-        !dialog.open
-      ) {
-        wallPaused = true;
-        syncWall();
-      }
-    });
-  }
-}
-$("#play-tasks").onclick = () => {
-  wallPaused = !wallPaused;
-  syncWall();
-};
-reduced.addEventListener("change", () => {
-  wallPaused = reduced.matches;
-  syncWall();
-});
+function setupChart(section, data) {
+  const chart = section.querySelector(".result-chart");
+  const backbone = section.querySelector("select");
+  const { name: benchmarkName, metric } = data;
+  backbone.setAttribute("aria-label", benchmarkName + " model");
+  section.querySelector("h4").textContent = metric;
+  methodNames.forEach((name, index) => {
+    const row = document.createElement("div");
+    row.className = `bar-row${index === 4 ? " ours" : ""}`;
+    row.innerHTML =
+      '<span class="bar-label"></span><div class="bar-track"><div class="bar-fill"></div></div><span class="bar-value"></span>';
+    row.querySelector(".bar-label").textContent = name;
+    chart.append(row);
+  });
 
-function showExamples() {
-  const data = taskExamples[benchmark];
+  function updateResults() {
+    const values = scores[backbone.value][section.id];
+    chart.querySelectorAll(".bar-row").forEach((row, index) => {
+      row.querySelector(".bar-fill").style.width = `${values[index]}%`;
+      row.querySelector(".bar-value").textContent =
+        values[index].toFixed(1) + "%";
+    });
+    chart.setAttribute(
+      "aria-label",
+      `${benchmarkName} ${metric.toLowerCase()}, ${backbone.selectedOptions[0].textContent}: ${methodNames.map((name, index) => `${name} ${values[index].toFixed(1)}%`).join(", ")}.`,
+    );
+    section.querySelector(".chart-summary").innerHTML =
+      `<strong>+${(values[4] - values[3]).toFixed(1)} points</strong> over SkillDAG on ${benchmarkName}.`;
+  }
+  backbone.addEventListener("change", updateResults);
+  updateResults();
+}
+
+function setupBenchmark(section) {
+  const data = taskExamples[section.id];
+  section
+    .querySelector(".controls")
+    .append($("#model-picker").content.cloneNode(true));
+  section.append($("#benchmark-body").content.cloneNode(true));
+  setupChart(section, data);
+
+  const source = section.querySelector(".gallery-header a");
+  source.href = data.source;
+  source.textContent = data.name + " ↗";
+  const wall = section.querySelector(".task-wall");
+  const toggle = section.querySelector(".play-tasks");
+  const gallery = { data, wall, paused: reduced.matches };
+  let visible = !("IntersectionObserver" in window);
   const cards = data.examples.map((item, index) => {
     const card = $("#task-card").content.firstElementChild.cloneNode(true);
     const clip = card.querySelector("video");
@@ -331,68 +333,63 @@ function showExamples() {
       "aria-label",
       "Enlarge animated example " + (index + 1) + ". " + item.query,
     );
-    card.onclick = () => openTasks(index);
+    card.onclick = () => openTasks(gallery, index);
     return card;
   });
   wall.replaceChildren(...cards);
-  const thumbnails = cards.map((card, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", data.examples[index].query);
-    const thumbnail = new Image();
-    thumbnail.src = card.querySelector("video").poster;
-    thumbnail.alt = "";
-    button.append(thumbnail);
-    button.onclick = () => browse(index - slideIndex);
-    return button;
+
+  // Loading and playback are independent for the two groups.
+  function sync() {
+    const active =
+      visible && !document.hidden && !dialog.open && !gallery.paused;
+    playLabel(toggle, !gallery.paused, " all");
+    toggle.setAttribute(
+      "aria-label",
+      toggle.textContent.trim() + " " + data.name + " animations",
+    );
+    for (const clip of wall.querySelectorAll("video")) {
+      clip.autoplay = active;
+      if (!active) {
+        clip.pause();
+        continue;
+      }
+      if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
+      clip.muted = true;
+      clip.play().catch((error) => {
+        if (
+          error.name === "NotAllowedError" &&
+          !dialog.open &&
+          !gallery.paused
+        ) {
+          gallery.paused = true;
+          sync();
+        }
+      });
+    }
+  }
+  toggle.onclick = () => {
+    gallery.paused = !gallery.paused;
+    sync();
+  };
+  reduced.addEventListener("change", () => {
+    gallery.paused = reduced.matches;
+    sync();
   });
-  $(".filmstrip").replaceChildren(...thumbnails);
-  $("#task-source").href = data.source;
-  $("#task-source").textContent = data.name + " ↗";
-  syncWall();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wall.classList.add("revealed");
+      sync();
+    }).observe(wall);
+  }
+  sync();
+  return sync;
 }
-showExamples();
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    wallVisible = entry.isIntersecting;
-    if (wallVisible) wall.classList.add("revealed");
-    syncWall();
-  }).observe(wall);
+
+const gallerySyncs = all(".benchmark").map(setupBenchmark);
+function syncGalleries() {
+  gallerySyncs.forEach((sync) => sync());
 }
-function updateResults() {
-  const backbone = document.getElementById("backbone");
-  const values = scores[backbone.value][benchmark];
-  const benchmarkName = taskExamples[benchmark].name;
-  const metric =
-    benchmark === "alfworld" ? "Episode success rate" : "Task reward";
-  document.getElementById("chart-title").textContent = metric;
-  chart.querySelectorAll(".bar-row").forEach((row, index) => {
-    row.querySelector(".bar-fill").style.width = `${values[index]}%`;
-    row.querySelector(".bar-value").textContent =
-      values[index].toFixed(1) + "%";
-  });
-  chart.setAttribute(
-    "aria-label",
-    `${benchmarkName} ${metric.toLowerCase()}, ${backbone.selectedOptions[0].textContent}: ${methodNames.map((name, index) => `${name} ${values[index].toFixed(1)}%`).join(", ")}.`,
-  );
-  document.getElementById("chart-summary").innerHTML =
-    `<strong>+${(values[4] - values[3]).toFixed(1)} points</strong> over SkillDAG on ${benchmarkName}.`;
-}
-all("[data-benchmark]").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (benchmark === button.dataset.benchmark) return;
-    benchmark = button.dataset.benchmark;
-    showExamples();
-    document
-      .querySelectorAll("[data-benchmark]")
-      .forEach((item) =>
-        item.setAttribute("aria-pressed", String(item === button)),
-      );
-    updateResults();
-  });
-});
-document.getElementById("backbone").addEventListener("change", updateResults);
-updateResults();
 
 const slideTools = $(".slide-tools");
 const diagramViewport = $(".dialog-image");
@@ -428,7 +425,7 @@ function showComic(show) {
   movie.hidden = show;
   comicButton.textContent = show ? "Animation" : "Comic";
   $("#toggle-play").hidden = show;
-  setMoviePlaying(!show && !wallPaused);
+  setMoviePlaying(!show && !activeGallery.paused);
 }
 comicButton.onclick = () => showComic(largeImage.hidden);
 movie.onerror = () => {
@@ -441,7 +438,7 @@ dialog.addEventListener("close", () => {
   movie.pause();
   slideTools.hidden = true;
   setViewerZoom(false);
-  syncWall();
+  syncGalleries();
 });
 all("#expand-figure, .figure-button").forEach(
   (button) =>
@@ -458,12 +455,12 @@ all("#expand-figure, .figure-button").forEach(
       $("#viewer-title").textContent = "Full framework";
       setViewerZoom(false);
       dialog.showModal();
-      syncWall();
+      syncGalleries();
     }),
 );
 
 function showTask(index) {
-  const data = taskExamples[benchmark];
+  const { data, wall } = activeGallery;
   const item = data.examples[index];
   const clip = wall.children[index].querySelector("video");
   slideIndex = index;
@@ -480,17 +477,33 @@ function showTask(index) {
   $("#position").textContent = index + 1 + " / " + data.examples.length;
   showComic(false);
 }
-function openTasks(index) {
+function openTasks(gallery, index) {
+  activeGallery = gallery;
+  const { data, wall } = gallery;
+  const cards = Array.from(wall.children);
+  const thumbnails = cards.map((card, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", data.examples[index].query);
+    const thumbnail = new Image();
+    thumbnail.src = card.querySelector("video").poster;
+    thumbnail.alt = "";
+    button.append(thumbnail);
+    button.onclick = () => browse(index - slideIndex);
+    return button;
+  });
+  $(".filmstrip").replaceChildren(...thumbnails);
+
   slideTools.hidden = false;
   comicButton.hidden = false;
   $("#original").hidden = true;
   showTask(index);
   dialog.showModal();
-  syncWall();
-  setMoviePlaying(!wallPaused);
+  syncGalleries();
+  setMoviePlaying(!activeGallery.paused);
 }
 function browse(direction) {
-  const length = wall.children.length;
+  const length = activeGallery.data.examples.length;
   showTask((slideIndex + direction + length) % length);
   movie.style.setProperty("--slide-direction", direction * 24 + "px");
   movie.classList.add("arriving");
@@ -537,7 +550,7 @@ diagramViewport.addEventListener("touchend", (event) => {
   swipeStart = null;
 });
 document.addEventListener("visibilitychange", () => {
-  syncWall();
+  syncGalleries();
   if (document.hidden) movie.pause();
 });
 $("#close-figure").onclick = () => dialog.close();
