@@ -36,8 +36,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261217-4" />
-    <script src="./script.js?v=20261217-4" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261217-5" />
+    <script src="./script.js?v=20261217-5" defer></script>
   </head>
   <body>
     <a class="skip" href="#overview">Skip to walkthrough</a>
@@ -427,7 +427,7 @@
                 aria-expanded="true"
                 id="tab-sec2graph"
                 data-method="sec2graph"
-                aria-controls="note-sec2graph method-panel"
+                aria-controls="note-sec2graph"
               >
                 <span class="ordinal">01</span><span>Sec2Graph</span
                 ><small>Represent</small
@@ -443,7 +443,7 @@
                 aria-expanded="false"
                 id="tab-motifzip"
                 data-method="motifzip"
-                aria-controls="note-motifzip method-panel"
+                aria-controls="note-motifzip"
               >
                 <span class="ordinal">02</span><span>MotifZip</span
                 ><small>Compress</small
@@ -459,7 +459,7 @@
                 aria-expanded="false"
                 id="tab-pathhydrate"
                 data-method="pathhydrate"
-                aria-controls="note-pathhydrate method-panel"
+                aria-controls="note-pathhydrate"
               >
                 <span class="ordinal">03</span><span>PathHydrate</span
                 ><small>Retrieve</small
@@ -475,7 +475,7 @@
                 aria-expanded="false"
                 id="tab-rezip"
                 data-method="rezip"
-                aria-controls="note-rezip method-panel"
+                aria-controls="note-rezip"
               >
                 <span class="ordinal">04</span><span>ReZip</span
                 ><small>Maintain</small
@@ -487,52 +487,33 @@
                 libraries of up to 100,000 skills.
               </p>
             </div>
-            <div
-              id="method-panel"
-              role="region"
-              aria-labelledby="tab-sec2graph"
-              tabindex="0"
-            >
-              <figure class="method-demo">
+            <figure class="framework">
+              <button
+                class="figure-button"
+                aria-haspopup="dialog"
+                type="button"
+                aria-label="Enlarge SkillZip framework diagram"
+              >
                 <img
-                  id="method-illustration"
-                  src="./assets/sec2graph.webp"
-                  width="1536"
-                  height="1024"
+                  src="./assets/framework.svg"
+                  alt="Sec2Graph builds procedural subgraphs. MotifZip validates contracts and compresses motifs. PathHydrate builds context for a task. ReZip updates the library."
+                  width="5526"
+                  height="2434"
                   loading="lazy"
-                  alt="Three documents become connected graphs of typed sections."
                 />
-                <figcaption id="method-caption">
-                  Source-grounded sections form an executable graph.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-          <figure class="framework">
-            <div class="figure-bar">
-              <h3>Full framework</h3>
-              <a href="./assets/framework.pdf" target="_blank" rel="noopener"
-                >Figure PDF
-                <svg class="icon diagonal"><use href="#arrow" /></svg
-              ></a>
-              <button type="button" id="expand-figure">
-                <svg class="icon"><use href="#expand" /></svg>Enlarge
               </button>
-            </div>
-            <button
-              class="figure-button"
-              type="button"
-              aria-label="Enlarge SkillZip framework diagram"
-            >
-              <img
-                src="./assets/framework.svg"
-                alt="Sec2Graph builds procedural subgraphs. MotifZip validates contracts and compresses motifs. PathHydrate builds context for a task. ReZip updates the library."
-                width="5526"
-                height="2434"
-                loading="lazy"
-              />
-            </button>
-          </figure>
+              <figcaption class="figure-bar">
+                <span>Full framework</span>
+                <a href="./assets/framework.pdf" target="_blank" rel="noopener"
+                  >Figure PDF
+                  <svg class="icon diagonal"><use href="#arrow" /></svg
+                ></a>
+                <button type="button" id="expand-figure" aria-haspopup="dialog">
+                  <svg class="icon"><use href="#expand" /></svg>Enlarge
+                </button>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section id="results" aria-labelledby="results-title">

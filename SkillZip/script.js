@@ -112,38 +112,16 @@ all("[data-graph]").forEach(
 board.onclick = () =>
   changeGraph($(".demo").dataset.state === "raw" ? "compressed" : "raw");
 
-const methodViews = {
-  sec2graph: [
-    "Source-grounded sections form an executable graph.",
-    "Three documents become connected graphs of typed sections.",
-  ],
-  motifzip: [
-    "A shared macro preserves the connections to each verifier.",
-    "Three matching sequences pass through a common macro to a verification step.",
-  ],
-  pathhydrate: [
-    "A task can use a compact view or expand the underlying steps.",
-    "A macro reveals its contract, outline and full executable path.",
-  ],
-  rezip: [
-    "New skills and execution traces inform the next update.",
-    "A skill joins the graph and a loop feeds execution evidence back to it.",
-  ],
-};
 const methods = all("[data-method]");
-const illustration = $("#method-illustration");
 methods.forEach((button, index) => {
   button.onclick = () => {
-    const key = button.dataset.method;
-    methods.forEach((item) => {
-      item.setAttribute("aria-expanded", item === button);
-      $("#note-" + item.dataset.method).hidden = item !== button;
-    });
-    $("#method-panel").setAttribute("aria-labelledby", button.id);
-    illustration.src = "./assets/" + key + ".webp";
-    const [caption, alt] = methodViews[key];
-    $("#method-caption").textContent = caption;
-    illustration.alt = alt;
+    const expand = button.getAttribute("aria-expanded") !== "true";
+    for (const item of methods) {
+      const open = expand && item === button;
+      item.setAttribute("aria-expanded", open);
+      document.getElementById(item.getAttribute("aria-controls")).hidden =
+        !open;
+    }
   };
   button.addEventListener("keydown", (event) => {
     const next = {

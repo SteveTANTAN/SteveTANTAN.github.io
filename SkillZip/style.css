@@ -680,17 +680,20 @@ summary::-webkit-details-marker {
   align-items: center;
 }
 .method-body {
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 4%;
+  align-items: start;
   border-top: 1px solid var(--rule);
-  padding-block: 26px 34px;
+  padding-top: 28px;
 }
 .method-tabs button {
   display: flex;
   align-items: center;
   width: 100%;
-  gap: 16px;
-  font: 400 clamp(1.55rem, 2.45vw, 2.2rem) var(--serif);
+  gap: 12px;
+  font: 400 clamp(1.45rem, 2.25vw, 2rem) / 1.2 var(--serif);
   letter-spacing: -0.04em;
-  padding: 20px 0;
+  padding: 17px 0;
 }
 .method-tabs button ~ button {
   border-top: 1px solid var(--rule);
@@ -718,25 +721,23 @@ summary::-webkit-details-marker {
   transform: rotate(90deg);
 }
 .method-tabs p {
-  padding: 0 14px 24px 34px;
+  padding: 0 0 20px 27px;
+  font-size: 0.95rem;
   color: var(--muted);
   line-height: 1.65;
 }
-.method-demo {
-  mix-blend-mode: multiply;
-}
-.method-demo img {
-  aspect-ratio: 1.5;
-  mask-image:
-    linear-gradient(transparent, #000 9% 88%, transparent),
-    linear-gradient(90deg, transparent, #000 5% 95%, transparent);
-  mask-composite: intersect;
-}
-.method-demo figcaption {
+.framework .figure-bar {
+  border: none;
+  padding: 8px 0 0;
+  gap: 18px;
   font-size: 0.84rem;
-  text-align: center;
+}
+.framework .figure-bar span {
   color: var(--muted);
-  text-wrap: balance;
+}
+.framework .figure-bar :is(a, button) {
+  min-height: 44px;
+  color: var(--blue);
 }
 .figure-bar {
   gap: 24px;
@@ -764,13 +765,41 @@ footer a {
   display: block;
   width: 100%;
   cursor: zoom-in;
+  position: relative;
   background: #fff;
   box-shadow: 0 7px 28px #1c2b4710;
   border: 1px solid var(--rule);
-  padding: 1.3%;
+  padding: 0;
 }
 .figure-button img {
   width: 100%;
+}
+/* The first three stages occupy rows in the paper figure. ReZip spans its right edge. */
+.figure-button::after {
+  content: "";
+  position: absolute;
+  inset: var(--stage-bounds, 0);
+  border-radius: 3px;
+  box-shadow: 0 0 0 clamp(1px, 0.17vw, 2px) var(--stage-color, transparent);
+  transition:
+    inset 0.3s ease,
+    box-shadow 0.25s;
+}
+.method-body:has([data-method="sec2graph"][aria-expanded="true"]) {
+  --stage-bounds: 0 15.55% 65% 0;
+  --stage-color: #9766af;
+}
+.method-body:has([data-method="motifzip"][aria-expanded="true"]) {
+  --stage-bounds: 35.3% 15.55% 32.7% 0;
+  --stage-color: #078588;
+}
+.method-body:has([data-method="pathhydrate"][aria-expanded="true"]) {
+  --stage-bounds: 67.6% 15.55% 0 0;
+  --stage-color: #396ac3;
+}
+.method-body:has([data-method="rezip"][aria-expanded="true"]) {
+  --stage-bounds: 0 0 0 84.75%;
+  --stage-color: #057ba6;
 }
 #results {
   background: linear-gradient(110deg, #e5edf3, #edf0ef 57%, #e4e7f2);
@@ -1259,12 +1288,23 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     padding: 0;
     grid-template-columns: 20% 1fr 20%;
   }
-  .method-body,
   .results-layout {
     gap: 5%;
   }
   .method-body {
-    grid-template-columns: 46% 1fr;
+    grid-template-columns: minmax(288px, 34%) minmax(0, 1fr);
+    gap: 3%;
+  }
+  .method-tabs button {
+    gap: 9px;
+    padding: 13px 0;
+  }
+  .method-tabs p {
+    padding: 0 0 14px 24px;
+    font-size: 0.9rem;
+  }
+  .method-tabs small {
+    font-size: 0.65rem;
   }
   .cite {
     grid-template-columns: 32% 1fr;
@@ -1302,16 +1342,10 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     padding: 6px;
     font-size: 0.75rem;
   }
-  .method-tabs button {
-    gap: 9px;
-    padding: 16px 0;
-  }
-  .method-tabs p {
-    padding-left: 24px;
-    font-size: 0.9rem;
-  }
-  .method-tabs small {
-    font-size: 0.65rem;
+  .method-body {
+    grid-template-columns: 100%;
+    gap: 15px;
+    padding-top: 0;
   }
   .results-layout {
     grid-template-columns: minmax(0, 1fr) 51%;
@@ -1371,7 +1405,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   }
   .cover,
   .intro,
-  .method-body,
   .results-layout {
     grid-template-columns: 100%;
   }
@@ -1517,19 +1550,15 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .summary {
     margin-top: 12px;
   }
-  .method-body {
-    gap: 15px;
-    padding: 0 0 24px;
-  }
   .method-tabs button {
     gap: 14px;
   }
   .method-tabs p {
     padding: 0 0 18px 29px;
   }
-  .method-demo img {
-    width: min(100%, 400px);
-    margin: auto;
+  .framework .figure-bar {
+    gap: 12px;
+    font-size: 0.77rem;
   }
   .figure-bar {
     gap: 14px;
@@ -1611,8 +1640,9 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     gap: 10px;
     font-size: 0.73rem;
   }
-  .figure-bar h3 {
-    font-size: 1.25rem;
+  .framework .figure-bar {
+    gap: 8px;
+    font-size: 0.71rem;
   }
   footer .wrap {
     gap: 6px;
