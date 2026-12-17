@@ -3,8 +3,8 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
 
-// The curves share a centre but vary in eccentricity and rotation, like
-// successive impressions on a geometric lathe.
+// Each strand folds into the centre from both edges. The phase offset
+// across strands makes the folds travel through the sheet.
 const weave = $(".weave");
 const threads = $(".threads");
 const svg = (name, attrs) => {
@@ -13,47 +13,77 @@ const svg = (name, attrs) => {
     node.setAttribute(key, value);
   return node;
 };
-for (let i = 0; i < 68; i++) {
-  const t = i / 67;
-  const angle = Math.PI * t;
-  threads.append(
-    svg("ellipse", {
-      rx: 295 - 56 * Math.sin(angle),
-      ry: 104 + 71 * Math.sin(angle) ** 2,
-      transform: `rotate(${-28 + 47 * t})`,
-      opacity: 0.26 + 0.27 * Math.sin(angle),
-      "stroke-width": 0.86,
-    }),
-  );
+
+function strand(t, phase) {
+  const u = t * 2 - 1;
+  const wave = Math.sin(phase + 4.5 * t);
+  const fold = Math.cos(phase - 4 * t);
+  const ripple = Math.sin(Math.PI * u);
+  const width = 249 - 33 * u * u + 21 * wave;
+  const rise = 133 + 59 * ripple + 18 * fold;
+  const bend = 128 - 60 * ripple + 29 * wave;
+  const shoulder = 92 * u + 33 * fold;
+  const points = [
+    [-width, -rise * 1.93, -width - 84, -rise + shoulder, -width, shoulder],
+    [-width + 84, rise + shoulder, -116, bend * 1.78, 0, 0],
+  ];
+  // Mirrored control points make the two halves meet behind the logo.
+  const half = (sign) =>
+    points
+      .map((coords) => "C" + coords.map((v) => (sign * v).toFixed(1)).join(" "))
+      .join("");
+  return "M0 0" + half(1) + half(-1);
 }
+
 const echo = svg("svg", {
-  viewBox: "-355 -270 710 540",
+  viewBox: weave.getAttribute("viewBox"),
   class: "echo",
   "aria-hidden": "true",
 });
-echo.append(threads.cloneNode(true));
+const imprint = threads.cloneNode();
+echo.append(imprint);
 $("#citation").append(echo);
 
-// Motion follows the same ellipses that are drawn in the print.
-const routes = $(".routes");
-
-for (const [rx, ry, phase, period, color, r] of [
-  [312, 117, 0.47, 29, "gold", 9],
-  [312, 117, 0.93, 29, "aqua", 12],
-  [266, 181, 0.23, 41, "blue", 9],
-  [266, 181, 0.67, 41, "gold", 5],
-]) {
-  const node = svg("g", {});
-  node.append(svg("circle", { r, fill: `url(#${color})` }));
-  node.append(
-    svg("animateMotion", {
-      path: `M${rx} 0A${rx} ${ry} 0 1 1 ${-rx} 0A${rx} ${ry} 0 1 1 ${rx} 0`,
-      dur: period + "s",
-      begin: -period * phase + "s",
+for (let i = 0; i < 72; i++) {
+  const t = i / 71;
+  const frames = Array.from({ length: 16 }, (_, j) =>
+    strand(t, (j * Math.PI) / 8),
+  );
+  const line = svg("path", {
+    d: frames[0],
+    opacity: 0.24 + 0.31 * Math.sin(Math.PI * t),
+    "stroke-width": 0.85,
+  });
+  imprint.append(line.cloneNode());
+  line.append(
+    svg("animate", {
+      attributeName: "d",
+      values: [...frames, frames[0]].join(";"),
+      dur: "10s",
       repeatCount: "indefinite",
     }),
   );
-  routes.append(node);
+  threads.append(line);
+  if (i % 17 === 3) {
+    const glint = line.cloneNode(true);
+    glint.setAttribute("pathLength", "1000");
+    glint.setAttribute("stroke-dasharray", "42 458");
+    glint.setAttribute("stroke", i === 37 ? "#f9a342" : "#fff");
+    glint.setAttribute("stroke-width", "1.75");
+    glint.setAttribute("stroke-linecap", "round");
+    glint.setAttribute("opacity", ".92");
+    glint.append(
+      svg("animate", {
+        attributeName: "stroke-dashoffset",
+        from: "0",
+        to: "-500",
+        begin: -t * 4 + "s",
+        dur: "5s",
+        repeatCount: "indefinite",
+      }),
+    );
+    threads.append(glint);
+  }
 }
 
 let onScreen = true;

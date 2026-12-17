@@ -17,7 +17,8 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 69px;
+  font-size: clamp(100%, 1.16vw, 135%);
+  scroll-padding-top: calc(4.25rem + 1px);
 }
 body {
   margin: 0;
@@ -112,7 +113,7 @@ img {
   background: white;
 }
 .wrap {
-  width: min(1200px, 89%);
+  width: min(1728px, 92%);
   margin-inline: auto;
 }
 .mast {
@@ -140,7 +141,7 @@ footer .wrap {
   align-items: center;
 }
 .mast nav {
-  min-height: 68px;
+  min-height: 4.25rem;
   justify-content: space-between;
   font-size: 0.88rem;
   gap: 32px;
@@ -151,6 +152,7 @@ footer .wrap {
   font: 800 1.24rem/1 var(--display);
 }
 .brand img {
+  width: 2.25rem;
   border-radius: 50%;
 }
 .brand img,
@@ -161,7 +163,7 @@ footer .wrap {
   color: var(--blue);
 }
 .nav-links {
-  gap: clamp(14px, 2.7vw, 40px);
+  gap: clamp(14px, 2.7vw, 2.5rem);
   margin-left: auto;
   color: #444f62;
 }
@@ -242,7 +244,7 @@ footer .wrap {
 h1 {
   font: 700 clamp(5.4rem, 10.4vw, 9.4rem) / 1.04 var(--display);
   letter-spacing: -0.05em;
-  margin: 9px 0 24px -0.05em;
+  margin: 0.5625rem 0 1.5rem -0.05em;
 }
 em {
   font-family: var(--serif);
@@ -299,20 +301,20 @@ sup {
   margin-inline: 0.45em;
 }
 .actions {
-  gap: 26px;
-  margin-top: 28px;
+  gap: 1.625rem;
+  margin-top: 1.75rem;
   font-weight: 600;
   font-size: 0.91rem;
 }
 .actions a {
   gap: 9px;
-  height: 48px;
+  height: 3rem;
 }
 .actions .primary {
   background: var(--ink);
   color: white;
   border-radius: 6px;
-  padding-inline: 21px;
+  padding-inline: 1.3125rem;
   transition:
     transform 0.2s,
     background 0.2s;
@@ -477,7 +479,7 @@ h2 {
   white-space: nowrap;
 }
 .ports span {
-  height: clamp(74px, 7.3vw, 106px);
+  height: clamp(74px, 7.3vw, 6.625rem);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -645,7 +647,7 @@ h2 {
   text-wrap: balance;
 }
 .summary {
-  max-width: 900px;
+  max-width: 56.25rem;
   margin: 21px auto 0;
   color: var(--muted);
 }
@@ -693,7 +695,7 @@ summary::-webkit-details-marker {
   gap: 12px;
   font: 400 clamp(1.45rem, 2.25vw, 2rem) / 1.2 var(--serif);
   letter-spacing: -0.04em;
-  padding: 17px 0;
+  padding: 1.0625rem 0;
 }
 .method-tabs button ~ button {
   border-top: 1px solid var(--rule);
@@ -715,6 +717,7 @@ summary::-webkit-details-marker {
 .method-tabs svg {
   width: 22px;
   height: 22px;
+  margin-right: 5px;
   transition: transform 0.3s;
 }
 .method-tabs [aria-expanded="true"] svg {
@@ -848,8 +851,8 @@ select {
   font-weight: 600;
 }
 .results-layout {
-  grid-template-columns: minmax(0, 1fr) 51%;
-  gap: 6%;
+  grid-template-columns: minmax(0, 1fr) 60%;
+  gap: 5%;
   padding-top: 34px;
 }
 .chart-summary {
@@ -866,13 +869,13 @@ select {
   align-items: center;
   font-weight: 500;
   font-size: clamp(0.84rem, 1.1vw, 1rem);
-  padding: 11px 0;
+  padding: 0.6875rem 0;
 }
 .bar-track {
   background: #8fa7c133;
 }
 .bar-fill {
-  height: 15px;
+  height: 0.9375rem;
   width: 0;
   background: #8097b1;
   transition: width 0.6s cubic-bezier(0.22, 0.7, 0.26, 1);
@@ -942,13 +945,13 @@ select {
 .task-wall {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(19px, 2.1vw, 30px) 4%;
+  gap: clamp(19px, 2.1vw, 1.875rem) 4%;
 }
 .postcard {
   --tilt: -2.6deg;
   grid-column: span 3;
   position: relative;
-  padding: clamp(5px, 0.7vw, 10px) clamp(5px, 0.7vw, 10px) 0;
+  padding: clamp(5px, 0.7vw, 0.625rem) clamp(5px, 0.7vw, 0.625rem) 0;
   background: #fffefa;
   box-shadow:
     0 11px 20px -6px #16283e30,
@@ -1272,9 +1275,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   }
 }
 @media (max-width: 1080px) {
-  .wrap {
-    width: 92%;
-  }
   .cover {
     grid-template-columns: 55% 45%;
   }
@@ -1289,7 +1289,7 @@ dialog[open]:has(.slide-tools:not([hidden])) {
     grid-template-columns: 20% 1fr 20%;
   }
   .results-layout {
-    gap: 5%;
+    grid-template-columns: minmax(0, 1fr) 56%;
   }
   .method-body {
     grid-template-columns: minmax(288px, 34%) minmax(0, 1fr);
