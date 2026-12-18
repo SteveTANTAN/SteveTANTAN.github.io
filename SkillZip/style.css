@@ -90,9 +90,6 @@ img {
 .diagonal {
   transform: rotate(-45deg);
 }
-.down {
-  transform: rotate(90deg);
-}
 .up {
   transform: rotate(-90deg);
 }
@@ -129,8 +126,6 @@ img {
 .brand,
 .paper-link,
 .nav-links,
-.actions,
-.actions a,
 .eyebrow,
 .label,
 .figure-bar,
@@ -314,29 +309,6 @@ sup {
 }
 .affiliations span {
   margin-inline: 0.45em;
-}
-.actions {
-  gap: 1.625rem;
-  margin-top: 1.75rem;
-  font-weight: 600;
-  font-size: 0.91rem;
-}
-.actions a {
-  gap: 9px;
-  height: 3rem;
-}
-.actions .primary {
-  background: var(--ink);
-  color: white;
-  border-radius: 6px;
-  padding-inline: 1.3125rem;
-  transition:
-    transform 0.2s,
-    background 0.2s;
-}
-.actions .primary:hover {
-  background: #27488c;
-  transform: translateY(-2px);
 }
 .engraving {
   position: relative;
@@ -1347,13 +1319,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .cover {
     grid-template-columns: 56% 44%;
   }
-  .actions {
-    gap: 16px;
-    font-size: 0.845rem;
-  }
-  .actions .primary {
-    padding-inline: 14px;
-  }
   .ports span {
     gap: 7px;
     font-size: 0.84rem;
@@ -1461,14 +1426,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .affiliations {
     margin-top: 5px;
     font-size: 0.83rem;
-  }
-  .actions {
-    margin-top: 19px;
-    gap: 20px;
-  }
-  .actions a {
-    height: 44px;
-    gap: 6px;
   }
   .engraving {
     width: min(94%, 380px);
@@ -1651,13 +1608,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
   .mast nav {
     font-size: 0.75rem;
   }
-  .actions {
-    gap: 12px;
-    font-size: 0.77rem;
-  }
-  .actions .primary {
-    padding-inline: 10px;
-  }
   .ports span {
     font-size: 0.68rem;
   }
@@ -1693,7 +1643,6 @@ dialog[open]:has(.slide-tools:not([hidden])) {
 }
 @media print {
   .mast,
-  .actions,
   .demo-toolbar,
   footer,
   dialog,
