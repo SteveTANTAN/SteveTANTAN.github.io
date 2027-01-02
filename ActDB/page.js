@@ -264,22 +264,28 @@
   reduced.addEventListener('change', syncFilm);
   syncFilm();
 
-  // Figure 3 reports a joint pass in any attempted round for ActDB with SC.
+  // Figure 3k and 3d count each incident once, including any successful ActDB attempt.
   const charts = [
-    { coverage: 68.0, first: 58.2, react: 33.6, ref: 'EvoDB-Bench · All incidents · Figure 3k' },
-    { coverage: 27.9, first: 20.9, react: 8.1, ref: 'DBA-Bench · Diagnosis tasks · Figure 3d' },
+    {
+      total: 500, unit: 'incidents', ref: 'EvoDB-Bench · All incidents · Figure 3k',
+      passes: { actdb: 340, react: 168, dbot: 137, dbaiops: 160 },
+    },
+    {
+      total: 86, unit: 'diagnosis tasks', ref: 'DBA-Bench · Diagnosis tasks · Figure 3d',
+      passes: { actdb: 24, react: 7, dbot: 2, dbaiops: 4 },
+    },
   ];
   const barRows = all('#bars .bar');
   choice('[data-chart]', (i) => {
-    const { coverage, first, react, ref } = charts[i];
-    get('number').textContent = coverage.toFixed(1) + '%';
-    get('takeaway').textContent =
-      'Self-correction adds ' + (coverage - first).toFixed(1) + ' percentage points to ActDB’s first-round result.';
+    const { total, unit, ref, passes } = charts[i];
+    const rate = (count) => (100 * count / total).toFixed(1) + '%';
+    get('number').textContent = rate(passes.actdb);
+    get('takeaway').textContent = `ActDB achieved a joint pass on ${passes.actdb} of ${total} ${unit}.`;
     get('reference').textContent = ref;
-    [coverage, first, react].forEach((value, j) => {
-      const pct = value.toFixed(1) + '%';
-      barRows[j].querySelector('b').textContent = pct;
-      barRows[j].style.setProperty('--value', pct);
+    barRows.forEach((row) => {
+      const pct = rate(passes[row.dataset.method]);
+      row.querySelector('b').textContent = pct;
+      row.style.setProperty('--value', pct);
     });
   });
 })();

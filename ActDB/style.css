@@ -854,22 +854,19 @@ body:has(#cinema.maximized) {
 .bar i:before {
   content: '';
   display: block;
-  background: #a8a2cf;
+  background: color-mix(in srgb, var(--accent) 56%, var(--tint));
   height: 100%;
   width: var(--value);
   transition: width .4s ease-out;
 }
-.bar:first-child i:before {
+.bar[data-method='actdb'] i:before {
   background: var(--accent);
-}
-.bar:nth-child(2) i:before {
-  background: color-mix(in srgb, var(--accent) 62%, var(--tint));
 }
 .bar b {
   font: 500 14px var(--mono);
   text-align: right;
 }
-.bar:first-child {
+.bar[data-method='actdb'] {
   color: var(--accent);
   font-weight: 700;
 }

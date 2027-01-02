@@ -137,7 +137,7 @@
       <div class="wrap">
         <div class="eyebrow">Results</div>
         <h2 id="results-title">Diagnosis and safe recovery on PostgreSQL</h2>
-        <p class="lead">A joint pass requires finding every root cause and restoring service safely in the same round. With self-correction, ActDB gets up to three attempts. Coverage counts each incident that passes at least once.</p>
+        <p class="lead">A joint pass means the agent found every root cause and restored service safely in the same attempt. Each incident counts once. Only ActDB uses self-correction, with up to three attempts per incident.</p>
         <div class="switch" role="group" aria-label="Select a benchmark">
           <button data-chart="0" aria-pressed="true" aria-controls="benchmark">EvoDB-Bench</button>
           <button data-chart="1" aria-pressed="false" aria-controls="benchmark">DBA-Bench</button>
@@ -145,16 +145,17 @@
         <div id="benchmark" aria-live="polite" aria-atomic="true">
           <div class="plot">
             <div class="reading">
-              <h3>Coverage with self-correction</h3>
+              <h3>ActDB joint coverage</h3>
               <strong id="number"></strong>
               <p id="takeaway"></p>
             </div>
             <div>
-              <h3 id="metric">Incidents with a joint pass</h3>
+              <h3 id="metric">Joint pass rate by method</h3>
               <div id="bars">
-                <div class="bar"><span>ActDB with self-correction</span><i></i><b></b></div>
-                <div class="bar"><span>ActDB · first round</span><i></i><b></b></div>
-                <div class="bar"><span>ReAct · first round</span><i></i><b></b></div>
+                <div class="bar" data-method="actdb"><span>ActDB with self-correction</span><i></i><b></b></div>
+                <div class="bar" data-method="react"><span>ReAct</span><i></i><b></b></div>
+                <div class="bar" data-method="dbot"><span>D-Bot</span><i></i><b></b></div>
+                <div class="bar" data-method="dbaiops"><span>DBAIOps</span><i></i><b></b></div>
               </div>
             </div>
           </div>
