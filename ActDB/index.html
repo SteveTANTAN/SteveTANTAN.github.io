@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ActDB — Active Probe Planning for Database Diagnosis and Recovery</title>
+  <meta name="description" content="How ActDB shares database reads, verifies recovery, and learns which checks to run earlier when a fault recurs.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#method">Skip to method</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v6h6M3.7 10a8.4 8.4 0 1 1 2.1 8"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6M4 14h6v6m4 0v-6h6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9.25 9.25 0 0 1-11-11 9.35 9.35 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+  </svg>
+  <header id="mast">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#overview"><img src="logo.svg" width="33" height="35" alt="">ActDB</a>
+      <div class="navlinks">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demo">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </div>
+      <button class="round" id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section id="overview" class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1 id="title">Act<span>DB</span><i aria-hidden="true"></i></h1>
+          <p class="subtitle">Active Probe Planning for Database Diagnosis and Recovery via <span>Self-Evolving</span> Procedural Memory</p>
+          <p class="byline">Xingyu&nbsp;Tan, Xiaoyang&nbsp;Wang, Qing&nbsp;Liu, Xiwei&nbsp;Xu, <br>Xin&nbsp;Yuan, Liming&nbsp;Zhu, Wenjie&nbsp;Zhang</p>
+          <p class="org">UNSW Sydney <span>·</span> CSIRO</p>
+          <div class="actions">
+            <a class="button primary" href="#demo" id="run"><svg><use href="#start"/></svg>Play Demo</a>
+            <a class="button" href="#method">Explore Method <svg><use href="#down"/></svg></a>
+          </div>
+        </div>
+        <div class="studio">
+          <canvas width="362" height="256" id="studio" aria-label="Pixel art of a database under inspection on a retro workstation, with a live activity monitor." role="img"></canvas>
+          <button class="round" id="motion" aria-label="Pause illustration"><svg><use href="#stop"/></svg><svg><use href="#start"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="demo" class="chapter" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="eyebrow">Demo</div>
+        <h2 id="demo-title">Why is order <span>#42</span> stuck?</h2>
+        <div id="cinema">
+          <video id="film" aria-labelledby="demo-title" src="order-42.mp4" poster="order-42.png"
+                 autoplay muted loop playsinline controls preload="metadata">
+            Your browser does not support MP4 playback.
+          </video>
+          <div id="transport" role="group" aria-label="Film controls" hidden>
+            <button id="play" aria-label="Play"><svg><use href="#start"/></svg></button>
+            <input id="seek" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek" disabled>
+            <span class="time"><span id="elapsed">0:00</span> / <span id="duration">–:––</span></span>
+            <button id="mute" aria-label="Unmute"><svg><use href="#sound-off"/></svg></button>
+            <button id="fullscreen" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="chapter" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="eyebrow">Method</div>
+        <h2 id="method-title">How ActDB works</h2>
+        <p class="lead">A probe checks one fact about the database. ActDB plans these checks together, verifies the repair, and learns which checks to run earlier next time.</p>
+        <div class="steps" role="group" aria-label="Explore a stage of the method">
+          <button data-stage="0" aria-pressed="true" aria-controls="method-detail">
+            <svg class="art" viewBox="0 0 48 44" aria-hidden="true">
+              <path fill="#fff" d="M2 2h34v29H2z"/><path fill="#9585ff" d="M2 2h34v8H2z"/>
+              <path d="M6 6h3m2 0h2m-6 9h12M7 20h8m-8 5h6"/>
+              <path fill="#98eacf" d="M20 18h4v-4h10v3h4v11h-4v4H24v-3h-4z"/>
+              <path fill="#ffc16b" d="M34 32h4v-3h2v4h3v3h3v5h-5v-3h-4v-3h-3z"/>
+              <path stroke="#fff" d="M24 23v-4h5"/>
+            </svg>
+            <span>01</span><strong>Expand procedures</strong>
+          </button>
+          <button data-stage="1" aria-pressed="false" aria-controls="method-detail">
+            <svg class="art" viewBox="0 0 48 44" aria-hidden="true">
+              <path d="M24 13v10H9v7m15-7h15v7m-15-7v7"/><path fill="#9181ff" d="M17 2h14v13H17z"/>
+              <path fill="#c6baff" d="M3 29h11v11H3zm30 0h11v11H33z"/><path fill="#8eedd2" d="M18 29h11v11H18z"/>
+              <path stroke="white" d="M20 7h8M6 33h5m10 0h5m10 0h5"/>
+            </svg>
+            <span>02</span><strong>Plan probes</strong>
+          </button>
+          <button data-stage="2" aria-pressed="false" aria-controls="method-detail">
+            <svg class="art" viewBox="0 0 48 44" aria-hidden="true">
+              <path fill="#a6f4d2" d="M5 8h8V6h6V3h10v3h6v2h8v17h-3v5h-4v4h-5v4h-5v3h-5v-3h-5v-4h-5v-4H8v-5H5z"/>
+              <path fill="#54c6a4" stroke="none" d="M25 8h3v3h6v2h4v10h-3v5h-4v4h-6z"/>
+              <path stroke-width="4" d="M14 20h4v4h4v3h2v-4h4v-4h4v-4h3"/>
+            </svg>
+            <span>03</span><strong>Verify recovery</strong>
+          </button>
+          <button data-stage="3" aria-pressed="false" aria-controls="method-detail">
+            <svg class="art" viewBox="0 0 48 44" aria-hidden="true">
+              <path fill="#a794ff" d="M5 3h31v4h4v4h3v30H5z"/><path fill="#fefaff" d="M13 3h21v14H13zM12 24h24v17H12z"/>
+              <path fill="#53467c" d="M26 4h4v10h-4z"/><path d="M16 30h15m-15 5h10"/>
+              <path fill="#ffce69" d="M36 18v-5h3V9h3v4h4v5h-4v4h-3v-4z"/>
+            </svg>
+            <span>04</span><strong>Learn from repairs</strong>
+          </button>
+        </div>
+        <figure class="framework">
+          <div class="framework-map" role="group" aria-label="Select a module on the ActDB framework">
+            <img src="framework.png" width="3060" height="1295" alt="The incident report feeds three stages of diagnosis and recovery. The memory module on the right learns from the resulting trace.">
+          </div>
+          <figcaption>
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l15 9-7 1-4 7zM13 14l5 6"/></svg>Select a module to explore it</span>
+            <button class="button" id="diagram" aria-haspopup="dialog" aria-label="Expand framework"><svg><use href="#expand"/></svg>Expand</button>
+          </figcaption>
+        </figure>
+        <div id="method-detail" aria-live="polite">
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="eyebrow">Results</div>
+        <h2 id="results-title">Diagnosis and safe recovery on PostgreSQL</h2>
+        <p class="lead">A joint pass requires finding every root cause and restoring service safely in the same round. With self-correction, ActDB gets up to three attempts. Coverage counts each incident that passes at least once.</p>
+        <div class="switch" role="group" aria-label="Select a benchmark">
+          <button data-chart="0" aria-pressed="true" aria-controls="benchmark">EvoDB-Bench</button>
+          <button data-chart="1" aria-pressed="false" aria-controls="benchmark">DBA-Bench</button>
+        </div>
+        <div id="benchmark" aria-live="polite" aria-atomic="true">
+          <div class="plot">
+            <div class="reading">
+              <h3>Coverage with self-correction</h3>
+              <strong id="number"></strong>
+              <p id="takeaway"></p>
+            </div>
+            <div>
+              <h3 id="metric">Incidents with a joint pass</h3>
+              <div id="bars">
+                <div class="bar"><span>ActDB with self-correction</span><i></i><b></b></div>
+                <div class="bar"><span>ActDB · first round</span><i></i><b></b></div>
+                <div class="bar"><span>ReAct · first round</span><i></i><b></b></div>
+              </div>
+            </div>
+          </div>
+          <p class="source">PostgreSQL 16 · GPT-6 Luna <span id="reference"></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="logo.svg" alt="" width="28" height="30">ActDB</a>
+      <span>UNSW Sydney &nbsp;·&nbsp; CSIRO</span>
+      <a href="#overview">Back to top <svg><use href="#down"/></svg></a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="diagram-title">
+    <header>
+      <h3 id="diagram-title" aria-live="polite">ActDB framework</h3>
+      <button class="button" id="zoom">Zoom in</button>
+      <button class="round" id="close" aria-label="Close framework"><svg><use href="#x"/></svg></button>
+    </header>
+    <div class="sheet" tabindex="0" aria-label="Framework diagram"></div>
+  </dialog>
+</body>
+</html>
