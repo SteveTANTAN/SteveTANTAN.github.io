@@ -59,11 +59,11 @@
     <section id="demo" class="chapter" aria-labelledby="demo-title">
       <div class="wrap">
         <div class="eyebrow">Demo</div>
-        <h2 id="demo-title">Why is <span>my order</span> stuck?</h2>
+        <h2 id="demo-title">Why is order <span>#42</span> stuck?</h2>
         <div id="cinema">
-          <p id="film-description" hidden>Two customers see the same stalled checkout. ActDB shares a worker lookup across two checks, traces a lock to a batch job, and verifies that order 42 resumes while its worker stays online. For order 57, it runs the learned check before retrying. The worker has no lock wait, so the engineer keeps investigating.</p>
+          <p id="film-description" hidden>A shopper waits for order 42. ActDB helps the on-call engineer combine two checks, locate the batch job blocking checkout and verify that the order goes through while the checkout worker stays online.</p>
           <video id="film" aria-labelledby="demo-title" aria-describedby="film-description"
-                 src="order-42.mp4?v=108" poster="checkout.webp"
+                 src="order-42.mp4?v=36" poster="order-42.png"
                  autoplay muted loop playsinline controls preload="metadata">
             Your browser does not support MP4 playback.
           </video>
